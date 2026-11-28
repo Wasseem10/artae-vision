@@ -59,6 +59,8 @@ node --test tests/benchmarks/motion-review.test.cjs
 ```
 
 Open `artifacts/new-motion-review/index.html` directly in a browser. The packet
+should first pass the [local bundle integrity check](review-bundle-integrity.md),
+especially after it has been copied to another reviewer's machine. The packet
 has no external dependencies or requests. Keep its JPEGs with the HTML. Use a
 desktop-sized view for detailed inspection. The browser check writes clearly
 marked smoke-test drafts; those are not human annotations.

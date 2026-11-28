@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Local review bundle byte and binding verification",
+  "packetId": "0a0e79286bafeb1e027378690219623feb06a7198a565f01fd01b18a58ef320a",
+  "htmlSha256": "d359163bcae7b9fb37f5e5b93d59f326ebaa0a0b17c2f3922fdd6b86a233cfdb",
+  "imagesVerified": 21,
+  "observations": 52,
+  "clips": 5,
+  "images": [
+    {
+      "key": "mpfdd-s1-p2-f1-fall-1@4.9",
+      "image": "frame-00.jpg",
+      "sha256": "3f6f049b9a5cac9a989c9d45839a948ea2c51076803794012bb4314d0a922198"
+    },
+    {
+      "key": "mpfdd-s1-p2-f1-fall-1@5",
+      "image": "frame-01.jpg",
+      "sha256": "4fdfea982f957c66bdd36430aad359b1c435799c7f4305f1777fab9aa31044c8"
+    },
+    {
+      "key": "mpfdd-s1-p2-f1-fall-1@5.1",
+      "image": "frame-02.jpg",
+      "sha256": "1a60390a16d0d645e67fcf5a3ec720d37e316eec11452367171b909d913d496a"
+    },
+    {
+      "key": "mpfdd-s3-p4-f1-fall-4@3.3",
+      "image": "frame-03.jpg",
+      "sha256": "bae0da32136efdfcec87aee7d91a129af7f4e52f3768fd7ea2b50025189d3361"
+    },
+    {
+      "key": "mpfdd-s3-p4-f1-fall-4@3.4",
+      "image": "frame-04.jpg",
+      "sha256": "c8d4d2318dbc6568d7187a709cc2b6811cc08d91fbc969eee3c0dfa1617235ac"
+    },
+    {
+      "key": "mpfdd-s3-p4-f1-fall-4@3.5",
+      "image": "frame-05.jpg",
+      "sha256": "3765bc2ab6046c1bcbd2f43bfff1340e0ec98c7e86501a3f9bec153aa56f7fca"
+    },
+    {
+      "key": "mpfdd-s3-p4-f1-fall-4@3.8",
+      "image": "frame-06.jpg",
+      "sha256": "30e2b005f6504a3815b6fa0ac10cad85f28bfff6b3e9281daa64c6f55455cf92"
+    },
+    {
+      "key": "mpfdd-s3-p4-f1-fall-4@3.9",
+      "image": "frame-07.jpg",
+      "sha256": "24884169b584a37f2d601301fa0838a20e4ad0e47937f07c422a7d709793cf6a"
+    },
+    {
+      "key": "mpfdd-s3-p4-f1-fall-4@4",
+      "image": "frame-08.jpg",
+      "sha256": "ba8503a6c14e9d73af3e34439194204ae702257cab1c37fe54a7940b0af51ea1"
+    },
+    {
+      "key": "mpfdd-s3-p4-f1-fall-4@4.5",
+      "image": "frame-09.jpg",
+      "sha256": "af73d58f94b9935644aa18770cd00a49eb82125a54171d419bd8437d0bbd2220"
+    },
+    {
+      "key": "mpfdd-s3-p4-f1-fall-4@4.6",
+      "image": "frame-10.jpg",
+      "sha256": "7032686822e0b1c2a439f8895f542c1cc9e18910916c39bbe0ff2eeacdf1e28b"
+    },
+    {
+      "key": "mpfdd-s3-p4-f1-fall-4@4.7",
+      "image": "frame-11.jpg",
+      "sha256": "9e2a09a55f08874ee4b04c2bfbab697c3e4c82ad6cc3a72d8133880af899f3e6"
+    },
+    {
+      "key": "demo-fall-lateral.mp4@5.6",
+      "image": "frame-12.jpg",
+      "sha256": "d28cfaebc2a5418e269d703c160d222986ec9ba66071c4bcfbf148117293a967"
+    },
+    {
+      "key": "demo-fall-lateral.mp4@5.7",
+      "image": "frame-13.jpg",
+      "sha256": "27452d41f2de119a6b1343e40e6c9496aeae305020f3ba238842097dabb51eb0"
+    },
+    {
+      "key": "demo-fall-lateral.mp4@5.8",
+      "image": "frame-14.jpg",
+      "sha256": "dcc3379e6876f8b81d5d3c09f9f4aa733cde37ebb28a30be9466eb1c84e071c5"
+    },
+    {
+      "key": "demo-fall-forward.mp4@7",
+      "image": "frame-15.jpg",
+      "sha256": "48f09f4e1e11875c9c3c110517d34f3b80b9a51251e5fe6142e2c897fa6a887e"
+    },
+    {
+      "key": "demo-fall-forward.mp4@7.1",
+      "image": "frame-16.jpg",
+      "sha256": "65be7be7d45f1000f47db99e294525a5a17e886064c6511f5d92f1e87af859b8"
+    },
+    {
+      "key": "demo-fall-forward.mp4@7.2",
+      "image": "frame-17.jpg",
+      "sha256": "b443676116a3a7a4b26a702b7714ccd1de5fbf29794e300977297b58e659994e"
+    },
+    {
+      "key": "demo-fall-backwards.mp4@7.1",
+      "image": "frame-18.jpg",
+      "sha256": "b4993d9535c160661a45d4fed24d5d38d0e17fea1b53ab22ef71c2fd8e824147"
+    },
+    {
+      "key": "demo-fall-backwards.mp4@7.2",
+      "image": "frame-19.jpg",
+      "sha256": "4112f7f15b412b659fadbfabfcb492e00ed5972107e04c4c2506d77b484f67ff"
+    },
+    {
+      "key": "demo-fall-backwards.mp4@7.3",
+      "image": "frame-20.jpg",
+      "sha256": "2cf6ee5c57f11a9d2c02154cce65f841002a47c3dd1a67ebb016cc32b0985560"
+    }
+  ],
+  "newInference": false,
+  "labelsVerified": false,
+  "adjudicated": false,
+  "promoted": false,
+  "limitations": [
+    "Integrity is relative to the trusted repository manifest, not independent authentication of the source footage.",
+    "This does not verify person labels, annotation independence, image decoding or detector accuracy.",
+    "Files can change after verification. Keep the verified bundle intact and verify again after copying."
+  ],
+  "verifierSha256": "1ea7a3ca7422f263d0d971cd8faa8ed81b376bf3c541192e8863cd67b457c458"
+}

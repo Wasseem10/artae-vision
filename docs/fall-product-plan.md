@@ -5,6 +5,11 @@ operational gates; this page tracks the next engineering decisions and schedule.
 
 ## What works today
 
+November 28 annotation follow-up: a [local review bundle verifier](review-bundle-integrity.md)
+checks every image and the embedded review page against the frozen packet before
+person labeling. The existing 21-frame bundle passes; swapped images and changed
+page data fail. This verifies file integrity, not independent labels or accuracy.
+
 November 17 failure-analysis follow-up: [person-observation coverage](person-observation-coverage.md)
 now separates primary, raw multi and combined assignments per frame. It exposes
 repeated actor assignments alongside unrepresented people and retains bounds

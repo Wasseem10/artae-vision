@@ -7,6 +7,10 @@ candidate is evaluated. It does not create labels or choose a winning reviewer.
 
 ## Workflow
 
+Before distributing or opening the local packet, [verify the bundle's image
+bytes and embedded review page](review-bundle-integrity.md) against the frozen
+repository manifest. A valid packet JSON alone does not check the files displayed.
+
 1. Each reviewer opens a blank [review packet](motion-association-review.md) and
    exports a separate JSON file. Inspect independently before reading the AI
    draft or the other review. Use the [fresh skeleton context](motion-pose-context.md)
