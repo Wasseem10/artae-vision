@@ -55,6 +55,13 @@ used for caregiver alerts.
 
 ## Next gate
 
+November 29 source follow-up: the [Ursul archive index audit](ursul-source-inventory.md)
+now verifies access to the public ZIP directory without downloading video payloads.
+It finds 2,014 subject-grouped MP4 paths and three separate timelapse entries,
+plus a filename marked `.broken` and uneven class coverage by subject. The
+historical full-download limitation below no longer blocks this metadata step;
+payload verification, annotation review and a frozen split are still required.
+
 1. Obtain an independent, permitted video source with longer continuous
    daily-activity exposure and person/scene separation. The [Ursul dataset](https://figshare.com/articles/dataset/Sensor-Based_Fall_Detection_Dataset_with_2017_Activities_from_29_Subjects/28596332)
    is a candidate: its publisher reports 999 staged falls and 1,017 daily

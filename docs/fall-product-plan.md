@@ -5,6 +5,12 @@ operational gates; this page tracks the next engineering decisions and schedule.
 
 ## What works today
 
+November 29 data-preparation follow-up: the [next-source index audit](ursul-source-inventory.md)
+inspects the Ursul archive through bounded HTTP ranges. It separates 2,014
+subject-grouped video paths from three timelapse entries and records subject/class
+imbalance before a split is chosen. No video payloads or models were evaluated;
+annotation and media verification remain the next step.
+
 `/live` runs pose inference in the browser, creates a possible-fall incident on
 the staged sample, records playable evidence, and supports local human review.
 The fall/sitting smoke test passes with the API unavailable. The current rule
