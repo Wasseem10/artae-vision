@@ -5,6 +5,12 @@ operational gates; this page tracks the next engineering decisions and schedule.
 
 ## What works today
 
+December 2 annotation follow-up: the [Ursul metadata sample](ursul-metadata-audit.md)
+verifies 43 companion JSON files across source subject/category pairs and the
+filename flagged for review. All match their folder identifiers, but none of
+these sampled files contains timed-event labels. Other annotation formats and
+video payloads must be inspected before freezing an evaluation protocol.
+
 November 29 data-preparation follow-up: the [next-source index audit](ursul-source-inventory.md)
 inspects the Ursul archive through bounded HTTP ranges. It separates 2,014
 subject-grouped video paths from three timelapse entries and records subject/class

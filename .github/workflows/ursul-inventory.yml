@@ -1,10 +1,10 @@
 name: Source inventory integrity
 on:
   pull_request:
-    paths: ["scripts/inventory-ursul-source.py", "tests/benchmarks/test_ursul_inventory.py", ".github/workflows/ursul-inventory.yml"]
+    paths: ["scripts/inventory-ursul-source.py", "scripts/audit-ursul-metadata.py", "tests/benchmarks/test_ursul_metadata.py", "tests/benchmarks/test_ursul_inventory.py", ".github/workflows/ursul-inventory.yml"]
   push:
     branches: [main]
-    paths: ["scripts/inventory-ursul-source.py", "tests/benchmarks/test_ursul_inventory.py", ".github/workflows/ursul-inventory.yml"]
+    paths: ["scripts/inventory-ursul-source.py", "scripts/audit-ursul-metadata.py", "tests/benchmarks/test_ursul_metadata.py", "tests/benchmarks/test_ursul_inventory.py", ".github/workflows/ursul-inventory.yml"]
 permissions:
   contents: read
 jobs:
@@ -16,4 +16,4 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - run: python -m unittest discover -s tests/benchmarks -p 'test_ursul_inventory.py' -v
+      - run: python -m unittest discover -s tests/benchmarks -p 'test_ursul*.py' -v

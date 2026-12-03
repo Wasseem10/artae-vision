@@ -1,0 +1,1228 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Deterministic companion-metadata sample, not an annotation audit of all clips",
+  "selection": "Lexical first path per subject/category plus filename-review candidates; no model output used",
+  "archiveUrl": "https://ndownloader.figshare.com/files/52990358",
+  "centralDirectorySha256": "aac9efabcbc596a86de7a6fe8be99ea9a4e9b0cff43145529fcebab5b4947346",
+  "scriptSha256": "02eb41ad145634e85f6bee2ffbe4fd454bab9d24731a014936d1a80ddc49f57a",
+  "rangeReaderSha256": "92cef827460c8031b5ccf7b7d86d4ec8dd95c2747d15d18851350b655603d59c",
+  "metadataFilesInspected": 43,
+  "archiveBytesFetched": 7661,
+  "filesWithPathDisagreements": 0,
+  "filesWithAdditionalKeys": 0,
+  "videoPayloadsFetched": 0,
+  "newInference": false,
+  "promoted": false,
+  "fullArchiveHashVerified": false,
+  "rows": [
+    {
+      "name": "VideoDataset/ADL/SBJ_01_LOC3/ACT13_B_1/metadata.json",
+      "categoryFromPath": "ADL",
+      "sha256": "1b27832c5d98996123f739ec58ee5043f62205390cee8aa2be2007f6ff214de7",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 1,
+        "locationId": 3,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 1,
+        "locationId": 3,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_02_LOC5/ACT13_B_1/metadata.json",
+      "categoryFromPath": "ADL",
+      "sha256": "2812222eb8bb91a64b25c1424606809675ab3503797c05f477b371a89049a965",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 2,
+        "locationId": 5,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 2,
+        "locationId": 5,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_03_LOC4/ACT13_B_1/metadata.json",
+      "categoryFromPath": "ADL",
+      "sha256": "b2eff6ad54803d2a81b3bd781214e40fac782f6f2f1bd8a6872c3639e46c8778",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 3,
+        "locationId": 4,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 3,
+        "locationId": 4,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_04_LOC2/ACT13_B_1/metadata.json",
+      "categoryFromPath": "ADL",
+      "sha256": "020b385d928f7ede6e412e19ab1e97aefa783fbef7402c64db25bde6b2864479",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 4,
+        "locationId": 2,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 4,
+        "locationId": 2,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_05_LOC2/ACT13_B_1/metadata.json",
+      "categoryFromPath": "ADL",
+      "sha256": "f9318b4383b4d61631a043df2520fc7a58130293357482e98698eeffab466e9f",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 5,
+        "locationId": 2,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 5,
+        "locationId": 2,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_06_LOC1/ACT13_B_1/metadata.json",
+      "categoryFromPath": "ADL",
+      "sha256": "cc4b7735d9398b8a110ce9398328cfc95e367a23ece9a9baeb613b33edde044a",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 6,
+        "locationId": 1,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 6,
+        "locationId": 1,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_07_LOC3/ACT13_B_1/metadata.json",
+      "categoryFromPath": "ADL",
+      "sha256": "6b64f319f0d9983ce737c3142650c0d9562b06fe4aadc8293893a808e7b672a4",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 7,
+        "locationId": 3,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 7,
+        "locationId": 3,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_08_LOC3/ACT13_B_1/metadata.json",
+      "categoryFromPath": "ADL",
+      "sha256": "8ddc4c5272dc23a9d6c66add9cfb630998e3030d34a570f0847715f43e588702",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 8,
+        "locationId": 3,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 8,
+        "locationId": 3,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_09_LOC3/ACT13_B_1/metadata.json",
+      "categoryFromPath": "ADL",
+      "sha256": "3120d70086659d485933fa7eb6d4e0489d74c83261aa4f11c8123226a4bb1e3f",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 9,
+        "locationId": 3,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 9,
+        "locationId": 3,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_10_LOC3/ACT13_B_1/metadata.json",
+      "categoryFromPath": "ADL",
+      "sha256": "388dfcab945124ac9a3606f1efe210f67b856bd346af9d151a73b677996161ef",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 10,
+        "locationId": 3,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 10,
+        "locationId": 3,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_13_LOC2/ACT13_B_1/metadata.json",
+      "categoryFromPath": "ADL",
+      "sha256": "bebbb4c90b06da609f49ec5afa0a56802d3bf65ec6cd2887132ff4a07808f109",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 13,
+        "locationId": 2,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 13,
+        "locationId": 2,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_14_LOC2/ACT13_B_1/metadata.json",
+      "categoryFromPath": "ADL",
+      "sha256": "ec8628936114d7d9fd1461f4744fa6792e2cd1ac24b9246c1b96f5ce25eb79c5",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 14,
+        "locationId": 2,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 14,
+        "locationId": 2,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_19_LOC1/ACT13_B_1/metadata.json",
+      "categoryFromPath": "ADL",
+      "sha256": "8a044934c95d0afa9c6bebf17de91297b6ecd2834c0cfed9273849a2ac342413",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 19,
+        "locationId": 1,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 19,
+        "locationId": 1,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_20_LOC1/ACT13_B_1/metadata.json",
+      "categoryFromPath": "ADL",
+      "sha256": "7ee3a557448bcdd12568a8221268b4d8c1ab7d22e1a80d399b730d873bbc965a",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 20,
+        "locationId": 1,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 20,
+        "locationId": 1,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_23_LOC1/ACT13_B_1/metadata.json",
+      "categoryFromPath": "ADL",
+      "sha256": "d90101e7ea4cb262d3b526a03d1dddca5fc9be5b8ebaf2589d689cc548ddd144",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 23,
+        "locationId": 1,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 23,
+        "locationId": 1,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_24_LOC1/ACT13_B_1/metadata.json",
+      "categoryFromPath": "ADL",
+      "sha256": "c7c4e4df6fc4a0581c18aaeb9aa94ed4a1077ed8447fc453a446cfd519ebba53",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 24,
+        "locationId": 1,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 24,
+        "locationId": 1,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_25_LOC1/ACT13_B_1/metadata.json",
+      "categoryFromPath": "ADL",
+      "sha256": "67320b6c88a75185da9b97b7c72a9d7fe794e80952f6b651ca70f3b1fcdc4c46",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 25,
+        "locationId": 1,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 25,
+        "locationId": 1,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_26_LOC1/ACT13_B_1/metadata.json",
+      "categoryFromPath": "ADL",
+      "sha256": "d3b6a3bac360ac001fe4b39e34a2079806ac3788153c476b7ca4e842c3f83614",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 26,
+        "locationId": 1,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 26,
+        "locationId": 1,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_27_LOC1/ACT13_B_1/metadata.json",
+      "categoryFromPath": "ADL",
+      "sha256": "6ecf0fe059e058fd7fc29b019733b0e6585d081e803435890a085a3e79d6f8cd",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 27,
+        "locationId": 1,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 27,
+        "locationId": 1,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_28_LOC1/ACT13_B_1/metadata.json",
+      "categoryFromPath": "ADL",
+      "sha256": "354895057e38ede44a317e5a1e379142789b4ff1930d2e26e4fe89e7a6b09328",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 28,
+        "locationId": 1,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 28,
+        "locationId": 1,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_29_LOC1/ACT13_B_1/metadata.json",
+      "categoryFromPath": "ADL",
+      "sha256": "37d448546fd2578da6991b28c15e6b6843572f599bdda375e2f700354a97f9c8",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 29,
+        "locationId": 1,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 29,
+        "locationId": 1,
+        "actionId": 13,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_01_LOC1/ACT10_R_1/metadata.json",
+      "categoryFromPath": "Fall",
+      "sha256": "4315ab09f5a33305d63681aad7df5f13d30437ca6ab55684e756ba96886c7475",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 1,
+        "locationId": 1,
+        "actionId": 10,
+        "side": "R",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 1,
+        "locationId": 1,
+        "actionId": 10,
+        "side": "R",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_02_LOC2/ACT10_L_1/metadata.json",
+      "categoryFromPath": "Fall",
+      "sha256": "9f9007e1411dbe8a04f4ad60b36ac04f39baac46ed8d00967dda85556112a663",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 2,
+        "locationId": 2,
+        "actionId": 10,
+        "side": "L",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 2,
+        "locationId": 2,
+        "actionId": 10,
+        "side": "L",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_03_LOC2/ACT10_B_1/metadata.json",
+      "categoryFromPath": "Fall",
+      "sha256": "c0c506122f08cd91eed0be2255a20278670dc5e677014ea55aa308dec66fb9a8",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 3,
+        "locationId": 2,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 3,
+        "locationId": 2,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_04_LOC2/ACT10_B_1/metadata.json",
+      "categoryFromPath": "Fall",
+      "sha256": "7f36bcde856cf45d306e5746e068ba64f203dc1d84433cf6af17c7de0028fa3f",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 4,
+        "locationId": 2,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 4,
+        "locationId": 2,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_05_LOC2/ACT10_B_1/metadata.json",
+      "categoryFromPath": "Fall",
+      "sha256": "9161f3f90ab881c8004d6cead4fbdf032e4ee0420b8ae1e9fa9aa00ca14fcdcc",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 5,
+        "locationId": 2,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 5,
+        "locationId": 2,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_06_LOC2/ACT10_B_1/metadata.json",
+      "categoryFromPath": "Fall",
+      "sha256": "e9ad1c024351f7a81faf7e74be644ef05c3bf12583a38c374c55afbf3645ff2a",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 6,
+        "locationId": 2,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 6,
+        "locationId": 2,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_07_LOC3/ACT10_B_1/metadata.json",
+      "categoryFromPath": "Fall",
+      "sha256": "be33b9d3411e2f62c05c2fe9a44d019b98dd5462677855c2fe1853aea9b383a0",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 7,
+        "locationId": 3,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 7,
+        "locationId": 3,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_08_LOC3/ACT10_B_1/metadata.json",
+      "categoryFromPath": "Fall",
+      "sha256": "d2cfc26c4488aceca580b210e82c149376b38b96c6fcb5dc0af769d1e9d3d0dc",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 8,
+        "locationId": 3,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 8,
+        "locationId": 3,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_09_LOC3/ACT10_B_1/metadata.json",
+      "categoryFromPath": "Fall",
+      "sha256": "9d3f149fca19fd238887b41d89fcd0a045140a6a62a5f283d0d261d974a846ef",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 9,
+        "locationId": 3,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 9,
+        "locationId": 3,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_10_LOC3/ACT10_B_1/metadata.json",
+      "categoryFromPath": "Fall",
+      "sha256": "6e80998a7915aac474c0030d58083552e5dbd8d9f9d2a09a13308aa87af3b730",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 10,
+        "locationId": 3,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 10,
+        "locationId": 3,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_11_LOC3/ACT10_B_1/metadata.json",
+      "categoryFromPath": "Fall",
+      "sha256": "9141ccebb46221cc2e9c4b9e4abb6076d6e5f9bfb0fafb4564b1d365ec6e934f",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 11,
+        "locationId": 3,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 11,
+        "locationId": 3,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_12_LOC2/ACT10_B_1/metadata.json",
+      "categoryFromPath": "Fall",
+      "sha256": "fb4769edd985bcaf28f7ffd08a15080830209697537acc6e5eb877bec6f67c76",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 12,
+        "locationId": 2,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 12,
+        "locationId": 2,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_13_LOC2/ACT10_B_1/metadata.json",
+      "categoryFromPath": "Fall",
+      "sha256": "e820445b03e5a75187c7d1c3efd4def0bd9c04ff490a0152988ebfa16b3bf26c",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 13,
+        "locationId": 2,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 13,
+        "locationId": 2,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_14_LOC2/ACT10_B_1/metadata.json",
+      "categoryFromPath": "Fall",
+      "sha256": "6d199d74662691bf5694ad19a8b067fcf4c4ed7c5836f5bb12acbb6b327d985e",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 14,
+        "locationId": 2,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 14,
+        "locationId": 2,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_14_LOC2/ACT10_F_2/metadata.json",
+      "categoryFromPath": "Fall",
+      "sha256": "e1413a06d40dbe1e04d0810d62cf4f3b82123033d7639843c32a688668281b1b",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 14,
+        "locationId": 2,
+        "actionId": 10,
+        "side": "F",
+        "attempt": 2
+      },
+      "metadataFields": {
+        "subjectId": 14,
+        "locationId": 2,
+        "actionId": 10,
+        "side": "F",
+        "attempt": 2
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_15_LOC5/ACT10_B_1/metadata.json",
+      "categoryFromPath": "Fall",
+      "sha256": "1a7cf796967d51a839222350c48f8bb3aa342a343d2f64813b898e47f78a2c3a",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 15,
+        "locationId": 5,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 15,
+        "locationId": 5,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_16_LOC1/ACT10_B_1/metadata.json",
+      "categoryFromPath": "Fall",
+      "sha256": "6ea197670db2c07a947e9d92c24aac791e5277c3df36c1acb11d90f7704919db",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 16,
+        "locationId": 1,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 16,
+        "locationId": 1,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_17_LOC1/ACT10_B_1/metadata.json",
+      "categoryFromPath": "Fall",
+      "sha256": "2e8b067c4b009a190538a619915902b0001a4681c6db9ae815ebfa6df74270a9",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 17,
+        "locationId": 1,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 17,
+        "locationId": 1,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_18_LOC1/ACT10_B_1/metadata.json",
+      "categoryFromPath": "Fall",
+      "sha256": "d5ed72f7eaf7267db4ef3dc06c1fac581b60b1917222d298abb74df4fca07256",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 18,
+        "locationId": 1,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 18,
+        "locationId": 1,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_20_LOC1/ACT10_B_1/metadata.json",
+      "categoryFromPath": "Fall",
+      "sha256": "465bee0bd8963d2a6f3a6821605568f061f37225908bee28aba9bb6875913932",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 20,
+        "locationId": 1,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 20,
+        "locationId": 1,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_21_LOC1/ACT10_B_1/metadata.json",
+      "categoryFromPath": "Fall",
+      "sha256": "5992dab97e582895bc68534b477113be1852006aa94c45f27307a78d5efe7740",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 21,
+        "locationId": 1,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 21,
+        "locationId": 1,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_22_LOC1/ACT10_B_1/metadata.json",
+      "categoryFromPath": "Fall",
+      "sha256": "d894bb8f71ac58bcb020fab1b946dd15913a986bdf4bb46c56a43281798cad9a",
+      "keys": [
+        "actionId",
+        "attempt",
+        "locationId",
+        "side",
+        "subjectId"
+      ],
+      "pathFields": {
+        "subjectId": 22,
+        "locationId": 1,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "metadataFields": {
+        "subjectId": 22,
+        "locationId": 1,
+        "actionId": 10,
+        "side": "B",
+        "attempt": 1
+      },
+      "disagreements": [],
+      "additionalKeys": []
+    }
+  ],
+  "limitations": [
+    "Only this deterministic sample was inspected; other metadata and text/CSV companions remain unexamined.",
+    "Matching path fields do not verify actions, timed intervals, person identity or negative exposure.",
+    "No video was decoded and no evaluation split or accuracy result was produced."
+  ]
+}

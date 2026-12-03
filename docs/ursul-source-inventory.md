@@ -74,6 +74,11 @@ media downloads. No application UI changed; no visual check applies.
 
 ## Next gate
 
+December 2 follow-up: a [43-file companion-metadata sample](ursul-metadata-audit.md)
+matches the path identifiers but contains no timed-event fields. This advances
+metadata inspection only; other annotation formats and actual videos remain
+unexamined. The November 29 record below is retained as the earlier inventory.
+
 1. Inspect companion metadata and annotation semantics before choosing clips.
    Do not infer timed events from the Fall folder or count every ADL second as
    independently verified negative exposure.
