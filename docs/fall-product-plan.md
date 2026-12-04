@@ -5,6 +5,12 @@ operational gates; this page tracks the next engineering decisions and schedule.
 
 ## What works today
 
+December 3 annotation follow-up: the [86-file companion audit](ursul-companion-audit.md)
+identifies sensor logs and filtered-acceleration tables in the 43-folder sample,
+with no event-interval columns. Thirty video/text filename pairs differ, and
+every sampled text log repeats timestamp strings. These clocks cannot stand in
+for verified video alignment or timed fall labels; no detector scoring occurred.
+
 December 2 annotation follow-up: the [Ursul metadata sample](ursul-metadata-audit.md)
 verifies 43 companion JSON files across source subject/category pairs and the
 filename flagged for review. All match their folder identifiers, but none of

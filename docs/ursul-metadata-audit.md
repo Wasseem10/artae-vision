@@ -59,6 +59,11 @@ network or media downloads. No application UI changed, so no visual check applie
 
 ## Next decision
 
+December 3 follow-up: the [text/CSV companion audit](ursul-companion-audit.md)
+finds sensor logs and filtered-acceleration tables in all 43 sampled folders.
+They do not supply event intervals, and video/sensor synchronization remains
+unverified. The earlier JSON observations above remain unchanged.
+
 Inspect the remaining text/CSV annotation formats and the action-ID definitions.
 If no suitable event intervals exist, a separate labeling protocol is needed
 before event-window scoring; folder labels alone could support only a clearly

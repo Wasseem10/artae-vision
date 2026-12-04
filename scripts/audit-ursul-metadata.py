@@ -13,15 +13,18 @@ import zlib
 ROOT = Path(__file__).resolve().parents[1]
 inventory = runpy.run_path(str(ROOT / "scripts/inventory-ursul-source.py"))
 MAX_MEMBER = 16384
+MAX_TEXT_COMPANION = 2 * 1024 * 1024
 FIELDS = ("subjectId", "locationId", "actionId", "side", "attempt")
 
 
-def read_member(info, directory_offset, fetch):
+def read_member(info, directory_offset, fetch, *, text_companion=False):
     """Read only bounded stored/deflated metadata and verify its name/size/CRC."""
-    if (not info.filename.endswith("/metadata.json") or info.flag_bits & 1
-            or info.compress_type not in (0, 8) or not 0 < info.file_size <= MAX_MEMBER
-            or not 0 < info.compress_size <= MAX_MEMBER):
-        raise ValueError("Unsupported or oversized metadata member")
+    limit = MAX_TEXT_COMPANION if text_companion else MAX_MEMBER
+    suffixes = (".txt", ".csv") if text_companion else ("/metadata.json",)
+    if (not info.filename.endswith(suffixes) or info.flag_bits & 1
+            or info.compress_type not in (0, 8) or not 0 < info.file_size <= limit
+            or not 0 < info.compress_size <= limit):
+        raise ValueError("Unsupported or oversized companion member")
     start = info.header_offset + directory_offset
     header = fetch(start, 30)
     if len(header) != 30:
@@ -41,12 +44,12 @@ def read_member(info, directory_offset, fetch):
     payload = tail[name_length + extra_length:]
     if method == 8:
         decoder = zlib.decompressobj(-15)
-        data = decoder.decompress(payload, MAX_MEMBER + 1)
+        data = decoder.decompress(payload, limit + 1)
         if not decoder.eof or decoder.unused_data or decoder.unconsumed_tail:
             raise ValueError("Invalid or oversized deflate stream")
     else:
         data = payload
-    if len(data) != info.file_size or len(data) > MAX_MEMBER or zlib.crc32(data) != info.CRC:
+    if len(data) != info.file_size or len(data) > limit or zlib.crc32(data) != info.CRC:
         raise ValueError("Metadata size or CRC mismatch")
     return data, len(header) + len(tail)
 
