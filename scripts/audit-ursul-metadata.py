@@ -14,13 +14,16 @@ ROOT = Path(__file__).resolve().parents[1]
 inventory = runpy.run_path(str(ROOT / "scripts/inventory-ursul-source.py"))
 MAX_MEMBER = 16384
 MAX_TEXT_COMPANION = 2 * 1024 * 1024
+MAX_VIDEO_SAMPLE = 3 * 1024 * 1024
 FIELDS = ("subjectId", "locationId", "actionId", "side", "attempt")
 
 
-def read_member(info, directory_offset, fetch, *, text_companion=False):
+def read_member(info, directory_offset, fetch, *, text_companion=False, video_sample=False):
     """Read only bounded stored/deflated metadata and verify its name/size/CRC."""
-    limit = MAX_TEXT_COMPANION if text_companion else MAX_MEMBER
-    suffixes = (".txt", ".csv") if text_companion else ("/metadata.json",)
+    if text_companion and video_sample:
+        raise ValueError("Choose exactly one member mode")
+    limit = MAX_VIDEO_SAMPLE if video_sample else MAX_TEXT_COMPANION if text_companion else MAX_MEMBER
+    suffixes = (".mp4",) if video_sample else (".txt", ".csv") if text_companion else ("/metadata.json",)
     if (not info.filename.endswith(suffixes) or info.flag_bits & 1
             or info.compress_type not in (0, 8) or not 0 < info.file_size <= limit
             or not 0 < info.compress_size <= limit):

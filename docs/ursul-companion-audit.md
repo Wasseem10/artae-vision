@@ -1,5 +1,8 @@
 # Separate sensor clocks from video event labels
 
+Follow-up: the [December 5 video audit](ursul-video-audit.md) now checks the
+43 selected MP4 payloads. The observations below describe the earlier text-only run.
+
 December 3, 2026. The text/CSV files accompanying the previously selected
 [43 metadata folders](ursul-metadata-audit.md) were inspected before assigning
 an evaluation clock or fall intervals. The sampled files have sensor-data

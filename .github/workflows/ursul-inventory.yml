@@ -1,10 +1,10 @@
 name: Source inventory integrity
 on:
   pull_request:
-    paths: ["scripts/inventory-ursul-source.py", "scripts/audit-ursul-metadata.py", "scripts/audit-ursul-companions.py", "tests/benchmarks/test_ursul_companions.py", "tests/benchmarks/test_ursul_metadata.py", "tests/benchmarks/test_ursul_inventory.py", ".github/workflows/ursul-inventory.yml"]
+    paths: ["scripts/inventory-ursul-source.py", "scripts/audit-ursul-metadata.py", "scripts/audit-ursul-companions.py", "scripts/audit-ursul-video.py", "tests/benchmarks/test_ursul_video.py", "tests/benchmarks/test_ursul_companions.py", "tests/benchmarks/test_ursul_metadata.py", "tests/benchmarks/test_ursul_inventory.py", ".github/workflows/ursul-inventory.yml"]
   push:
     branches: [main]
-    paths: ["scripts/inventory-ursul-source.py", "scripts/audit-ursul-metadata.py", "scripts/audit-ursul-companions.py", "tests/benchmarks/test_ursul_companions.py", "tests/benchmarks/test_ursul_metadata.py", "tests/benchmarks/test_ursul_inventory.py", ".github/workflows/ursul-inventory.yml"]
+    paths: ["scripts/inventory-ursul-source.py", "scripts/audit-ursul-metadata.py", "scripts/audit-ursul-companions.py", "scripts/audit-ursul-video.py", "tests/benchmarks/test_ursul_video.py", "tests/benchmarks/test_ursul_companions.py", "tests/benchmarks/test_ursul_metadata.py", "tests/benchmarks/test_ursul_inventory.py", ".github/workflows/ursul-inventory.yml"]
 permissions:
   contents: read
 jobs:

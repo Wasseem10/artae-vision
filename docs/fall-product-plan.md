@@ -5,6 +5,13 @@ operational gates; this page tracks the next engineering decisions and schedule.
 
 ## What works today
 
+December 5 media follow-up: the [43-video payload audit](ursul-video-audit.md)
+decodes 2,429 frames with matching declared counts and no flagged clock/corruption
+errors. These clips are only about 1.87–1.90 seconds each; 22 start at nonzero
+presentation timestamps. This establishes usable decoder inputs, not timed
+labels, continuous negative exposure or improved detection accuracy. Resolve
+action coverage and annotation clocks before running an evaluation.
+
 December 3 annotation follow-up: the [86-file companion audit](ursul-companion-audit.md)
 identifies sensor logs and filtered-acceleration tables in the 43-folder sample,
 with no event-interval columns. Thirty video/text filename pairs differ, and
