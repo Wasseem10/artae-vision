@@ -5,6 +5,31 @@ operational gates; this page tracks the next engineering decisions and schedule.
 
 ## What works today
 
+December 5 media follow-up: the [43-video payload audit](ursul-video-audit.md)
+decodes 2,429 frames with matching declared counts and no flagged clock/corruption
+errors. These clips are only about 1.87–1.90 seconds each; 22 start at nonzero
+presentation timestamps. This establishes usable decoder inputs, not timed
+labels, continuous negative exposure or improved detection accuracy. Resolve
+action coverage and annotation clocks before running an evaluation.
+
+December 3 annotation follow-up: the [86-file companion audit](ursul-companion-audit.md)
+identifies sensor logs and filtered-acceleration tables in the 43-folder sample,
+with no event-interval columns. Thirty video/text filename pairs differ, and
+every sampled text log repeats timestamp strings. These clocks cannot stand in
+for verified video alignment or timed fall labels; no detector scoring occurred.
+
+December 2 annotation follow-up: the [Ursul metadata sample](ursul-metadata-audit.md)
+verifies 43 companion JSON files across source subject/category pairs and the
+filename flagged for review. All match their folder identifiers, but none of
+these sampled files contains timed-event labels. Other annotation formats and
+video payloads must be inspected before freezing an evaluation protocol.
+
+November 29 data-preparation follow-up: the [next-source index audit](ursul-source-inventory.md)
+inspects the Ursul archive through bounded HTTP ranges. It separates 2,014
+subject-grouped video paths from three timelapse entries and records subject/class
+imbalance before a split is chosen. No video payloads or models were evaluated;
+annotation and media verification remain the next step.
+
 `/live` runs pose inference in the browser, creates a possible-fall incident on
 the staged sample, records playable evidence, and supports local human review.
 The fall/sitting smoke test passes with the API unavailable. The current rule
