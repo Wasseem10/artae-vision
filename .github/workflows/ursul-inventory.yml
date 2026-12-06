@@ -1,10 +1,10 @@
 name: Source inventory integrity
 on:
   pull_request:
-    paths: ["scripts/inventory-ursul-source.py", "scripts/audit-ursul-metadata.py", "scripts/audit-ursul-companions.py", "scripts/audit-ursul-video.py", "tests/benchmarks/test_ursul_video.py", "tests/benchmarks/test_ursul_companions.py", "tests/benchmarks/test_ursul_metadata.py", "tests/benchmarks/test_ursul_inventory.py", ".github/workflows/ursul-inventory.yml"]
+    paths: ["scripts/inventory-ursul-source.py", "scripts/audit-ursul-metadata.py", "scripts/audit-ursul-companions.py", "scripts/audit-ursul-video.py", "scripts/build-ursul-review.py", "scripts/check-ursul-review.cjs", "scripts/templates/ursul-review.html", "tests/benchmarks/test_ursul_review.py", "tests/benchmarks/test_ursul_video.py", "tests/benchmarks/test_ursul_companions.py", "tests/benchmarks/test_ursul_metadata.py", "tests/benchmarks/test_ursul_inventory.py", ".github/workflows/ursul-inventory.yml"]
   push:
     branches: [main]
-    paths: ["scripts/inventory-ursul-source.py", "scripts/audit-ursul-metadata.py", "scripts/audit-ursul-companions.py", "scripts/audit-ursul-video.py", "tests/benchmarks/test_ursul_video.py", "tests/benchmarks/test_ursul_companions.py", "tests/benchmarks/test_ursul_metadata.py", "tests/benchmarks/test_ursul_inventory.py", ".github/workflows/ursul-inventory.yml"]
+    paths: ["scripts/inventory-ursul-source.py", "scripts/audit-ursul-metadata.py", "scripts/audit-ursul-companions.py", "scripts/audit-ursul-video.py", "scripts/build-ursul-review.py", "scripts/check-ursul-review.cjs", "scripts/templates/ursul-review.html", "tests/benchmarks/test_ursul_review.py", "tests/benchmarks/test_ursul_video.py", "tests/benchmarks/test_ursul_companions.py", "tests/benchmarks/test_ursul_metadata.py", "tests/benchmarks/test_ursul_inventory.py", ".github/workflows/ursul-inventory.yml"]
 permissions:
   contents: read
 jobs:
@@ -17,3 +17,16 @@ jobs:
         with:
           python-version: "3.11"
       - run: python -m unittest discover -s tests/benchmarks -p 'test_ursul*.py' -v
+  review-ui:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: npm install --prefix "$RUNNER_TEMP/review-browser" --no-audit --no-fund playwright@1.63.0
+      - run: node "$RUNNER_TEMP/review-browser/node_modules/playwright/cli.js" install --with-deps chromium
+      - run: node scripts/check-ursul-review.cjs
+        env:
+          ARTAE_PLAYWRIGHT_PATH: ${{ runner.temp }}/review-browser/node_modules/playwright

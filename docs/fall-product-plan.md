@@ -5,6 +5,12 @@ operational gates; this page tracks the next engineering decisions and schedule.
 
 ## What works today
 
+December 6 review follow-up: the [local frame-review packet](ursul-review-packet.md)
+makes all 2,429 decoded frames available with original PTS and supports exporting
+unverified action, coverage, person-count and interval drafts. No real labels
+were completed or detector scores produced. Independent review and adjudication
+remain the next gate; this development tool does not change `/live`.
+
 December 5 media follow-up: the [43-video payload audit](ursul-video-audit.md)
 decodes 2,429 frames with matching declared counts and no flagged clock/corruption
 errors. These clips are only about 1.87–1.90 seconds each; 22 start at nonzero

@@ -1,5 +1,8 @@
 # Check actual video payloads before detector evaluation
 
+Follow-up: the [December 6 review packet](ursul-review-packet.md) exposes every
+decoded frame for manual annotation drafts; labels remain unverified.
+
 December 5, 2026. The same deterministic development sample used for the
 [metadata](ursul-metadata-audit.md) and [sensor companion](ursul-companion-audit.md)
 audits now has downloaded, hashed and decoded MP4 payloads. This is data
