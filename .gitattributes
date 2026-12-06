@@ -13,3 +13,5 @@
 *.png binary
 *.jpg binary
 *.jpeg binary
+scripts/templates/ursul-review.html text eol=lf
+scripts/check-ursul-review.cjs text eol=lf
