@@ -5,6 +5,12 @@ operational gates; this page tracks the next engineering decisions and schedule.
 
 ## What works today
 
+December 7 reliability follow-up: [camera startup](camera-startup-2026-12-07.md)
+now times out unanswered permission requests after 30 seconds, cancels the wait
+on Stop and releases streams delivered after cancellation or timeout. A late
+grant cannot replace a newer session's camera. This is a demo recovery change;
+independent labels and longer multi-person/negative footage still gate accuracy.
+
 November 27 reliability follow-up: [browser-storage connection setup](storage-open-timeout-2026-11-27.md)
 now fails after 15 seconds instead of leaving a review stuck saving indefinitely.
 Late connections are closed, drafts remain available for retry, and the browser

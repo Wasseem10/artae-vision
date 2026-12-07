@@ -12,6 +12,7 @@ import { type PoseWindowModel } from "@/lib/pose-window-fall";
 import { FusedMultiPersonFallRule } from "@/lib/multi-person-fall";
 import { InferenceHealth, type InferenceSummary } from "@/lib/inference-health";
 import { VideoSourceHealth } from "@/lib/video-source-health";
+import { openCamera } from "@/lib/camera-access";
 import windowModel from "@/lib/fall-window-model.json";
 import {
   createCloudSession,
@@ -614,14 +615,16 @@ export function BrowserMonitor({ workspace = false, experience = "general" }: { 
           : "Opening video…",
       );
       if (source === "webcam") {
-        media = await navigator.mediaDevices.getUserMedia({
+        const cameraStart = new AbortController();
+        cancelLoading = () => cameraStart.abort();
+        media = await openCamera(() => navigator.mediaDevices.getUserMedia({
           video: {
             width: { ideal: 1280 },
             height: { ideal: 720 },
             frameRate: { ideal: 24 },
           },
           audio: false,
-        });
+        }), cameraStart.signal).finally(() => { cancelLoading = undefined; });
         if (stopped) {
           media.getTracks().forEach((t) => t.stop());
           return;
