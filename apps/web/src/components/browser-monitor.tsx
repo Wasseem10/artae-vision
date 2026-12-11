@@ -880,6 +880,13 @@ export function BrowserMonitor({ workspace = false, experience = "general" }: { 
           stop();
           return;
         }
+        // Muted/disabled tracks can still yield an advancing video clock. Do not
+        // analyze their placeholder frames or carry fall history across the gap.
+        if (media?.getVideoTracks().some((track) => track.muted || !track.enabled)) {
+          setProblem("Monitoring stopped because the camera stopped supplying video. Existing results and available footage are kept. Check the camera and start a new session.");
+          stop();
+          return;
+        }
         // A frozen input may leave no worker request pending, so the model's
         // response watchdog cannot detect it. Normal EOF keeps its final-frame grace period.
         if (!video.ended && sourceHealth.stalled(video.currentTime, video.readyState, performance.now())) {

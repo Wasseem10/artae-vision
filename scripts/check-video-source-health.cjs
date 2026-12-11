@@ -7,16 +7,17 @@ const { chromium } = require(require.resolve('playwright', { paths: [path.resolv
 const url = process.env.ARTAE_TEST_URL || 'http://127.0.0.1:3330/live';
 const origin = new URL(url).origin;
 assert.ok(['127.0.0.1', 'localhost', '[::1]'].includes(new URL(url).hostname), 'Local QA only');
+const baseline = process.argv.includes('--expect-unprotected-camera');
 
 async function main() {
   const browser = await chromium.launch({ channel: process.env.ARTAE_TEST_BROWSER || 'chrome', headless: true,
     args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader',
       '--use-fake-device-for-media-stream', '--use-fake-ui-for-media-stream'] });
-  const output = path.resolve(__dirname, '../artifacts/video-source-health');
+  const output = path.resolve(__dirname, '../artifacts/video-source-health', baseline ? 'camera-signal-before' : '.');
   await fs.mkdir(output, { recursive: true });
   const results = [];
   try {
-    for (const mode of ['frozen-video', 'brief-pause', 'camera-ended']) {
+    for (const mode of baseline ? ['camera-disabled', 'camera-muted'] : ['frozen-video', 'brief-pause', 'camera-ended', 'camera-disabled', 'camera-muted']) {
       const context = await browser.newContext({ viewport: { width: 1440, height: 1000 } });
       try {
         await context.route('**/*', route => {
@@ -49,7 +50,7 @@ async function main() {
         const page = await context.newPage(), errors = [];
         page.on('pageerror', error => errors.push(error.message));
         await page.goto(url);
-        if (mode === 'camera-ended') await page.getByLabel('2. Connect video').selectOption('webcam');
+        if (mode.startsWith('camera-')) await page.getByLabel('2. Connect video').selectOption('webcam');
         else if (mode === 'brief-pause') await page.getByLabel('Sample scenario').selectOption('sitting');
         const start = () => page.getByRole('button', { name: 'Start agent', exact: true }).click();
         const analyzed = () => page.evaluate(() => Number(document.body.innerText.match(/(\d+) frames analyzed/)?.[1]));
@@ -60,10 +61,23 @@ async function main() {
           await page.getByRole('button', { name: 'Review footage', exact: true }).first().waitFor({ timeout: 30000 });
           eventsBefore = await page.getByRole('button', { name: /^Review (footage|incident)$/ }).count();
           await page.locator('video:not([controls])').evaluate(video => video.pause());
-        } else if (mode === 'camera-ended') {
+        } else if (mode.startsWith('camera-')) {
           const labels = await page.evaluate(() => window.__sourceQA.tracks.map(track => track.label));
           assert.ok(labels.length && labels.every(label => /fake/i.test(label)), 'Only synthetic camera input permitted');
-          await page.evaluate(() => window.__sourceQA.tracks.forEach(track => track.stop()));
+          const before = await analyzed();
+          await page.evaluate(mode => window.__sourceQA.tracks.forEach(track => {
+            if (mode === 'camera-ended') track.stop();
+            else if (mode === 'camera-disabled') track.enabled = false;
+            // Controlled read-only source signal; does not simulate a real OS interruption.
+            else Object.defineProperty(track, 'muted', { configurable: true, get: () => true });
+          }), mode);
+          if (baseline) {
+            await page.waitForFunction(n => Number(document.body.innerText.match(/(\d+) frames analyzed/)?.[1]) >= n + 5, before, { timeout: 10000 });
+            assert.equal(await page.getByRole('button', { name: 'Stop agent', exact: true }).count(), 1);
+            results.push({ mode, continuedAfterSignalLoss: true });
+            await page.getByRole('button', { name: 'Stop agent', exact: true }).click();
+            continue;
+          }
         } else {
           await page.locator('video:not([controls])').evaluate(video => video.pause());
           await page.waitForTimeout(3000);
@@ -75,10 +89,20 @@ async function main() {
           assert.equal(await page.getByRole('alert').filter({ hasText: 'video source stopped advancing' }).count(), 0);
         }
         if (mode !== 'brief-pause') {
-          const reason = mode === 'camera-ended' ? 'camera disconnected' : 'video source stopped advancing for 15 seconds';
+          const reason = mode === 'camera-ended' ? 'camera disconnected' : mode.startsWith('camera-')
+            ? 'camera stopped supplying video' : 'video source stopped advancing for 15 seconds';
           await page.getByRole('alert').filter({ hasText: reason }).waitFor({ timeout: 22000 });
           await page.getByText('Monitoring stopped', { exact: true }).waitFor();
           assert.equal(await page.getByRole('button', { name: 'Stop agent', exact: true }).count(), 0);
+          if (mode.startsWith('camera-')) {
+            assert.ok(await page.evaluate(() => window.__sourceQA.tracks.every(track => track.readyState === 'ended')));
+            // A source becoming available again must not silently resume the old fall history.
+            await page.evaluate(() => window.__sourceQA.tracks.forEach(track => {
+              track.enabled = true;
+              if (Object.hasOwn(track, 'muted')) delete track.muted;
+              track.dispatchEvent(new Event('unmute'));
+            }));
+          }
           assert.ok(await page.evaluate(() => window.__sourceQA.terminated > 0));
           assert.ok(await page.evaluate(() => window.__sourceQA.captureTracks.length > 0 && window.__sourceQA.captureTracks.every(track => track.readyState === 'ended')));
           const stoppedFrames = await analyzed();
@@ -112,7 +136,7 @@ async function main() {
         console.log(`${mode}: passed`);
       } finally { await context.close(); }
     }
-    await fs.writeFile(path.join(output, 'results.json'), JSON.stringify({ browser: browser.version(), results }, null, 2) + '\n');
+    await fs.writeFile(path.join(output, 'results.json'), JSON.stringify({ browser: browser.version(), baseline, results }, null, 2) + '\n');
   } finally { await browser.close(); }
 }
 main().catch(error => { console.error(error); process.exitCode = 1; });

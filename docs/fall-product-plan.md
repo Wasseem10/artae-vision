@@ -5,6 +5,12 @@ operational gates; this page tracks the next engineering decisions and schedule.
 
 ## What works today
 
+December 10 reliability follow-up: [camera signal loss](camera-signal-loss-2026-12-10.md)
+now stops a session when an input video track is muted or disabled, even if its
+video clock advances. Cleanup retains available results and requires an explicit
+fresh start; an unmute cannot resume old fall history. This is demo reliability,
+not improved detector accuracy or validation of hardware interruptions.
+
 December 7 reliability follow-up: [camera startup](camera-startup-2026-12-07.md)
 now times out unanswered permission requests after 30 seconds, cancels the wait
 on Stop and releases streams delivered after cancellation or timeout. A late
