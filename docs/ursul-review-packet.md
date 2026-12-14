@@ -5,6 +5,10 @@ event intervals. A local review packet now makes their full decoded frame
 sequences inspectable and keeps proposed annotations separate from evidence.
 This is developer evaluation tooling, not a second product workflow.
 
+December 13 follow-up: run the [packet integrity verifier](ursul-review-integrity.md)
+before review to check the generated viewer, timeline and image bytes against the
+committed build record. This verifies files, not annotations.
+
 ## Use the packet
 
 ```powershell

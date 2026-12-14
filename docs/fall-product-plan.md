@@ -5,6 +5,12 @@ operational gates; this page tracks the next engineering decisions and schedule.
 
 ## What works today
 
+December 13 evidence follow-up: the [review-packet integrity check](ursul-review-integrity.md)
+verifies all 2,429 JPEGs, the viewer and manifest against the committed build
+record before annotation. A changed file or self-consistent replacement manifest
+is rejected. This establishes file provenance only; independent labels and
+adjudication remain unresolved, and no detector was run or promoted.
+
 December 6 review follow-up: the [local frame-review packet](ursul-review-packet.md)
 makes all 2,429 decoded frames available with original PTS and supports exporting
 unverified action, coverage, person-count and interval drafts. No real labels
