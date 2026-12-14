@@ -1,0 +1,210 @@
+{
+  "archiveEntries": 22397,
+  "nonResourceForkMp4Entries": 2017,
+  "subjectGroupedVideoCandidates": 2014,
+  "categoryCountsFromPaths": {
+    "ADL": 1017,
+    "Fall": 997
+  },
+  "subjectIds": 29,
+  "locationIds": [
+    "1",
+    "2",
+    "3",
+    "4",
+    "5"
+  ],
+  "subjects": [
+    {
+      "subjectId": "01",
+      "ADL": 54,
+      "Fall": 43
+    },
+    {
+      "subjectId": "02",
+      "ADL": 52,
+      "Fall": 34
+    },
+    {
+      "subjectId": "03",
+      "ADL": 41,
+      "Fall": 30
+    },
+    {
+      "subjectId": "04",
+      "ADL": 60,
+      "Fall": 41
+    },
+    {
+      "subjectId": "05",
+      "ADL": 15,
+      "Fall": 45
+    },
+    {
+      "subjectId": "06",
+      "ADL": 65,
+      "Fall": 45
+    },
+    {
+      "subjectId": "07",
+      "ADL": 52,
+      "Fall": 51
+    },
+    {
+      "subjectId": "08",
+      "ADL": 52,
+      "Fall": 51
+    },
+    {
+      "subjectId": "09",
+      "ADL": 52,
+      "Fall": 52
+    },
+    {
+      "subjectId": "10",
+      "ADL": 53,
+      "Fall": 45
+    },
+    {
+      "subjectId": "11",
+      "ADL": 0,
+      "Fall": 52
+    },
+    {
+      "subjectId": "12",
+      "ADL": 0,
+      "Fall": 49
+    },
+    {
+      "subjectId": "13",
+      "ADL": 28,
+      "Fall": 52
+    },
+    {
+      "subjectId": "14",
+      "ADL": 48,
+      "Fall": 51
+    },
+    {
+      "subjectId": "15",
+      "ADL": 0,
+      "Fall": 50
+    },
+    {
+      "subjectId": "16",
+      "ADL": 0,
+      "Fall": 50
+    },
+    {
+      "subjectId": "17",
+      "ADL": 0,
+      "Fall": 52
+    },
+    {
+      "subjectId": "18",
+      "ADL": 0,
+      "Fall": 52
+    },
+    {
+      "subjectId": "19",
+      "ADL": 53,
+      "Fall": 0
+    },
+    {
+      "subjectId": "20",
+      "ADL": 43,
+      "Fall": 49
+    },
+    {
+      "subjectId": "21",
+      "ADL": 0,
+      "Fall": 52
+    },
+    {
+      "subjectId": "22",
+      "ADL": 0,
+      "Fall": 51
+    },
+    {
+      "subjectId": "23",
+      "ADL": 49,
+      "Fall": 0
+    },
+    {
+      "subjectId": "24",
+      "ADL": 52,
+      "Fall": 0
+    },
+    {
+      "subjectId": "25",
+      "ADL": 52,
+      "Fall": 0
+    },
+    {
+      "subjectId": "26",
+      "ADL": 47,
+      "Fall": 0
+    },
+    {
+      "subjectId": "27",
+      "ADL": 45,
+      "Fall": 0
+    },
+    {
+      "subjectId": "28",
+      "ADL": 52,
+      "Fall": 0
+    },
+    {
+      "subjectId": "29",
+      "ADL": 52,
+      "Fall": 0
+    }
+  ],
+  "excludedVideos": [
+    {
+      "name": "VideoDataset/timelapse.mp4",
+      "reason": "No subject/location/activity clip path; exclude pending review"
+    },
+    {
+      "name": "VideoDataset/Fall/timelapse_20x.mp4",
+      "reason": "No subject/location/activity clip path; exclude pending review"
+    },
+    {
+      "name": "VideoDataset/Fall/timelapse_20x_v2.mp4",
+      "reason": "No subject/location/activity clip path; exclude pending review"
+    }
+  ],
+  "repeatedRecordingIds": [],
+  "filenameReviewCandidates": [
+    "VideoDataset/Fall/SBJ_14_LOC2/ACT10_F_2/20240917125928.broken.mp4"
+  ],
+  "clipsWithoutCompanionMetadata": [],
+  "schemaVersion": 1,
+  "source": "https://api.figshare.com/v2/articles/28596332",
+  "doi": "10.6084/m9.figshare.28596332.v2",
+  "licenseAsPublished": {
+    "value": 1,
+    "name": "CC BY 4.0",
+    "url": "https://creativecommons.org/licenses/by/4.0/"
+  },
+  "archiveUrl": "https://ndownloader.figshare.com/files/52990358",
+  "archiveBytesAsPublished": 2529520868,
+  "archiveMd5AsPublished": "c784167d08f2fa94e3afd36cec758e1f",
+  "fullArchiveHashVerified": false,
+  "videoPayloadsFetched": 0,
+  "newInference": false,
+  "promoted": false,
+  "annotationContentsInspected": false,
+  "metadataSha256": "4ec57cd2a522cdd45b141ce3819a9e5ed90be3a7e2a683ab36970bb79a1757c3",
+  "centralDirectorySha256": "aac9efabcbc596a86de7a6fe8be99ea9a4e9b0cff43145529fcebab5b4947346",
+  "endRecordSha256": "99d534630cc53509fc8c02cb9073c868debc2387eeca3f207a7be02cb4a6df9b",
+  "archiveBytesFetched": 2941807,
+  "centralDirectoryOffset": 2526579061,
+  "scriptSha256": "92cef827460c8031b5ccf7b7d86d4ec8dd95c2747d15d18851350b655603d59c",
+  "limitations": [
+    "Path categories and subject IDs are source metadata, not independently verified labels or identities.",
+    "ZIP CRCs and index hashes do not verify video payloads. No video duration, person count or event interval was measured.",
+    "No split is frozen and no generalization or field-reliability claim follows from this inventory."
+  ]
+}
