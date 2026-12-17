@@ -111,7 +111,7 @@ async function main() {
           assert.equal(await page.getByRole('button', { name: /^Review (footage|incident)$/ }).count(), eventsBefore);
           if (mode === 'frozen-video') {
             const footage = page.getByRole('heading', { name: 'Recorded footage', exact: true }).locator('..');
-            await footage.getByRole('button').filter({ hasText: /^\d+:\d+–/ }).first().click();
+            await footage.getByRole('button').filter({ hasText: /^\d+:\d+(?:\.\d{3})?–/ }).first().click();
             await page.waitForFunction(() => {
               const video = document.querySelector('video[aria-label="Recorded footage playback"]');
               return video?.readyState >= 2 && video.videoWidth > 0 && !video.error;

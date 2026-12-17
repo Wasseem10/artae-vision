@@ -49,7 +49,7 @@ import {
 import styles from "./instant-demo.module.css";
 
 import { buildIncidentReport, renderIncidentReportHtml } from "@/lib/incident-report";
-import { clipForEvent, recordingGapSeconds } from "@/lib/event-evidence";
+import { clipForEvent, formatEvidenceTime, recordingGapSeconds } from "@/lib/event-evidence";
 import { startSegmentedRecording, type RecordingState } from "@/lib/segment-recorder";
 import { EvidencePlayback } from "./evidence-playback";
 
@@ -1310,11 +1310,12 @@ export function BrowserMonitor({ workspace = false, experience = "general" }: { 
               <p>{session?.clips.length ? "Select a segment to replay, or open an alert to review its evidence." : sessionRecording?.state === "finalizing" ? "Finishing the recording. Available footage will appear here." : evidencePending ? "Recording the first segment. Evidence becomes playable in about 10 seconds." : session ? "No recorded footage is available for this session." : "Start a session to capture evidence. Recordings and alerts remain after stopping."}</p>
               {replay && !reviewEvent && <EvidencePlayback key={replay.url} url={replay.url}
                 seek={replay.seek} videoRef={playbackRef} label="Recorded footage playback" />}
+              {!!session?.clips.length && <p>Segment times are approximate offsets from session start (minutes:seconds.milliseconds).</p>}
               <div className={styles.clipList}>
                 {session?.clips.map((clip) => (
                   <button key={clip.id} onClick={() => playClip(clip)}>
-                    {formatTime(clip.start)}–
-                    {formatTime(clip.start + clip.duration)}{" "}
+                    {formatEvidenceTime(clip.start)}–
+                    {formatEvidenceTime(clip.start + clip.duration)}{" "}
                     {clip.saved ? " · Account saved" : ""}
                   </button>
                 ))}
@@ -1342,7 +1343,7 @@ export function BrowserMonitor({ workspace = false, experience = "general" }: { 
                     <div>
                       <strong>{event.title}</strong>
                       <small>
-                        {formatTime(event.at)} · {event.visibility > 0 ? `Pose visibility ${Math.round(event.visibility * 100)}% · not fall confidence` : "AWS visual observation · review required"}
+                        {formatEvidenceTime(event.at)} · {event.visibility > 0 ? `Pose visibility ${Math.round(event.visibility * 100)}% · not fall confidence` : "AWS visual observation · review required"}
                       </small>
                       <span>{event.reviewOnly
                         ? "Review suggestion · this device · no caregiver alert"
@@ -1504,7 +1505,7 @@ export function BrowserMonitor({ workspace = false, experience = "general" }: { 
         </div>
       </section>
       <dialog ref={reviewDialogRef} className={styles.reviewDialog} aria-labelledby="incident-review-title" onCancel={() => setSelectedReviewId(null)} onClose={() => setSelectedReviewId(null)}>
-        {reviewEvent && <><header><div><small>INCIDENT REVIEW · {formatTime(reviewEvent.at)}</small><h2 id="incident-review-title">{reviewEvent.title}</h2></div><button type="button" onClick={() => reviewDialogRef.current?.close()} aria-label="Close incident review">Close</button></header>
+        {reviewEvent && <><header><div><small>INCIDENT REVIEW · {formatEvidenceTime(reviewEvent.at)}</small><h2 id="incident-review-title">{reviewEvent.title}</h2></div><button type="button" onClick={() => reviewDialogRef.current?.close()} aria-label="Close incident review">Close</button></header>
           <p>{replay ? reviewGap > 0 ? "Playback opens the nearest available segment." : "Playback starts up to three seconds before this event." : "Review the incident details and record what you observed."} {running ? "Monitoring continues while you review." : "This session has stopped; available evidence is kept."}</p>
           {reviewGap > 0 && <p className={styles.evidenceNotice} role="status"><strong>Nearby recording only.</strong> This segment’s recorded interval does not include the event timestamp (about {Math.max(1, Math.round(reviewGap * 1000))} ms gap). Review surrounding footage before deciding.</p>}
           <div className={styles.reviewBody}><div>{replay && <EvidencePlayback key={replay.url} url={replay.url}

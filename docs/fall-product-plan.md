@@ -5,6 +5,12 @@ operational gates; this page tracks the next engineering decisions and schedule.
 
 ## What works today
 
+December 16 evidence follow-up: [timestamp display](evidence-time-display-2026-12-16.md)
+retains fractional seconds in footage labels and incident times, so a short
+recording no longer appears to have zero duration merely because its endpoints
+fall within one second. These are approximate session offsets, not verified
+frame timestamps. Detection and recorded evidence are unchanged.
+
 December 10 reliability follow-up: [camera signal loss](camera-signal-loss-2026-12-10.md)
 now stops a session when an input video track is muted or disabled, even if its
 video clock advances. Cleanup retains available results and requires an explicit

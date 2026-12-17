@@ -1,5 +1,14 @@
 import type { BrowserClip } from "./browser-sessions";
 
+/** Display precision only: session offsets are not frame-accurate timestamps. */
+export function formatEvidenceTime(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds < 0) return "Unavailable";
+  const milliseconds = Math.round(seconds * 1000);
+  const minutes = Math.floor(milliseconds / 60000);
+  const remainder = milliseconds % 60000;
+  return `${minutes}:${Math.floor(remainder / 1000).toString().padStart(2, "0")}.${(remainder % 1000).toString().padStart(3, "0")}`;
+}
+
 /** Distance from an event to the selected segment's recorded interval. */
 export function recordingGapSeconds(clip: Pick<BrowserClip, "start" | "duration">, at: number): number {
   return Math.max(clip.start - at, at - (clip.start + clip.duration), 0);

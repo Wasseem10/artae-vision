@@ -48,7 +48,7 @@ async function main() {
     await warning.waitFor({ timeout: 5000 });
     assert.match(await warning.innerText(), /Detection continues/);
     const footage = page.getByRole('heading', { name: 'Recorded footage', exact: true }).locator('..');
-    const clip = footage.getByRole('button').filter({ hasText: /^\d+:\d+–/ }).first();
+    const clip = footage.getByRole('button').filter({ hasText: /^\d+:\d+(?:\.\d{3})?–/ }).first();
     await clip.click();
     await page.waitForFunction(() => {
       const video = document.querySelector('video[aria-label="Recorded footage playback"]');

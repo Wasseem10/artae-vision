@@ -99,7 +99,7 @@ async function main() {
     await page.getByRole('button', { name: 'Review footage', exact: true }).first().waitFor({ timeout: 30000 });
     await page.getByRole('button', { name: 'Start agent', exact: true }).waitFor({ timeout: 30000 });
     const footage = page.getByRole('heading', { name: 'Recorded footage', exact: true }).locator('..');
-    const clip = footage.getByRole('button').filter({ hasText: /^\d+:\d+–/ }).first();
+    const clip = footage.getByRole('button').filter({ hasText: /^\d+:\d+(?:\.\d{3})?–/ }).first();
     await clip.waitFor();
     const ready = async (label, seek) => {
       try { await page.waitForFunction(({ label, seek }) => {

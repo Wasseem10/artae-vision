@@ -97,7 +97,7 @@ async function main() {
         assert.equal(await page.getByRole('button', { name: /^Review (footage|incident)$/ }).count(), events);
         if (mode === 'sample') {
           const footage = page.getByRole('heading', { name: 'Recorded footage', exact: true }).locator('..');
-          await footage.getByRole('button').filter({ hasText: /^\d+:\d+–/ }).first().click();
+          await footage.getByRole('button').filter({ hasText: /^\d+:\d+(?:\.\d{3})?–/ }).first().click();
           await page.waitForFunction(() => {
             const v = document.querySelector('video[aria-label="Recorded footage playback"]');
             return v?.readyState >= 2 && v.videoWidth > 0 && !v.error;

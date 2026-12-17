@@ -31,10 +31,10 @@ async function main() {
       try {
         await new Promise((resolve, reject) => {
           const tx = db.transaction('sessions', 'readwrite');
-          for (const [id, start, duration] of [['after', 5.03, 3], ['before', 0, 4.96], ['contained', 0, 8], ['missing', 0, 4]]) {
+          for (const [id, start, duration] of [['after', 5.03, 3], ['before', 0, 4.96], ['contained', 0, 8], ['missing', 0, 4], ['short', .125, .375], ['minute', 59.9996, .5004]]) {
             tx.objectStore('sessions').put({ key: `guest/gap-${id}`, id: `gap-${id}`, scope: 'guest', name: `Gap fixture ${id}`,
               job: 'fall', createdAt: '2026-11-15T12:00:00Z',
-              events: [{ id: `event-${id}`, at: 5, title: `Synthetic ${id} incident`, visibility: .8 }],
+              events: [{ id: `event-${id}`, at: id === 'short' ? .25 : 5, title: `Synthetic ${id} incident`, visibility: .8 }],
               clips: [{ id: `clip-${id}`, start, duration, width: 640, height: 480,
                 url: `${location.origin}/vision/samples/fall-lateral.mp4` }] });
           }
@@ -117,6 +117,32 @@ async function main() {
       await page.keyboard.press('Escape');
       await dialog.waitFor({ state: 'hidden' });
       results.push({ id, gapMilliseconds: gap, reportAgrees: true, decodedPlayback: true });
+    }
+    // Subsecond metadata must remain distinguishable in the UI after history reload.
+    // These intervals are synthetic; the sample video is not evidence of their frame coverage.
+    await page.reload();
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const [id, label] of [['short', '0:00.125–0:00.500'], ['minute', '1:00.000–1:00.500']]) {
+      await page.locator('#history').getByRole('button').filter({ hasText: `Gap fixture ${id}` }).click();
+      const segment = page.getByRole('button', { name: label, exact: true });
+      await segment.waitFor();
+      await page.getByText('Segment times are approximate offsets from session start (minutes:seconds.milliseconds).', { exact: true }).waitFor();
+      await segment.click();
+      await page.getByLabel('Recorded footage playback', { exact: true }).waitFor();
+      assert.equal(await segment.evaluate(el => el.scrollWidth > el.clientWidth), false);
+      await segment.screenshot({ path: path.join(output, `${id}-segment-mobile.png`) });
+      if (id === 'short') {
+        await page.getByRole('button', { name: 'Review footage', exact: true }).click();
+        const dialog = page.getByRole('dialog');
+        await dialog.getByText('INCIDENT REVIEW · 0:00.250', { exact: true }).waitFor();
+        assert.equal(await dialog.evaluate(el => el.scrollWidth > el.clientWidth), false);
+        await dialog.screenshot({ path: path.join(output, 'short-review-mobile.png') });
+        await page.setViewportSize({ width: 1400, height: 1000 });
+        await dialog.screenshot({ path: path.join(output, 'short-review-desktop.png') });
+        await page.keyboard.press('Escape');
+        await page.setViewportSize({ width: 390, height: 844 });
+      }
+      results.push({ id, displayedInterval: label, historyReload: true, playbackOpened: true });
     }
     assert.deepEqual(errors, []);
     await fs.writeFile(path.join(output, 'results.json'), JSON.stringify({ browser: browser.version(), results, pageErrors: errors }, null, 2));
