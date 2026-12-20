@@ -5,6 +5,11 @@ operational gates; this page tracks the next engineering decisions and schedule.
 
 ## What works today
 
+December 20 evidence follow-up: [post-load playback recovery](playback-rebuffering-2026-12-20.md)
+adds bounded buffering and seeking waits after evidence has opened. Ordinary
+pauses do not time out; retry retains review notes and the incident offset.
+The controlled media-state checks do not establish network or detector accuracy.
+
 December 16 evidence follow-up: [timestamp display](evidence-time-display-2026-12-16.md)
 retains fractional seconds in footage labels and incident times, so a short
 recording no longer appears to have zero duration merely because its endpoints

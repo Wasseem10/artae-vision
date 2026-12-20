@@ -11,7 +11,7 @@ jobs:
   web:
     # Keep browser checks on the validated OS release; upgrade it explicitly.
     runs-on: ubuntu-24.04
-    timeout-minutes: 16
+    timeout-minutes: 17
     defaults:
       run:
         working-directory: apps/web
@@ -37,7 +37,7 @@ jobs:
         run: |
           pnpm exec playwright install --with-deps chromium 2>&1 | tee /tmp/artae-browser-install.log
       - name: Verify guest workflow and recovery from model and video failures
-        timeout-minutes: 10
+        timeout-minutes: 11
         env:
           ARTAE_TEST_URL: http://127.0.0.1:3100/live
           ARTAE_TEST_BROWSER: chromium

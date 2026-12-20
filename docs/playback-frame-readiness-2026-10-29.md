@@ -66,6 +66,10 @@ node scripts/check-evidence-playback.cjs
 
 ## Limits and next priority
 
+December 20 follow-up: [post-load recovery](playback-rebuffering-2026-12-20.md)
+extends the deadline to subsequent buffering and seeking. The limitation below
+describes the original October change.
+
 The deadline covers initial readiness, not later buffering stalls or subsequent
 seeks on an already-open player. A late frame may recover the current attempt
 before Retry. Retry cannot repair corrupt media, renew expired URLs, or provide

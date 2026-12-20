@@ -97,6 +97,10 @@ bytes are not altered by the corrupt-playback test.
 
 ## Limits and next priority
 
+December 20 follow-up: [post-load recovery](playback-rebuffering-2026-12-20.md)
+now handles later buffering and seeking deadlines. The limitations below refer
+to the original October implementation.
+
 Retry reloads the same source; it cannot repair corrupt bytes, renew an expired
 account URL, or make unsupported codecs playable. The deadline covers initial
 metadata loading, not every later buffering stall. A late valid metadata event

@@ -170,6 +170,68 @@ async function main() {
     assert.equal(await note.inputValue(), 'Draft retained through a recording load failure and retry.');
     console.log('NETWORK_RETRY_OK: native missing-media error, keyboard retry, incident seek and draft preserved');
 
+    // Control post-load media state, not network bandwidth. Native decoding stays
+    // underneath these per-element getters; Retry must replace the affected node.
+    const holdPlayback = async (seeking) => page.evaluate(seeking => {
+      const video = document.querySelector('video[aria-label="Incident evidence playback"]');
+      video.pause();
+      window.__stalledPlayer = video;
+      Object.defineProperty(video, 'readyState', { configurable: true, get: () => 1 });
+      Object.defineProperty(video, 'seeking', { configurable: true, get: () => seeking });
+      Object.defineProperty(video, 'paused', { configurable: true, get: () => seeking });
+      video.dispatchEvent(new Event(seeking ? 'seeking' : 'waiting'));
+    }, seeking);
+    await holdPlayback(false);
+    if (process.argv.includes('--expect-unbounded-rebuffer')) {
+      await page.waitForTimeout(16500);
+      assert.equal(await dialog.getByRole('alert').count(), 0);
+      assert.equal(await retry.count(), 0);
+      console.log('BASELINE: post-load waiting remains without an application timeout after 16.5 seconds');
+      return;
+    }
+    await dialog.getByRole('status').filter({ hasText: 'Buffering recording' }).waitFor();
+    // Repeated waiting signals must not postpone the first deadline.
+    await page.waitForTimeout(8000);
+    await page.evaluate(() => window.__stalledPlayer.dispatchEvent(new Event('waiting')));
+    await dialog.getByRole('alert').filter({ hasText: 'stopped responding' }).waitFor({ timeout: 10000 });
+    assert.equal(await note.inputValue(), 'Draft retained through a recording load failure and retry.');
+    await dialog.screenshot({ path: path.join(output, 'rebuffer-timeout-desktop.png') });
+    await page.setViewportSize({ width: 390, height: 844 });
+    assert.equal(await dialog.evaluate(el => el.scrollWidth > el.clientWidth + 1), false);
+    await dialog.screenshot({ path: path.join(output, 'rebuffer-timeout-mobile.png') });
+    await retry.click();
+    await ready('Incident evidence playback', expectedSeek);
+    await page.evaluate(() => window.__stalledPlayer.dispatchEvent(new Event('waiting')));
+    assert.equal(await dialog.getByRole('status').filter({ hasText: 'Buffering recording' }).count(), 0);
+    await page.setViewportSize({ width: 1440, height: 1000 });
+
+    // Seeking can stall even when the native player is paused.
+    await holdPlayback(true);
+    await dialog.getByRole('status').filter({ hasText: 'Seeking in recording' }).waitFor();
+    await dialog.getByRole('alert').filter({ hasText: 'stopped responding' }).waitFor({ timeout: 20000 });
+    await retry.click();
+    await ready('Incident evidence playback', expectedSeek);
+
+    // A short wait can recover, and intentional pause must cancel its deadline.
+    await holdPlayback(false);
+    await page.evaluate(() => {
+      const video = window.__stalledPlayer;
+      delete video.readyState; delete video.seeking; delete video.paused;
+      video.dispatchEvent(new Event('canplay'));
+    });
+    assert.equal(await dialog.getByRole('status').filter({ hasText: 'Buffering recording' }).count(), 0);
+    await holdPlayback(false);
+    await page.evaluate(() => {
+      const video = window.__stalledPlayer;
+      delete video.readyState; delete video.seeking; delete video.paused;
+      video.dispatchEvent(new Event('pause'));
+    });
+    await page.waitForTimeout(16500);
+    assert.equal(await dialog.getByRole('alert').count(), 0, 'Ordinary pause must not time out');
+    assert.equal(await retry.count(), 0);
+    assert.equal(await note.inputValue(), 'Draft retained through a recording load failure and retry.');
+    console.log('POST_LOAD_WAIT_OK: stalled playback and paused seek time out; retry, recovery and intentional pause preserve notes');
+
     await dialog.press('Escape');
     await page.evaluate(() => { window.__holdEvidenceFrame = true; });
     await page.getByRole('button', { name: 'Review footage', exact: true }).first().click();
@@ -227,6 +289,8 @@ async function main() {
     assert.equal(await note.inputValue(), 'Draft retained through a recording load failure and retry.');
     assert.deepEqual(errors, []);
     const results = { timeoutRecovery: true, metadataOnlyRecovery: true, simulatedMetadataOnlyState: true,
+      postLoadWaitRecovery: true, pausedSeekRecovery: true, shortWaitRecovery: true, intentionalPauseSafe: true,
+      simulatedPostLoadMediaState: true,
       delayedReviewSave: true, noPrematureCompletion: true,
       staleErrorIgnored: true, reviewSurvivedReload: true, mobileWidth: 390, networkRequests, slowRequests,
       runtimeErrors: errors.length, browserVersion: browser.version() };
