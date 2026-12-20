@@ -5,6 +5,12 @@ operational gates; this page tracks the next engineering decisions and schedule.
 
 ## What works today
 
+December 19 annotation follow-up: [paired draft comparison](ursul-review-comparison.md)
+checks the pinned frame packet and compares separate exports by clip ID. It
+keeps uncertain/unreviewed actions out of agreement counts and exposes differences
+in coverage, people and frame boundaries. Actual independent reviews and
+adjudication remain missing; no model or benchmark result is promoted.
+
 December 13 evidence follow-up: the [review-packet integrity check](ursul-review-integrity.md)
 verifies all 2,429 JPEGs, the viewer and manifest against the committed build
 record before annotation. A changed file or self-consistent replacement manifest

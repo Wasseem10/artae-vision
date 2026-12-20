@@ -40,6 +40,8 @@ extraction leaves no completed-looking review page.
    A successful restore replaces the current draft; export current work first.
 
 Exports contain the packet ID, every clip's draft and `labelsVerified: false`.
+After separate reviews, use the [draft comparison tool](ursul-review-comparison.md)
+to expose disagreements and unresolved answers without promoting them to labels.
 They never populate a benchmark or certify a reviewer. Import/export validation
 rejects another packet, duplicate/missing clips, invalid counts, one-sided or
 reversed intervals and out-of-range indices. Changing a label away from fall
