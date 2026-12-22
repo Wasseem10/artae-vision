@@ -62,16 +62,27 @@ def validate(draft, packet):
 
 def compare(packet, left, right):
     left, right = validate(left, packet), validate(right, packet)
-    counts = Counter({"actionAgreements": 0, "actionDisagreements": 0, "actionUnresolved": 0})
+    counts = Counter({"actionAgreements": 0, "actionDisagreements": 0, "actionUnresolved": 0, "actionInconsistent": 0})
     rows = []
     for clip in packet["clips"]:
         a, b = left[clip["id"]], right[clip["id"]]
-        resolved = a["label"] in ("fall", "nonfall") and b["label"] in ("fall", "nonfall")
-        action = "agreement" if resolved and a["label"] == b["label"] else "disagreement" if resolved else "unresolved"
-        counts[{"agreement": "actionAgreements", "disagreement": "actionDisagreements", "unresolved": "actionUnresolved"}[action]] += 1
+        # A fall-visible answer contradicts an explicit count of zero people.
+        # Preserve both answers for adjudication; never repair the count or label.
+        issues = {side: ["fall_with_zero_people"] if row["label"] == "fall" and row["maximumPeople"] == 0 else []
+                  for side, row in (("left", a), ("right", b))}
+        inconsistent = any(issues.values())
+        labeled = a["label"] in ("fall", "nonfall") and b["label"] in ("fall", "nonfall")
+        if inconsistent:
+            action = "inconsistent"
+        elif not labeled:
+            action = "unresolved"
+        else:
+            action = "agreement" if a["label"] == b["label"] else "disagreement"
+        counts[{"agreement": "actionAgreements", "disagreement": "actionDisagreements",
+                "unresolved": "actionUnresolved", "inconsistent": "actionInconsistent"}[action]] += 1
         different = [key for key in ("label", "coverage", "maximumPeople", "startFrame", "endFrame") if a[key] != b[key]]
         unresolved = []
-        if not resolved:
+        if not labeled:
             unresolved.append("action")
         if a["coverage"] not in ("complete", "truncated") or b["coverage"] not in ("complete", "truncated"):
             unresolved.append("coverage")
@@ -89,8 +100,9 @@ def compare(packet, left, right):
                     deltas[key] = {"rightMinusLeftFrames": b[key] - a[key], "rightMinusLeftSeconds": float(delta)}
         rows.append({"clipId": clip["id"], "left": a, "right": b, "actionComparison": action,
                      "differentFields": different, "unresolvedFields": unresolved,
-                     "boundaryDeltas": deltas, "needsAdjudication": bool(different or unresolved)})
-    return {"schemaVersion": 1, "packetId": packet["packetId"], "labelsVerified": False,
+                     "consistencyIssues": issues, "boundaryDeltas": deltas,
+                     "needsAdjudication": bool(inconsistent or different or unresolved)})
+    return {"schemaVersion": 2, "packetId": packet["packetId"], "labelsVerified": False,
             "reviewerIndependenceVerified": False, "newInference": False, "promoted": False,
             "summary": {"clips": len(rows), **counts, "actionComparable": counts["actionAgreements"] + counts["actionDisagreements"],
                         "needsAdjudication": sum(row["needsAdjudication"] for row in rows)}, "clips": rows}

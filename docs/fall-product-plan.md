@@ -5,6 +5,12 @@ operational gates; this page tracks the next engineering decisions and schedule.
 
 ## What works today
 
+December 21 annotation follow-up: [draft consistency checks](ursul-review-comparison.md)
+exclude a fall-visible answer paired with zero visible people from comparable
+action counts, even when both reviewers submit the same contradiction. Reports
+preserve both drafts and flag the pair for adjudication. This is synthetic
+regression coverage, not independently measured detector improvement.
+
 December 19 annotation follow-up: [paired draft comparison](ursul-review-comparison.md)
 checks the pinned frame packet and compares separate exports by clip ID. It
 keeps uncertain/unreviewed actions out of agreement counts and exposes differences

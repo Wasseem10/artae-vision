@@ -28,14 +28,22 @@ Neither the frozen viewer nor its build record needs regeneration.
 The JSON report includes:
 
 - Both drafts' per-clip answers and notes, ordered by the packet's clip IDs.
-- Separate action agreement, disagreement and unresolved counts. Only pairs
-  where both answers are `fall` or `nonfall` enter `actionComparable`; two
+- Separate action agreement, disagreement, unresolved and inconsistent counts. Only pairs
+  where both answers are `fall` or `nonfall` and neither contradicts its people
+  count enter `actionComparable`; two
   uncertain or unreviewed answers never count as an agreement. No accuracy or
   agreement percentage is calculated.
+- Per-side `consistencyIssues`: a `fall` answer with `maximumPeople: 0` is
+  reported as `fall_with_zero_people`. If either side has this contradiction,
+  the pair is `inconsistent`, increments `actionInconsistent` and requires
+  adjudication. Neither matching nor differing labels on that pair count as
+  comparable actions. All original answers and notes remain intact. Unknown
+  people (`null`) are not zero and remain a separate unresolved field.
 - Differences in action, coverage, maximum people and interval endpoints.
   Unknown coverage/counts and absent fall intervals remain explicitly unresolved.
   `needsAdjudication` flags these differences or missing fields. A false value
-  means only that these fields match and are populated, not that labels are correct.
+  means only that these fields match, are populated and pass the implemented
+  consistency check, not that labels are correct.
 - Signed **right minus left** interval differences in frame indices and seconds.
   Seconds use each frame's integer PTS and rational time base, not assumed FPS
   or zero-based video clocks. No tolerance silently resolves a disagreement.
@@ -46,6 +54,31 @@ All outputs retain `labelsVerified: false`, `reviewerIndependenceVerified: false
 `newInference: false` and `promoted: false`. Identical bytes in separate files
 are allowed but disclosed; different bytes also do not prove independent review.
 There is no automatic adjudication, benchmark conversion or detector promotion.
+
+Comparison reports now use **schema version 2** because `actionComparison` can
+also be `inconsistent`. Draft inputs remain version 1; the frozen viewer and
+packet are unchanged. Consumers of comparison reports must handle the new
+category explicitly. Inconsistent takes precedence over unresolved when one
+draft contradicts itself and the other is unfinished; the unresolved fields
+are still listed. The four action counts partition the clips without overlap.
+
+## December 21 consistency regression
+
+A synthetic case with matching `fall`, complete coverage, zero people and
+matching marked intervals previously produced one action agreement and
+`needsAdjudication: false` for that clip. It now produces zero comparable
+actions, one inconsistent pair and `needsAdjudication: true`, preserving the
+answers and proposed boundary deltas for review. This is a test-fixture result,
+not a change in measured detector accuracy or actual review labels.
+
+Three new regression tests cover matching contradictions, a contradiction on
+either side against every other action label, unknown versus zero people,
+valid nonfall/zero-person pairs, positive people counts, denominator partitioning
+and unchanged input drafts. The full local suite ran 50 tests: 49 passed and the
+existing symlink test was skipped for lack of Windows link-creation privilege.
+CI runs that case on Linux. No UI or frozen viewer changed; no new visual layout
+check applies. This rule catches this explicit contradiction only, not every
+possible annotation error or disagreement with the video.
 
 ## Verification on December 19, 2026
 

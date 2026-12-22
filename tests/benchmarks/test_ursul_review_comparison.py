@@ -46,7 +46,8 @@ class ReviewComparisonTests(unittest.TestCase):
         a["reviews"][0]["label"] = b["reviews"][0]["label"] = "uncertain"
         result = M["compare"](packet, a, b)
         self.assertEqual(result["summary"], {"clips": 3, "actionAgreements": 0, "actionDisagreements": 0,
-                                          "actionUnresolved": 3, "actionComparable": 0, "needsAdjudication": 3})
+                                          "actionUnresolved": 3, "actionInconsistent": 0,
+                                          "actionComparable": 0, "needsAdjudication": 3})
         for key in ("labelsVerified", "reviewerIndependenceVerified", "newInference", "promoted"):
             self.assertFalse(result[key])
 
@@ -75,6 +76,53 @@ class ReviewComparisonTests(unittest.TestCase):
         deltas = M["compare"](packet, a, b)["clips"][0]["boundaryDeltas"]
         self.assertEqual(deltas["startFrame"], {"rightMinusLeftFrames": 1, "rightMinusLeftSeconds": .03})
         self.assertEqual(deltas["endFrame"], {"rightMinusLeftFrames": -1, "rightMinusLeftSeconds": -.08})
+
+    def test_matching_contradictions_never_count_as_action_agreement(self):
+        packet, a, b = fixture()
+        for draft in (a, b):
+            draft["reviews"][0].update(label="fall", coverage="complete", maximumPeople=0, startFrame=0, endFrame=2)
+        originals = copy.deepcopy((a, b))
+        result = M["compare"](packet, a, b)
+        self.assertEqual(result["schemaVersion"], 2)
+        self.assertEqual(result["summary"]["actionComparable"], 0)
+        self.assertEqual(result["summary"]["actionAgreements"], 0)
+        self.assertEqual(result["summary"]["actionInconsistent"], 1)
+        row = result["clips"][0]
+        self.assertEqual(row["actionComparison"], "inconsistent")
+        self.assertEqual(row["differentFields"], [])
+        self.assertEqual(row["unresolvedFields"], [])
+        self.assertEqual(row["consistencyIssues"], {"left": ["fall_with_zero_people"], "right": ["fall_with_zero_people"]})
+        self.assertTrue(row["needsAdjudication"])
+        self.assertEqual((a, b), originals)
+        self.assertFalse(result["labelsVerified"])
+
+    def test_one_contradictory_draft_is_excluded_regardless_of_side_or_other_action(self):
+        for side in (0, 1):
+            for other_label in ("fall", "nonfall", "uncertain", "unreviewed"):
+                with self.subTest(side=side, other_label=other_label):
+                    packet, a, b = fixture()
+                    (a, b)[side]["reviews"][0].update(label="fall", maximumPeople=0)
+                    (a, b)[1 - side]["reviews"][0].update(label=other_label, maximumPeople=1)
+                    result = M["compare"](packet, a, b)
+                    self.assertEqual(result["summary"]["actionInconsistent"], 1)
+                    self.assertEqual(result["summary"]["actionComparable"], 0)
+                    self.assertEqual(result["summary"]["actionUnresolved"], 2)
+                    self.assertEqual(sum(result["summary"][k] for k in
+                                         ("actionAgreements", "actionDisagreements", "actionUnresolved", "actionInconsistent")), 3)
+                    self.assertEqual(result["clips"][0]["consistencyIssues"]["left" if side == 0 else "right"], ["fall_with_zero_people"])
+
+    def test_unknown_people_are_not_zero_and_consistent_actions_remain_comparable(self):
+        packet, a, b = fixture()
+        for draft in (a, b):
+            draft["reviews"][0].update(label="fall", maximumPeople=None)
+            draft["reviews"][1].update(label="nonfall", maximumPeople=0)
+            draft["reviews"][2].update(label="fall", maximumPeople=2)
+        result = M["compare"](packet, a, b)
+        self.assertEqual(result["summary"]["actionAgreements"], 3)
+        self.assertEqual(result["summary"]["actionComparable"], 3)
+        self.assertEqual(result["summary"]["actionInconsistent"], 0)
+        self.assertIn("maximumPeople", result["clips"][0]["unresolvedFields"])
+        self.assertTrue(result["clips"][0]["needsAdjudication"])
 
     def test_matching_actions_do_not_hide_coverage_people_or_missing_boundaries(self):
         packet, a, b = fixture()
