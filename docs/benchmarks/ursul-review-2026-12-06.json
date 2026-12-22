@@ -1,0 +1,290 @@
+{
+  "schemaVersion": 1,
+  "packetId": "99f4fede2a9f92b43a02815a24b745d3e69d3e85b3ca1ea4dcf95deaf8d04087",
+  "auditJsonSha256": "e42494592d4fce624833f475b06937278a6bfbb9e2581516cd73043a09a69097",
+  "packetFileSha256": "9f677e46922ebe197a92cbac2b85a66a28d23699809933fd45d5583d48bbb129",
+  "viewerFileSha256": "9e898ac1f7817b6f478b4b19a563d29b24f577e1cd66fa96a3355169d3e03b5f",
+  "builderSha256": "6236856db53a90c30f95c254104627c60fb6076b0109183ffe5b69f774a4a1a3",
+  "templateSha256": "3eb5b5fd11b4e17809d4175b2838e991633f4ba6ee378b75c96f26c33983b105",
+  "python": "3.12.14",
+  "pyav": "19.0.1",
+  "pillow": "12.3.0",
+  "clipCount": 43,
+  "frameCount": 2429,
+  "allFrameHashesChecked": true,
+  "perClipCountsAndEndpointsMatchAudit": true,
+  "realLabelsCompleted": 0,
+  "labelsVerified": false,
+  "newInference": false,
+  "promoted": false,
+  "checks": {
+    "pythonTests": 30,
+    "browserDraftRoundTrip": true,
+    "invalidImportCases": 6,
+    "missingLoadingAndSupersededImages": true,
+    "visualWidths": [
+      1400,
+      390
+    ]
+  },
+  "clips": [
+    {
+      "clipId": "clip-00",
+      "frames": 57,
+      "firstPtsSeconds": 0.0,
+      "lastPtsSeconds": 1.8666666666666667
+    },
+    {
+      "clipId": "clip-01",
+      "frames": 57,
+      "firstPtsSeconds": 0.0,
+      "lastPtsSeconds": 1.8666666666666667
+    },
+    {
+      "clipId": "clip-02",
+      "frames": 57,
+      "firstPtsSeconds": 0.0,
+      "lastPtsSeconds": 1.8666666666666667
+    },
+    {
+      "clipId": "clip-03",
+      "frames": 57,
+      "firstPtsSeconds": 0.0,
+      "lastPtsSeconds": 1.8666666666666667
+    },
+    {
+      "clipId": "clip-04",
+      "frames": 57,
+      "firstPtsSeconds": 0.0,
+      "lastPtsSeconds": 1.8666666666666667
+    },
+    {
+      "clipId": "clip-05",
+      "frames": 57,
+      "firstPtsSeconds": 0.0,
+      "lastPtsSeconds": 1.8666666666666667
+    },
+    {
+      "clipId": "clip-06",
+      "frames": 57,
+      "firstPtsSeconds": 0.0,
+      "lastPtsSeconds": 1.8666666666666667
+    },
+    {
+      "clipId": "clip-07",
+      "frames": 56,
+      "firstPtsSeconds": 0.0330078125,
+      "lastPtsSeconds": 1.8663411458333334
+    },
+    {
+      "clipId": "clip-08",
+      "frames": 56,
+      "firstPtsSeconds": 0.0330078125,
+      "lastPtsSeconds": 1.8663411458333334
+    },
+    {
+      "clipId": "clip-09",
+      "frames": 57,
+      "firstPtsSeconds": 0.0,
+      "lastPtsSeconds": 1.8666666666666667
+    },
+    {
+      "clipId": "clip-10",
+      "frames": 56,
+      "firstPtsSeconds": 0.0330078125,
+      "lastPtsSeconds": 1.8663411458333334
+    },
+    {
+      "clipId": "clip-11",
+      "frames": 56,
+      "firstPtsSeconds": 0.0330078125,
+      "lastPtsSeconds": 1.8663411458333334
+    },
+    {
+      "clipId": "clip-12",
+      "frames": 56,
+      "firstPtsSeconds": 0.033,
+      "lastPtsSeconds": 1.8681666666666668
+    },
+    {
+      "clipId": "clip-13",
+      "frames": 57,
+      "firstPtsSeconds": 0.0,
+      "lastPtsSeconds": 1.8666666666666667
+    },
+    {
+      "clipId": "clip-14",
+      "frames": 56,
+      "firstPtsSeconds": 0.0330078125,
+      "lastPtsSeconds": 1.8663411458333334
+    },
+    {
+      "clipId": "clip-15",
+      "frames": 57,
+      "firstPtsSeconds": 0.0,
+      "lastPtsSeconds": 1.8666666666666667
+    },
+    {
+      "clipId": "clip-16",
+      "frames": 57,
+      "firstPtsSeconds": 0.0,
+      "lastPtsSeconds": 1.8666666666666667
+    },
+    {
+      "clipId": "clip-17",
+      "frames": 56,
+      "firstPtsSeconds": 0.0330078125,
+      "lastPtsSeconds": 1.8663411458333334
+    },
+    {
+      "clipId": "clip-18",
+      "frames": 56,
+      "firstPtsSeconds": 0.0330078125,
+      "lastPtsSeconds": 1.8663411458333334
+    },
+    {
+      "clipId": "clip-19",
+      "frames": 56,
+      "firstPtsSeconds": 0.0330078125,
+      "lastPtsSeconds": 1.8663411458333334
+    },
+    {
+      "clipId": "clip-20",
+      "frames": 57,
+      "firstPtsSeconds": 0.0,
+      "lastPtsSeconds": 1.8666666666666667
+    },
+    {
+      "clipId": "clip-21",
+      "frames": 57,
+      "firstPtsSeconds": 0.0,
+      "lastPtsSeconds": 1.8666666666666667
+    },
+    {
+      "clipId": "clip-22",
+      "frames": 56,
+      "firstPtsSeconds": 0.0330078125,
+      "lastPtsSeconds": 1.8663411458333334
+    },
+    {
+      "clipId": "clip-23",
+      "frames": 57,
+      "firstPtsSeconds": 0.0,
+      "lastPtsSeconds": 1.8666666666666667
+    },
+    {
+      "clipId": "clip-24",
+      "frames": 56,
+      "firstPtsSeconds": 0.0330078125,
+      "lastPtsSeconds": 1.8663411458333334
+    },
+    {
+      "clipId": "clip-25",
+      "frames": 56,
+      "firstPtsSeconds": 0.0330078125,
+      "lastPtsSeconds": 1.8663411458333334
+    },
+    {
+      "clipId": "clip-26",
+      "frames": 57,
+      "firstPtsSeconds": 0.0,
+      "lastPtsSeconds": 1.8666666666666667
+    },
+    {
+      "clipId": "clip-27",
+      "frames": 56,
+      "firstPtsSeconds": 0.0330078125,
+      "lastPtsSeconds": 1.8663411458333334
+    },
+    {
+      "clipId": "clip-28",
+      "frames": 56,
+      "firstPtsSeconds": 0.0330078125,
+      "lastPtsSeconds": 1.8663411458333334
+    },
+    {
+      "clipId": "clip-29",
+      "frames": 56,
+      "firstPtsSeconds": 0.03203342618384401,
+      "lastPtsSeconds": 1.8704735376044568
+    },
+    {
+      "clipId": "clip-30",
+      "frames": 56,
+      "firstPtsSeconds": 0.0330078125,
+      "lastPtsSeconds": 1.8663411458333334
+    },
+    {
+      "clipId": "clip-31",
+      "frames": 57,
+      "firstPtsSeconds": 0.0,
+      "lastPtsSeconds": 1.8666666666666667
+    },
+    {
+      "clipId": "clip-32",
+      "frames": 56,
+      "firstPtsSeconds": 0.0330078125,
+      "lastPtsSeconds": 1.8663411458333334
+    },
+    {
+      "clipId": "clip-33",
+      "frames": 56,
+      "firstPtsSeconds": 0.0330078125,
+      "lastPtsSeconds": 1.8663411458333334
+    },
+    {
+      "clipId": "clip-34",
+      "frames": 57,
+      "firstPtsSeconds": 0.0,
+      "lastPtsSeconds": 1.8666666666666667
+    },
+    {
+      "clipId": "clip-35",
+      "frames": 56,
+      "firstPtsSeconds": 0.0330078125,
+      "lastPtsSeconds": 1.8663411458333334
+    },
+    {
+      "clipId": "clip-36",
+      "frames": 56,
+      "firstPtsSeconds": 0.0330078125,
+      "lastPtsSeconds": 1.8663411458333334
+    },
+    {
+      "clipId": "clip-37",
+      "frames": 57,
+      "firstPtsSeconds": 0.0,
+      "lastPtsSeconds": 1.8666666666666667
+    },
+    {
+      "clipId": "clip-38",
+      "frames": 56,
+      "firstPtsSeconds": 0.0330078125,
+      "lastPtsSeconds": 1.8663411458333334
+    },
+    {
+      "clipId": "clip-39",
+      "frames": 57,
+      "firstPtsSeconds": 0.0,
+      "lastPtsSeconds": 1.8666666666666667
+    },
+    {
+      "clipId": "clip-40",
+      "frames": 56,
+      "firstPtsSeconds": 0.0330078125,
+      "lastPtsSeconds": 1.8663411458333334
+    },
+    {
+      "clipId": "clip-41",
+      "frames": 57,
+      "firstPtsSeconds": 0.0,
+      "lastPtsSeconds": 1.8666666666666667
+    },
+    {
+      "clipId": "clip-42",
+      "frames": 57,
+      "firstPtsSeconds": 0.0,
+      "lastPtsSeconds": 1.8666666666666667
+    }
+  ]
+}

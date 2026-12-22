@@ -1,0 +1,2134 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Companion schema audit of the frozen 43-folder metadata sample",
+  "sampleManifestJsonSha256": "e82f78f57deb2e1e4ab7d38522964dc70e95ba94fc4c15b10e0e701bc178d6bd",
+  "centralDirectorySha256": "aac9efabcbc596a86de7a6fe8be99ea9a4e9b0cff43145529fcebab5b4947346",
+  "archiveUrl": "https://ndownloader.figshare.com/files/52990358",
+  "sourceSha256": {
+    "audit-ursul-companions.py": "ea962b1219423434f29aa010731ecd53bb6f2cde87843a0f423ac5e538360786",
+    "audit-ursul-metadata.py": "c93904d9192e8af43f735c12cd921a68e8bbdb9ef5afc2c9a1d4cf833a97a30a",
+    "inventory-ursul-source.py": "92cef827460c8031b5ccf7b7d86d4ec8dd95c2747d15d18851350b655603d59c"
+  },
+  "filesInspected": 86,
+  "archiveBytesFetched": 1344046,
+  "videoPayloadsFetched": 0,
+  "newInference": false,
+  "promoted": false,
+  "fullArchiveHashVerified": false,
+  "pairs": [
+    {
+      "metadata": "VideoDataset/ADL/SBJ_01_LOC3/ACT13_B_1/metadata.json",
+      "video": "VideoDataset/ADL/SBJ_01_LOC3/ACT13_B_1/20240923124711.mp4",
+      "text": "VideoDataset/ADL/SBJ_01_LOC3/ACT13_B_1/20240923124711.txt",
+      "csv": "VideoDataset/ADL/all_csvs/20240923124711.csv",
+      "videoAndTextStemsMatch": true,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/ADL/SBJ_02_LOC5/ACT13_B_1/metadata.json",
+      "video": "VideoDataset/ADL/SBJ_02_LOC5/ACT13_B_1/20240923151021.mp4",
+      "text": "VideoDataset/ADL/SBJ_02_LOC5/ACT13_B_1/20240923151021.txt",
+      "csv": "VideoDataset/ADL/all_csvs/20240923151021.csv",
+      "videoAndTextStemsMatch": true,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/ADL/SBJ_03_LOC4/ACT13_B_1/metadata.json",
+      "video": "VideoDataset/ADL/SBJ_03_LOC4/ACT13_B_1/20240920111843.mp4",
+      "text": "VideoDataset/ADL/SBJ_03_LOC4/ACT13_B_1/20240920111844.txt",
+      "csv": "VideoDataset/ADL/all_csvs/20240920111844.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/ADL/SBJ_04_LOC2/ACT13_B_1/metadata.json",
+      "video": "VideoDataset/ADL/SBJ_04_LOC2/ACT13_B_1/20240913134817.mp4",
+      "text": "VideoDataset/ADL/SBJ_04_LOC2/ACT13_B_1/20240913134815.txt",
+      "csv": "VideoDataset/ADL/all_csvs/20240913134815.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/ADL/SBJ_05_LOC2/ACT13_B_1/metadata.json",
+      "video": "VideoDataset/ADL/SBJ_05_LOC2/ACT13_B_1/20240913135559.mp4",
+      "text": "VideoDataset/ADL/SBJ_05_LOC2/ACT13_B_1/20240913135557.txt",
+      "csv": "VideoDataset/ADL/all_csvs/20240913135557.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/ADL/SBJ_06_LOC1/ACT13_B_1/metadata.json",
+      "video": "VideoDataset/ADL/SBJ_06_LOC1/ACT13_B_1/20240920135610.mp4",
+      "text": "VideoDataset/ADL/SBJ_06_LOC1/ACT13_B_1/20240920135611.txt",
+      "csv": "VideoDataset/ADL/all_csvs/20240920135611.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/ADL/SBJ_07_LOC3/ACT13_B_1/metadata.json",
+      "video": "VideoDataset/ADL/SBJ_07_LOC3/ACT13_B_1/20240922112434.mp4",
+      "text": "VideoDataset/ADL/SBJ_07_LOC3/ACT13_B_1/20240922112433.txt",
+      "csv": "VideoDataset/ADL/all_csvs/20240922112433.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/ADL/SBJ_08_LOC3/ACT13_B_1/metadata.json",
+      "video": "VideoDataset/ADL/SBJ_08_LOC3/ACT13_B_1/20240922114143.mp4",
+      "text": "VideoDataset/ADL/SBJ_08_LOC3/ACT13_B_1/20240922114142.txt",
+      "csv": "VideoDataset/ADL/all_csvs/20240922114142.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/ADL/SBJ_09_LOC3/ACT13_B_1/metadata.json",
+      "video": "VideoDataset/ADL/SBJ_09_LOC3/ACT13_B_1/20240922164555.mp4",
+      "text": "VideoDataset/ADL/SBJ_09_LOC3/ACT13_B_1/20240922164554.txt",
+      "csv": "VideoDataset/ADL/all_csvs/20240922164554.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/ADL/SBJ_10_LOC3/ACT13_B_1/metadata.json",
+      "video": "VideoDataset/ADL/SBJ_10_LOC3/ACT13_B_1/20240922170308.mp4",
+      "text": "VideoDataset/ADL/SBJ_10_LOC3/ACT13_B_1/20240922170309.txt",
+      "csv": "VideoDataset/ADL/all_csvs/20240922170309.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/ADL/SBJ_13_LOC2/ACT13_B_1/metadata.json",
+      "video": "VideoDataset/ADL/SBJ_13_LOC2/ACT13_B_1/20240924133855.mp4",
+      "text": "VideoDataset/ADL/SBJ_13_LOC2/ACT13_B_1/20240924133855.txt",
+      "csv": "VideoDataset/ADL/all_csvs/20240924133855.csv",
+      "videoAndTextStemsMatch": true,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/ADL/SBJ_14_LOC2/ACT13_B_1/metadata.json",
+      "video": "VideoDataset/ADL/SBJ_14_LOC2/ACT13_B_1/20240924132150.mp4",
+      "text": "VideoDataset/ADL/SBJ_14_LOC2/ACT13_B_1/20240924132150.txt",
+      "csv": "VideoDataset/ADL/all_csvs/20240924132150.csv",
+      "videoAndTextStemsMatch": true,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/ADL/SBJ_19_LOC1/ACT13_B_1/metadata.json",
+      "video": "VideoDataset/ADL/SBJ_19_LOC1/ACT13_B_1/20240919123239.mp4",
+      "text": "VideoDataset/ADL/SBJ_19_LOC1/ACT13_B_1/20240919123238.txt",
+      "csv": "VideoDataset/ADL/all_csvs/20240919123238.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/ADL/SBJ_20_LOC1/ACT13_B_1/metadata.json",
+      "video": "VideoDataset/ADL/SBJ_20_LOC1/ACT13_B_1/20240919163159.mp4",
+      "text": "VideoDataset/ADL/SBJ_20_LOC1/ACT13_B_1/20240919163158.txt",
+      "csv": "VideoDataset/ADL/all_csvs/20240919163158.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/ADL/SBJ_23_LOC1/ACT13_B_1/metadata.json",
+      "video": "VideoDataset/ADL/SBJ_23_LOC1/ACT13_B_1/20240920162306.mp4",
+      "text": "VideoDataset/ADL/SBJ_23_LOC1/ACT13_B_1/20240920162306.txt",
+      "csv": "VideoDataset/ADL/all_csvs/20240920162306.csv",
+      "videoAndTextStemsMatch": true,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/ADL/SBJ_24_LOC1/ACT13_B_1/metadata.json",
+      "video": "VideoDataset/ADL/SBJ_24_LOC1/ACT13_B_1/20240920164437.mp4",
+      "text": "VideoDataset/ADL/SBJ_24_LOC1/ACT13_B_1/20240920164437.txt",
+      "csv": "VideoDataset/ADL/all_csvs/20240920164437.csv",
+      "videoAndTextStemsMatch": true,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/ADL/SBJ_25_LOC1/ACT13_B_1/metadata.json",
+      "video": "VideoDataset/ADL/SBJ_25_LOC1/ACT13_B_1/20240920183035.mp4",
+      "text": "VideoDataset/ADL/SBJ_25_LOC1/ACT13_B_1/20240920183034.txt",
+      "csv": "VideoDataset/ADL/all_csvs/20240920183034.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/ADL/SBJ_26_LOC1/ACT13_B_1/metadata.json",
+      "video": "VideoDataset/ADL/SBJ_26_LOC1/ACT13_B_1/20240921134123.mp4",
+      "text": "VideoDataset/ADL/SBJ_26_LOC1/ACT13_B_1/20240921134123.txt",
+      "csv": "VideoDataset/ADL/all_csvs/20240921134123.csv",
+      "videoAndTextStemsMatch": true,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/ADL/SBJ_27_LOC1/ACT13_B_1/metadata.json",
+      "video": "VideoDataset/ADL/SBJ_27_LOC1/ACT13_B_1/20240921140000.mp4",
+      "text": "VideoDataset/ADL/SBJ_27_LOC1/ACT13_B_1/20240921140001.txt",
+      "csv": "VideoDataset/ADL/all_csvs/20240921140001.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/ADL/SBJ_28_LOC1/ACT13_B_1/metadata.json",
+      "video": "VideoDataset/ADL/SBJ_28_LOC1/ACT13_B_1/20240921142905.mp4",
+      "text": "VideoDataset/ADL/SBJ_28_LOC1/ACT13_B_1/20240921142905.txt",
+      "csv": "VideoDataset/ADL/all_csvs/20240921142905.csv",
+      "videoAndTextStemsMatch": true,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/ADL/SBJ_29_LOC1/ACT13_B_1/metadata.json",
+      "video": "VideoDataset/ADL/SBJ_29_LOC1/ACT13_B_1/20240921144641.mp4",
+      "text": "VideoDataset/ADL/SBJ_29_LOC1/ACT13_B_1/20240921144642.txt",
+      "csv": "VideoDataset/ADL/all_csvs/20240921144642.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/Fall/SBJ_01_LOC1/ACT10_R_1/metadata.json",
+      "video": "VideoDataset/Fall/SBJ_01_LOC1/ACT10_R_1/20240911_172558.mp4",
+      "text": "VideoDataset/Fall/SBJ_01_LOC1/ACT10_R_1/20240911172556.txt",
+      "csv": "VideoDataset/Fall/all_csvs/20240911172556.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/Fall/SBJ_02_LOC2/ACT10_L_1/metadata.json",
+      "video": "VideoDataset/Fall/SBJ_02_LOC2/ACT10_L_1/20240912_102527.mp4",
+      "text": "VideoDataset/Fall/SBJ_02_LOC2/ACT10_L_1/20240912102525.txt",
+      "csv": "VideoDataset/Fall/all_csvs/20240912102525.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/Fall/SBJ_03_LOC2/ACT10_B_1/metadata.json",
+      "video": "VideoDataset/Fall/SBJ_03_LOC2/ACT10_B_1/20240912_113259.mp4",
+      "text": "VideoDataset/Fall/SBJ_03_LOC2/ACT10_B_1/20240912113258.txt",
+      "csv": "VideoDataset/Fall/all_csvs/20240912113258.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/Fall/SBJ_04_LOC2/ACT10_B_1/metadata.json",
+      "video": "VideoDataset/Fall/SBJ_04_LOC2/ACT10_B_1/20240913123603.mp4",
+      "text": "VideoDataset/Fall/SBJ_04_LOC2/ACT10_B_1/20240913123600.txt",
+      "csv": "VideoDataset/Fall/all_csvs/20240913123600.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/Fall/SBJ_05_LOC2/ACT10_B_1/metadata.json",
+      "video": "VideoDataset/Fall/SBJ_05_LOC2/ACT10_B_1/20240913130007.mp4",
+      "text": "VideoDataset/Fall/SBJ_05_LOC2/ACT10_B_1/20240913130005.txt",
+      "csv": "VideoDataset/Fall/all_csvs/20240913130005.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/Fall/SBJ_06_LOC2/ACT10_B_1/metadata.json",
+      "video": "VideoDataset/Fall/SBJ_06_LOC2/ACT10_B_1/20240913132908.mp4",
+      "text": "VideoDataset/Fall/SBJ_06_LOC2/ACT10_B_1/20240913132906.txt",
+      "csv": "VideoDataset/Fall/all_csvs/20240913132906.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/Fall/SBJ_07_LOC3/ACT10_B_1/metadata.json",
+      "video": "VideoDataset/Fall/SBJ_07_LOC3/ACT10_B_1/20240914125151.mp4",
+      "text": "VideoDataset/Fall/SBJ_07_LOC3/ACT10_B_1/20240914125151.txt",
+      "csv": "VideoDataset/Fall/all_csvs/20240914125151.csv",
+      "videoAndTextStemsMatch": true,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/Fall/SBJ_08_LOC3/ACT10_B_1/metadata.json",
+      "video": "VideoDataset/Fall/SBJ_08_LOC3/ACT10_B_1/20240914132241.mp4",
+      "text": "VideoDataset/Fall/SBJ_08_LOC3/ACT10_B_1/20240914132242.txt",
+      "csv": "VideoDataset/Fall/all_csvs/20240914132242.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/Fall/SBJ_09_LOC3/ACT10_B_1/metadata.json",
+      "video": "VideoDataset/Fall/SBJ_09_LOC3/ACT10_B_1/20240915182550.mp4",
+      "text": "VideoDataset/Fall/SBJ_09_LOC3/ACT10_B_1/20240915182548.txt",
+      "csv": "VideoDataset/Fall/all_csvs/20240915182548.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/Fall/SBJ_10_LOC3/ACT10_B_1/metadata.json",
+      "video": "VideoDataset/Fall/SBJ_10_LOC3/ACT10_B_1/20240915185618.mp4",
+      "text": "VideoDataset/Fall/SBJ_10_LOC3/ACT10_B_1/20240915185617.txt",
+      "csv": "VideoDataset/Fall/all_csvs/20240915185617.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/Fall/SBJ_11_LOC3/ACT10_B_1/metadata.json",
+      "video": "VideoDataset/Fall/SBJ_11_LOC3/ACT10_B_1/20240916200449.mp4",
+      "text": "VideoDataset/Fall/SBJ_11_LOC3/ACT10_B_1/20240916200449.txt",
+      "csv": "VideoDataset/Fall/all_csvs/20240916200449.csv",
+      "videoAndTextStemsMatch": true,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/Fall/SBJ_12_LOC2/ACT10_B_1/metadata.json",
+      "video": "VideoDataset/Fall/SBJ_12_LOC2/ACT10_B_1/20240917122909.mp4",
+      "text": "VideoDataset/Fall/SBJ_12_LOC2/ACT10_B_1/20240917122910.txt",
+      "csv": "VideoDataset/Fall/all_csvs/20240917122910.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/Fall/SBJ_13_LOC2/ACT10_B_1/metadata.json",
+      "video": "VideoDataset/Fall/SBJ_13_LOC2/ACT10_B_1/20240917132847.mp4",
+      "text": "VideoDataset/Fall/SBJ_13_LOC2/ACT10_B_1/20240917132848.txt",
+      "csv": "VideoDataset/Fall/all_csvs/20240917132848.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/Fall/SBJ_14_LOC2/ACT10_B_1/metadata.json",
+      "video": "VideoDataset/Fall/SBJ_14_LOC2/ACT10_B_1/20240917125832.mp4",
+      "text": "VideoDataset/Fall/SBJ_14_LOC2/ACT10_B_1/20240917125833.txt",
+      "csv": "VideoDataset/Fall/all_csvs/20240917125833.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/Fall/SBJ_14_LOC2/ACT10_F_2/metadata.json",
+      "video": "VideoDataset/Fall/SBJ_14_LOC2/ACT10_F_2/20240917125928.broken.mp4",
+      "text": "VideoDataset/Fall/SBJ_14_LOC2/ACT10_F_2/20240917125928.txt",
+      "csv": "VideoDataset/Fall/all_csvs/20240917125928.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/Fall/SBJ_15_LOC5/ACT10_B_1/metadata.json",
+      "video": "VideoDataset/Fall/SBJ_15_LOC5/ACT10_B_1/20240917153835.mp4",
+      "text": "VideoDataset/Fall/SBJ_15_LOC5/ACT10_B_1/20240917153835.txt",
+      "csv": "VideoDataset/Fall/all_csvs/20240917153835.csv",
+      "videoAndTextStemsMatch": true,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/Fall/SBJ_16_LOC1/ACT10_B_1/metadata.json",
+      "video": "VideoDataset/Fall/SBJ_16_LOC1/ACT10_B_1/20240918191852.mp4",
+      "text": "VideoDataset/Fall/SBJ_16_LOC1/ACT10_B_1/20240918191851.txt",
+      "csv": "VideoDataset/Fall/all_csvs/20240918191851.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/Fall/SBJ_17_LOC1/ACT10_B_1/metadata.json",
+      "video": "VideoDataset/Fall/SBJ_17_LOC1/ACT10_B_1/20240918194736.mp4",
+      "text": "VideoDataset/Fall/SBJ_17_LOC1/ACT10_B_1/20240918194735.txt",
+      "csv": "VideoDataset/Fall/all_csvs/20240918194735.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/Fall/SBJ_18_LOC1/ACT10_B_1/metadata.json",
+      "video": "VideoDataset/Fall/SBJ_18_LOC1/ACT10_B_1/20240918201454.mp4",
+      "text": "VideoDataset/Fall/SBJ_18_LOC1/ACT10_B_1/20240918201453.txt",
+      "csv": "VideoDataset/Fall/all_csvs/20240918201453.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/Fall/SBJ_20_LOC1/ACT10_B_1/metadata.json",
+      "video": "VideoDataset/Fall/SBJ_20_LOC1/ACT10_B_1/20240919162819.mp4",
+      "text": "VideoDataset/Fall/SBJ_20_LOC1/ACT10_B_1/20240919162818.txt",
+      "csv": "VideoDataset/Fall/all_csvs/20240919162818.csv",
+      "videoAndTextStemsMatch": false,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/Fall/SBJ_21_LOC1/ACT10_B_1/metadata.json",
+      "video": "VideoDataset/Fall/SBJ_21_LOC1/ACT10_B_1/20240919202747.mp4",
+      "text": "VideoDataset/Fall/SBJ_21_LOC1/ACT10_B_1/20240919202747.txt",
+      "csv": "VideoDataset/Fall/all_csvs/20240919202747.csv",
+      "videoAndTextStemsMatch": true,
+      "temporalAlignmentVerified": false
+    },
+    {
+      "metadata": "VideoDataset/Fall/SBJ_22_LOC1/ACT10_B_1/metadata.json",
+      "video": "VideoDataset/Fall/SBJ_22_LOC1/ACT10_B_1/20240919205632.mp4",
+      "text": "VideoDataset/Fall/SBJ_22_LOC1/ACT10_B_1/20240919205632.txt",
+      "csv": "VideoDataset/Fall/all_csvs/20240919205632.csv",
+      "videoAndTextStemsMatch": true,
+      "temporalAlignmentVerified": false
+    }
+  ],
+  "tables": [
+    {
+      "name": "VideoDataset/ADL/SBJ_01_LOC3/ACT13_B_1/20240923124711.txt",
+      "sha256": "eff85a20a849287eee99bb4b4da9dfefb99bb664f8066d1bf4421893602c7c67",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 274,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 57
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_02_LOC5/ACT13_B_1/20240923151021.txt",
+      "sha256": "d713ec8da44d9e6b57bdc72f25c3300685e72f9a8c4c0698b6a838068fadb159",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 484,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 141
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_03_LOC4/ACT13_B_1/20240920111844.txt",
+      "sha256": "f8e2e98dce520f69e2a8915ff413c0418d4d9efd16c94318d56dc5c22e150a30",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 778,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 202
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_04_LOC2/ACT13_B_1/20240913134815.txt",
+      "sha256": "1e3b2a195f3b6b7b1c106022d40f6da60b681ee572f23644fa5fdc3b8d207a3d",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 750,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 227
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_05_LOC2/ACT13_B_1/20240913135557.txt",
+      "sha256": "87ab6f434e097a97c9b1fdd79e3af29cb9a6b4cd3e655c1c1e10fd3ce26d81b3",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 894,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 272
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_06_LOC1/ACT13_B_1/20240920135611.txt",
+      "sha256": "398df63af7f29018ce8624ffa09020167f56e4f1ca54ca7b38e8c9eb13b9a601",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 484,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 141
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_07_LOC3/ACT13_B_1/20240922112433.txt",
+      "sha256": "dcdcd801156ad10a0c64256a8df28bfeb8e1fb98bfd4fcdf36f5a07c0883ef57",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 476,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 139
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_08_LOC3/ACT13_B_1/20240922114142.txt",
+      "sha256": "377b79311165b50819884982aa43ec09090b7410d0da5780690f7beb78de9370",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 495,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 141
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_09_LOC3/ACT13_B_1/20240922164554.txt",
+      "sha256": "b42805ee4f98629d0cdffaa8e7ca5223f0bc6d7f275d31fdd884e543a2f27849",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 443,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 139
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_10_LOC3/ACT13_B_1/20240922170309.txt",
+      "sha256": "f66c37a3c4e28451be95e0198d093749d57e0d6e0bf92798b642a29b88e77f4b",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 489,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 153
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_13_LOC2/ACT13_B_1/20240924133855.txt",
+      "sha256": "a1842ab8d30d04ba3be12da50ae9c43b68ab7ad5eb053ee207457f8a1bb1f270",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 654,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 195
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_14_LOC2/ACT13_B_1/20240924132150.txt",
+      "sha256": "4866ece1619c3ed78fb95df6789403c9d1bfb77b62d2a9ede1d5d7c5dabdd7b4",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 784,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 212
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_19_LOC1/ACT13_B_1/20240919123238.txt",
+      "sha256": "e61b22f0245a44609ca5c57bf8cb48aaa5696c5f75606bb3ddb2271b6016dcc4",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 902,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 259
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_20_LOC1/ACT13_B_1/20240919163158.txt",
+      "sha256": "0d49084250a9d1984d2feb5f3762b102fb1e00cc3d58a2d84f240ee00a081686",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 559,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 184
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_23_LOC1/ACT13_B_1/20240920162306.txt",
+      "sha256": "a287c43d9d56ef4350ea609f625297c9f37cfec285f07b2b096a49d3977dede9",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 651,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 200
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_24_LOC1/ACT13_B_1/20240920164437.txt",
+      "sha256": "0a19934aaae1e37f537be73f4a9c14d573904ffde744d08f53d2559849cf0435",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 558,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 186
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_25_LOC1/ACT13_B_1/20240920183034.txt",
+      "sha256": "21b1f4e7ba5a8aed78e30b17dcc030c8645cbe8b413faa4cfb7bd2735db815e1",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 594,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 188
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_26_LOC1/ACT13_B_1/20240921134123.txt",
+      "sha256": "6cb9a5de2c2ca4eb50b54c13e3b79679466212d186ab862c0babe1957344fc07",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 610,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 186
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_27_LOC1/ACT13_B_1/20240921140001.txt",
+      "sha256": "565f2f6930dfff8f52d3767ed4711dd62f793079446cfb267264be60c23c8df7",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 760,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 226
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_28_LOC1/ACT13_B_1/20240921142905.txt",
+      "sha256": "bb457622dc4f8a5013ca6dac555e639fd5710f297d17c0a02c867215d3a56eb1",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 591,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 182
+    },
+    {
+      "name": "VideoDataset/ADL/SBJ_29_LOC1/ACT13_B_1/20240921144642.txt",
+      "sha256": "deb5163b2d89296a4990738879e74615b19b50ec3328377c6e79f6de90f4e607",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 485,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 145
+    },
+    {
+      "name": "VideoDataset/ADL/all_csvs/20240913134815.csv",
+      "sha256": "5cfc43e2dfac88002ead8c8df6ab6fdffdd9c6dc356b7d37f8abe408b2fa1a55",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 750,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/ADL/all_csvs/20240913135557.csv",
+      "sha256": "a03c159f80513d158e456324a148deb95b4b47f2ae48419f4a671e43d19c1fc8",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 894,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/ADL/all_csvs/20240919123238.csv",
+      "sha256": "6e3e821cf40e92cea79884dbc86235a894ff537dd1c5cafb2e393c53a4521de2",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 902,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/ADL/all_csvs/20240919163158.csv",
+      "sha256": "307747f7b74752ae60b1d29381ef5063cb248448a6e49434e6d1ddb9329fb439",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 559,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/ADL/all_csvs/20240920111844.csv",
+      "sha256": "b5e9cdce94f17b3debdc42a0fd074e60d1e5da5eae68538a52c8fc078753f4b3",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 778,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/ADL/all_csvs/20240920135611.csv",
+      "sha256": "b79548e1c4b243460e9be533a7c892de20e461cbb1790900ef3e1cb1ef0863a6",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 484,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/ADL/all_csvs/20240920162306.csv",
+      "sha256": "402f3cd79cf2d68be61ca9fda04b9a3bf969c68b735864922aac19a0ba5b8037",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 651,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/ADL/all_csvs/20240920164437.csv",
+      "sha256": "a8167e2251991b92895d87cb97b249cbb9e756478e8e3e912cb224c003e77fde",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 558,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/ADL/all_csvs/20240920183034.csv",
+      "sha256": "c4207f07b1e20f647617202c972f8f62af36b5c11ecad29515a4b840fdf465b0",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 594,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/ADL/all_csvs/20240921134123.csv",
+      "sha256": "86f6406155570d2f082dac9fc9f4190e8e663d4a699e17014f3a4f0520587506",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 610,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/ADL/all_csvs/20240921140001.csv",
+      "sha256": "c563fab4dbe41be04aaa10e7631f979f86c3e749bc7abd4191320a42af309ecf",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 760,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/ADL/all_csvs/20240921142905.csv",
+      "sha256": "fe344aaf013994ca124e1778b98ba3bf11b3ba1362abd688fc138750a9e3cd05",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 591,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/ADL/all_csvs/20240921144642.csv",
+      "sha256": "fc4d65cc9c2512fe8bdf9587345a1566924946587b0aa2cb84ed5eccdafed293",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 485,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/ADL/all_csvs/20240922112433.csv",
+      "sha256": "efd0620ca66dff0f493d90083e93118a34a4a62e6eece7d55ff3c069d84d499a",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 476,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/ADL/all_csvs/20240922114142.csv",
+      "sha256": "04b8189862f558c68f0697f820176c5b640da07cf7bacaf6d64f7a7ff2736a5a",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 495,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/ADL/all_csvs/20240922164554.csv",
+      "sha256": "a6075afb2922dc9e27c803189acf33fa37e567141969f1ef01629840f5c57324",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 443,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/ADL/all_csvs/20240922170309.csv",
+      "sha256": "b4447128d5a8588efb10fc59c74bd1908bb38ac7d573b44d2bf3a1a9a094a4e3",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 489,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/ADL/all_csvs/20240923124711.csv",
+      "sha256": "cfa91667493bb0bbcb299b81e1566a0756d18e76770a0678c8e6eed13f75ffc3",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 274,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/ADL/all_csvs/20240923151021.csv",
+      "sha256": "d4efe9f641786701f5159a902faa7c8e143dc0c85199f5bc2b802e3c3c9d89a5",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 484,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/ADL/all_csvs/20240924132150.csv",
+      "sha256": "4afdcc736b1c0378bafa40a779e236f03e1d4701ed7bf2ed44d5f8ffee2ba39c",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 784,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/ADL/all_csvs/20240924133855.csv",
+      "sha256": "c586f14f2a2c514176883ce72baed1d20ed49286f74322991d16770ab10d7527",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 654,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_01_LOC1/ACT10_R_1/20240911172556.txt",
+      "sha256": "5c77d1efd3f11d623c81037c4a0d61c61be922d672e6495d66b091082b5f0eb3",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 457,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 143
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_02_LOC2/ACT10_L_1/20240912102525.txt",
+      "sha256": "0c5c5c48f9b8af3992b9ace9ce190232ebaf5acb9d34cb903d9ff41dc788c642",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 246,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 57
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_03_LOC2/ACT10_B_1/20240912113258.txt",
+      "sha256": "ee166019e1f211c12ef633d9d334a5b5e79b6644e967aa81abf092fd18c6d083",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 320,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 93
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_04_LOC2/ACT10_B_1/20240913123600.txt",
+      "sha256": "3ff004d9b153e0fbc41fe3ac29c78c1ac5ec9a8e038f7648aa6d96e533ce7ac2",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 414,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 134
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_05_LOC2/ACT10_B_1/20240913130005.txt",
+      "sha256": "fb517279791d8cdc40ede27288a5e5df1fdf69d26f8616c5649b86cf395a517e",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 406,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 123
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_06_LOC2/ACT10_B_1/20240913132906.txt",
+      "sha256": "a93268abb49bbdebdbaaa102e96ec36ff6e9275e0dc795de4e643541d60fa0b5",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 332,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 111
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_07_LOC3/ACT10_B_1/20240914125151.txt",
+      "sha256": "1c30ea5f1b64acb07b3aa4ed676944369a0a5e5b93bd00b6176ad32bb4432035",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 338,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 105
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_08_LOC3/ACT10_B_1/20240914132242.txt",
+      "sha256": "1f12114b7df500c15819d488b1c1661cc08afcff3c539766e6bf94a7f2ff7c98",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 329,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 103
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_09_LOC3/ACT10_B_1/20240915182548.txt",
+      "sha256": "48bb2c6e1cab1c5975cb949a274fa010a22360020fb107f0fd19d65d92e75deb",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 320,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 98
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_10_LOC3/ACT10_B_1/20240915185617.txt",
+      "sha256": "07919b74907e6184cd829a0b08e8f2625999ee0e4daddb57a7117ec9fc490b6e",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 265,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 72
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_11_LOC3/ACT10_B_1/20240916200449.txt",
+      "sha256": "c5f8d0009a0a022fc3bcd88d76ea7af5056f24fe53f37501412218cdca07a488",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 433,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 147
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_12_LOC2/ACT10_B_1/20240917122910.txt",
+      "sha256": "1359d36bdfa15c8e9d55ee8f269c4fe817d69fe805f95ad63d4b420030b88ba7",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 362,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 103
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_13_LOC2/ACT10_B_1/20240917132848.txt",
+      "sha256": "22a75bcbe73eb006422497f97c97093b819824a2c481fe2454f92193d4eedee6",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 304,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 84
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_14_LOC2/ACT10_B_1/20240917125833.txt",
+      "sha256": "12f04e572a7471ec62ef243e43c0d2c9225e260c6abfe1b289130b5dde8ac749",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 386,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 117
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_14_LOC2/ACT10_F_2/20240917125928.txt",
+      "sha256": "25a09a39919848221f3bc0e6786a975244a712801cc1a542060dbb67baf788ad",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 160,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 41
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_15_LOC5/ACT10_B_1/20240917153835.txt",
+      "sha256": "6a49ff1e531c3a805010b97600ff7af4933b22a8db7f4950fdee1a9d7f3411a9",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 303,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 99
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_16_LOC1/ACT10_B_1/20240918191851.txt",
+      "sha256": "d588fedb48c3f7a1239b526716bc4b5b145e69ecf11d0c1930851a54189ee572",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 331,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 99
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_17_LOC1/ACT10_B_1/20240918194735.txt",
+      "sha256": "0fe292565f1e710a4b09e6d6001516c17e7a025470abf8948632d2175689559b",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 349,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 108
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_18_LOC1/ACT10_B_1/20240918201453.txt",
+      "sha256": "deee38a3246e0d064199620c956c2a9d2a1311795a83fe6d26ae61c033e9b639",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 429,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 112
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_20_LOC1/ACT10_B_1/20240919162818.txt",
+      "sha256": "b1ebba5fc70928583cf82bed223c8507c6c5200c3c32b98373ff317a56fdd53e",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 395,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 125
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_21_LOC1/ACT10_B_1/20240919202747.txt",
+      "sha256": "a85b3e882fd7311a057aecdfefc5481db59085084e803e14c1da583381e724f0",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 404,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 121
+    },
+    {
+      "name": "VideoDataset/Fall/SBJ_22_LOC1/ACT10_B_1/20240919205632.txt",
+      "sha256": "11b7e0ba7c9004753b5caf4908395c43927ca88a8a0d9212d10f31bcf973a369",
+      "columns": [
+        "time",
+        "DeviceName",
+        "AccX(g)",
+        "AccY(g)",
+        "AccZ(g)",
+        "AsX(\u00b0/s)",
+        "AsY(\u00b0/s)",
+        "AsZ(\u00b0/s)",
+        "AngleX(\u00b0)",
+        "AngleY(\u00b0)",
+        "AngleZ(\u00b0)",
+        "Temperature(\u00b0C)",
+        "Version()",
+        "Battery level(%)"
+      ],
+      "rows": 360,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "sensor_log_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": 108
+    },
+    {
+      "name": "VideoDataset/Fall/all_csvs/20240911172556.csv",
+      "sha256": "70cb270bb7da0fca14a319230872196e7ec17777fe8cfa327a16c03d36d2a449",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 457,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/Fall/all_csvs/20240912102525.csv",
+      "sha256": "c2fa1266ba5cf4f525eac0b4918ee86b076e4e8c87ab9e89a651d86dc4ca98fc",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 246,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/Fall/all_csvs/20240912113258.csv",
+      "sha256": "e65f043946c30fb4b5ef4b926700b6f6d1662d7c0a5c1858d903bed1418c3de6",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 320,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/Fall/all_csvs/20240913123600.csv",
+      "sha256": "f31038b20c8a31d7b88d222cbce265a97f2e9d409090301229ebe0d237b3c9ba",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 414,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/Fall/all_csvs/20240913130005.csv",
+      "sha256": "bd2d3badeda0238da179099a6dc09f9dd19341fd23e63cb9b2ba56a5b0904768",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 406,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/Fall/all_csvs/20240913132906.csv",
+      "sha256": "78adc1e3114f0a8fe6d91679f1ab5c9dbdf5047ef2ba1c4a25748ad60562b6fe",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 332,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/Fall/all_csvs/20240914125151.csv",
+      "sha256": "12f21a11523f8dc32b498bc804163c40237e91d2f79302dd7d64ca6f72102055",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 338,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/Fall/all_csvs/20240914132242.csv",
+      "sha256": "991e06f272443fab79b2b8352c25909e52f43215aad08ad117b4fbf60d377937",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 329,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/Fall/all_csvs/20240915182548.csv",
+      "sha256": "b03f0c8f229b6fa67c4088e4de9f62b5c8475b32787bae3876f2787c81a6496b",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 320,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/Fall/all_csvs/20240915185617.csv",
+      "sha256": "8e193db037017fc89c5b835253b672a78b9784931ca5a048dca8e7194f2365cb",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 265,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/Fall/all_csvs/20240916200449.csv",
+      "sha256": "2479d4ddcc409b313070bfdfae96eac503c52aa1634eacb8380723ee32bf9f60",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 433,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/Fall/all_csvs/20240917122910.csv",
+      "sha256": "eb863bd8b596dc03de159b1f16b4421a3bcf55383f9e8732ac6e5dc097e13c72",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 362,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/Fall/all_csvs/20240917125833.csv",
+      "sha256": "7e20c7fa336528ce485dd12c4de930fa07d3a9e1b045a2d4f78c84c77f5793f4",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 386,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/Fall/all_csvs/20240917125928.csv",
+      "sha256": "0bd4016566850a4ff250d44b1ae02f86600cb7baab044f7bd227323f8d69ac28",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 160,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/Fall/all_csvs/20240917132848.csv",
+      "sha256": "0752a3b730dc20d1599a0691c1cd30233d7a660b21502029b29e02d723a80017",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 304,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/Fall/all_csvs/20240917153835.csv",
+      "sha256": "108390943989a49c9fa3e635295a9774201ce1006b153d229e549eb99fff8630",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 303,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/Fall/all_csvs/20240918191851.csv",
+      "sha256": "4638d135f61cd156fbb7310f3cb361ebdbb7f627fa3acf94eda22f631a8abe7b",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 331,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/Fall/all_csvs/20240918194735.csv",
+      "sha256": "986fd6435b40a16e28811c1e94e0df40f1063a40508775e1bdd9e99d54472f02",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 349,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/Fall/all_csvs/20240918201453.csv",
+      "sha256": "2197a11b4ac0d143177191b23c7629073237391c3d4168a0f5993b4671cf1c8c",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 429,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/Fall/all_csvs/20240919162818.csv",
+      "sha256": "556348c8793f5ab091d9dbf711cf9ef08bb98c81fdcf6be5b03d3e24bbf43b88",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 395,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/Fall/all_csvs/20240919202747.csv",
+      "sha256": "fb6d4d82781a0df00755b109aac408756ed7cb0b53da2e63f965ce67c8c18831",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 404,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    },
+    {
+      "name": "VideoDataset/Fall/all_csvs/20240919205632.csv",
+      "sha256": "2bfe7c34640050b2aaaa0cba232e9872372e0fe12ea5a5260e797fd14bbe19f0",
+      "columns": [
+        "AccX_filtered_i",
+        "AccY_filtered_i",
+        "AccZ_filtered_i",
+        "Corrected_AccZ_i",
+        "Acc_magnitude_i"
+      ],
+      "rows": 360,
+      "rowsWithWrongWidth": 0,
+      "schemaKind": "filtered_acceleration_columns",
+      "headerContainsReplacementCharacter": false,
+      "repeatedTimeStrings": null
+    }
+  ],
+  "limitations": [
+    "This sample does not establish what every companion or other annotation source contains.",
+    "Sensor timestamps and matching filenames are not verified video alignment or fall event intervals.",
+    "No video decoding, duration, person count, negative exposure, split or accuracy result is supplied."
+  ]
+}
