@@ -5,6 +5,12 @@ operational gates; this page tracks the next engineering decisions and schedule.
 
 ## What works today
 
+December 23 evidence follow-up: [invalid recording timing](invalid-evidence-timing-2026-12-23.md)
+can no longer supply incident playback or account-coverage claims. Reports omit
+invalid intervals with an explanation instead of substituting zero timestamps.
+Stored footage remains intact; synthetic regression results do not establish
+recording-clock or detector accuracy.
+
 December 20 evidence follow-up: [post-load playback recovery](playback-rebuffering-2026-12-20.md)
 adds bounded buffering and seeking waits after evidence has opened. Ordinary
 pauses do not time out; retry retains review notes and the incident offset.

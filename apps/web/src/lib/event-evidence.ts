@@ -9,14 +9,23 @@ export function formatEvidenceTime(seconds: number): string {
   return `${minutes}:${Math.floor(remainder / 1000).toString().padStart(2, "0")}.${(remainder % 1000).toString().padStart(3, "0")}`;
 }
 
-/** Distance from an event to the selected segment's recorded interval. */
+/** Stored metadata must describe a finite, nonempty interval on the session clock. */
+export function validRecordingInterval(clip: Pick<BrowserClip, "start" | "duration">): boolean {
+  const end = clip.start + clip.duration;
+  return Number.isFinite(clip.start) && clip.start >= 0 && Number.isFinite(clip.duration) &&
+    clip.duration > 0 && Number.isFinite(end) && end > clip.start;
+}
+
+/** Distance to the recorded interval; invalid metadata has no finite distance. */
 export function recordingGapSeconds(clip: Pick<BrowserClip, "start" | "duration">, at: number): number {
+  if (!Number.isFinite(at) || at < 0 || !validRecordingInterval(clip)) return Infinity;
   return Math.max(clip.start - at, at - (clip.start + clip.duration), 0);
 }
 /** Recorder restarts can leave tiny timestamp gaps between playable segments.
  * Prefer containing footage, then the nearest segment within 250 ms. */
 export function clipForEvent(clips: BrowserClip[], at: number): BrowserClip | undefined {
-  const playable = clips.filter((clip) => clip.blob || clip.url);
+  if (!Number.isFinite(at) || at < 0) return undefined;
+  const playable = clips.filter((clip) => validRecordingInterval(clip) && (clip.blob || clip.url));
   const containing = playable.find((clip) => clip.start <= at && clip.start + clip.duration >= at);
   if (containing) return containing;
   let nearest: BrowserClip | undefined;

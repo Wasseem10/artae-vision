@@ -1,5 +1,5 @@
 import type { BrowserClip, BrowserEvent, BrowserSession, ReviewOutcome } from "./browser-sessions";
-import { clipForEvent, recordingGapSeconds } from "./event-evidence";
+import { clipForEvent, recordingGapSeconds, validRecordingInterval } from "./event-evidence";
 
 const TRACK_LABEL_LIMITATION = "Track labels are local to this session and may switch between people. They do not identify a person.";
 
@@ -113,6 +113,7 @@ export function buildIncidentReport(
     ? recordingGapSeconds(playbackClip, atSeconds)
     : 0;
   const clips = session.clips
+    .filter(validRecordingInterval)
     .filter((clip) => {
       const start = finiteNonnegative(clip.start);
       const duration = finiteNonnegative(clip.duration);
@@ -120,8 +121,8 @@ export function buildIncidentReport(
         start <= atSeconds && atSeconds <= start + duration);
     })
     .map((clip): IncidentReportClip => {
-      const startSeconds = finiteNonnegative(clip.start) ?? 0;
-      const durationSeconds = finiteNonnegative(clip.duration) ?? 0;
+      const startSeconds = clip.start;
+      const durationSeconds = clip.duration;
       return {
         id: clip.id,
         startSeconds,
@@ -144,7 +145,9 @@ export function buildIncidentReport(
   ];
   if (event.reviewOnly) limitations.push("This was a device-only motion review suggestion. No caregiver alert was sent for this suggestion.");
   if (!clips.length) limitations.push("No matching recording metadata was available when this report was generated.");
-  if (requestedRecordingIds.some((id) => !clips.some((clip) => clip.id === id)))
+  if (session.clips.some((clip) => !validRecordingInterval(clip)))
+    limitations.push("Recording entries with invalid timing were excluded from this report; their metadata does not establish event coverage.");
+  if (requestedRecordingIds.some((id) => !session.clips.some((clip) => clip.id === id)))
     limitations.push("At least one requested recording was not found in this session snapshot.");
   if (timestampSource === "unavailable") limitations.push("The event's absolute time could not be verified from stored timestamps.");
 

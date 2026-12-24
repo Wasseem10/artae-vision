@@ -31,12 +31,13 @@ async function main() {
       try {
         await new Promise((resolve, reject) => {
           const tx = db.transaction('sessions', 'readwrite');
-          for (const [id, start, duration] of [['after', 5.03, 3], ['before', 0, 4.96], ['contained', 0, 8], ['missing', 0, 4], ['short', .125, .375], ['minute', 59.9996, .5004]]) {
+          for (const [id, start, duration] of [['after', 5.03, 3], ['before', 0, 4.96], ['contained', 0, 8], ['missing', 0, 4], ['short', .125, .375], ['minute', 59.9996, .5004], ['invalid', 0, Infinity]]) {
             tx.objectStore('sessions').put({ key: `guest/gap-${id}`, id: `gap-${id}`, scope: 'guest', name: `Gap fixture ${id}`,
               job: 'fall', createdAt: '2026-11-15T12:00:00Z',
-              events: [{ id: `event-${id}`, at: id === 'short' ? .25 : 5, title: `Synthetic ${id} incident`, visibility: .8 }],
+              events: [{ id: `event-${id}`, at: id === 'short' ? .25 : 5, title: `Synthetic ${id} incident`, visibility: .8,
+                ...(id === 'invalid' ? { actions: ['preserve_evidence'], evidence: { status: 'saved', recording_ids: ['clip-invalid'], start_seconds: 0, end_seconds: 10 } } : {}) }],
               clips: [{ id: `clip-${id}`, start, duration, width: 640, height: 480,
-                url: `${location.origin}/vision/samples/fall-lateral.mp4` }] });
+                saved: id === 'invalid', url: `${location.origin}/vision/samples/fall-lateral.mp4` }] });
           }
           tx.oncomplete = resolve; tx.onerror = () => reject(tx.error);
         });
@@ -144,6 +145,32 @@ async function main() {
       }
       results.push({ id, displayedInterval: label, historyReload: true, playbackOpened: true });
     }
+    // IndexedDB can retain nonfinite numbers. Such metadata must not claim that
+    // its recording contains every event, even when marked account-saved.
+    await page.locator('#history').getByRole('button').filter({ hasText: 'Gap fixture invalid' }).click();
+    await page.getByText('Synthetic invalid incident', { exact: true }).waitFor();
+    await page.getByText('Agent actions', { exact: true }).click();
+    assert.equal(await page.getByText('Account footage available for this event.', { exact: true }).count(), 0);
+    assert.equal(await page.getByRole('button', { name: 'Review footage', exact: true }).count(), 0);
+    await page.getByRole('button', { name: 'Review incident', exact: true }).click();
+    const invalidDialog = page.getByRole('dialog');
+    await invalidDialog.getByText('No recording is available for this event.', { exact: true }).waitFor();
+    assert.equal(await invalidDialog.locator('video').count(), 0);
+    assert.equal(await invalidDialog.getByRole('link', { name: 'Download evidence segment' }).count(), 0);
+    assert.equal(await invalidDialog.evaluate(el => el.scrollWidth > el.clientWidth), false);
+    await invalidDialog.screenshot({ path: path.join(output, 'invalid-timing-mobile.png') });
+    await page.setViewportSize({ width: 1400, height: 1000 });
+    await invalidDialog.screenshot({ path: path.join(output, 'invalid-timing-desktop.png') });
+    await invalidDialog.getByRole('button', { name: 'Mark reviewed', exact: true }).click();
+    const invalidDownload = page.waitForEvent('download');
+    await invalidDialog.getByRole('button', { name: 'Download incident report', exact: true }).click();
+    const invalidReportPath = path.join(output, 'invalid-timing-report.html');
+    await (await invalidDownload).saveAs(invalidReportPath);
+    const invalidReport = await fs.readFile(invalidReportPath, 'utf8');
+    assert.ok(invalidReport.includes('Recording entries with invalid timing were excluded'));
+    assert.ok(invalidReport.includes('No matching clip metadata available'));
+    assert.ok(!invalidReport.includes('At least one requested recording was not found'));
+    results.push({ id: 'invalid', noIncidentPlayback: true, noAccountCoverageClaim: true, reportExcludesInvalidTiming: true });
     assert.deepEqual(errors, []);
     await fs.writeFile(path.join(output, 'results.json'), JSON.stringify({ browser: browser.version(), results, pageErrors: errors }, null, 2));
     console.log(JSON.stringify({ results, pageErrors: errors.length }));

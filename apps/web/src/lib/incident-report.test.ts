@@ -28,6 +28,27 @@ const event: BrowserEvent = {
 };
 
 describe("incident report", () => {
+  it("excludes invalid requested recording intervals without converting them to zero", () => {
+    for (const [start, duration] of [[0, Infinity], [5, -1], [5, 0], [-1, 7], [NaN, 4], [0, NaN], [Number.MAX_VALUE, Number.MAX_VALUE]]) {
+      const bad = { ...session.clips[1], id: "bad", start, duration };
+      const report = buildIncidentReport({ ...session, clips: [bad] }, {
+        ...event, at: 5, evidence: { status: "saved", recording_ids: ["bad"], start_seconds: 0, end_seconds: 10 },
+      });
+      expect(report.evidence.playback).toBeNull();
+      expect(report.evidence.clips).toEqual([]);
+      expect(report.evidence.requestedRecordingIds).toEqual(["bad"]);
+      expect(renderIncidentReportHtml(report)).toContain("Recording entries with invalid timing were excluded");
+      expect(report.limitations).not.toContain("At least one requested recording was not found in this session snapshot.");
+    }
+  });
+  it("keeps valid requested metadata and playback when another interval is invalid", () => {
+    const report = buildIncidentReport({ ...session, clips: [
+      { ...session.clips[1], id: "invalid", duration: Infinity }, ...session.clips,
+    ] }, event);
+    expect(report.evidence.clips.map(clip => clip.id)).toEqual(["incident-clip"]);
+    expect(report.evidence.playback?.clipId).toBe("incident-clip");
+    expect(report.limitations).toContain("At least one requested recording was not found in this session snapshot.");
+  });
   it("preserves separate event tracks at the same timestamp without assigning a person identity", () => {
     const events = [2, 4].map(personTrackId => ({ ...event, id: `event-${personTrackId}`, personTrackId }));
     const reports = events.map(item => buildIncidentReport({ ...session, events }, item));

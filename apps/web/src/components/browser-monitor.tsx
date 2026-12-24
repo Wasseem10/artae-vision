@@ -1363,7 +1363,7 @@ export function BrowserMonitor({ workspace = false, experience = "general" }: { 
                         <ul>{Array.from(new Set(event.actions)).map((action) => <li key={action}>
                           {action === "preserve_evidence" ? "Evidence requested" : action === "notify_responder" ? "In-app alert saved" : action === "request_human_review" ? "Added to review queue" : action.replaceAll("_", " ")}
                         </li>)}</ul>
-                        <p>{session.clips.some((clip) => clip.saved && clip.start <= event.at && clip.start + clip.duration >= event.at)
+                        <p>{session.clips.some((clip) => clip.saved && recordingGapSeconds(clip, event.at) === 0)
                           ? "Account footage available for this event." : scope === "guest" ? "Evidence is kept on this device." : "Waiting for this event’s recording upload."}</p>
                       </details> : null}
                       <span>
