@@ -1,5 +1,5 @@
 import { API_URL, request as apiRequest } from "./api";
-import { openSessionDatabase as database } from "./local-database";
+import { openSessionDatabase as database, commitSessionWrite } from "./local-database";
 import type { BrowserJob } from "./browser-pose";
 export type MonitoringJob = BrowserJob | "custom";
 function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -156,8 +156,7 @@ export const formatTime = (t: number) =>
     .padStart(2, "0")}`;
 export async function saveLocal(value: BrowserSession) {
   const db = await database();
-  await new Promise<void>((resolve, reject) => {
-    const tx = db.transaction(["sessions", "clips"], "readwrite");
+  await commitSessionWrite(db, (tx) => {
     tx.objectStore("sessions").put({
       ...sessionMetadata(value),
       key: `${value.scope}/${value.id}`,
@@ -171,9 +170,6 @@ export async function saveLocal(value: BrowserSession) {
       const existing = clips.getKey(key);
       existing.onsuccess = () => { if (existing.result === undefined) clips.put({ key, blob: clip.blob }); };
     }
-    tx.oncomplete = () => resolve();
-    tx.onerror = () => reject(tx.error);
-    tx.onabort = () => reject(tx.error);
   }).finally(() => db.close());
 }
 export async function readLocal(scope: string): Promise<BrowserSession[]> {

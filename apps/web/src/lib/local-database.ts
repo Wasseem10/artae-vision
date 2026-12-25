@@ -34,3 +34,33 @@ export function openSessionDatabase(): Promise<IDBDatabase> {
     };
   });
 }
+
+/** Enqueue writes synchronously and acknowledge only transaction completion.
+ * Abort a queued/stalled transaction at the deadline; the caller owns the DB. */
+export function commitSessionWrite(db: IDBDatabase, enqueue: (tx: IDBTransaction) => void): Promise<void> {
+  return new Promise((resolve, reject) => {
+    const tx = db.transaction(["sessions", "clips"], "readwrite");
+    let settled = false;
+    const fail = (error: unknown) => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      reject(error);
+    };
+    const abort = () => {
+      try { tx.abort(); } catch { /* Completion may have happened before its callback was delivered. */ }
+    };
+    const timer = setTimeout(() => {
+      fail(new Error("Browser storage did not confirm this save. Close other Artae tabs, check history, then retry."));
+      abort();
+    }, 15000);
+    tx.oncomplete = () => {
+      if (settled) return;
+      settled = true;
+      clearTimeout(timer);
+      resolve();
+    };
+    tx.onabort = () => fail(tx.error ?? new Error("Browser storage cancelled this save. Please retry."));
+    try { enqueue(tx); } catch (error) { fail(error); abort(); }
+  });
+}

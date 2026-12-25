@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
-import { openSessionDatabase } from "./local-database";
+import { openSessionDatabase, commitSessionWrite } from "./local-database";
 
 function setup() {
   const db = { close: vi.fn(), onversionchange: null as null | (() => void) };
@@ -68,5 +68,76 @@ it("cleans up the deadline on an open error and allows a fresh request", async (
   const retry = openSessionDatabase();
   request.onsuccess!();
   await expect(retry).resolves.toBe(request.result);
+  expect(vi.getTimerCount()).toBe(0);
+});
+
+function writeSetup() {
+  const tx = { abort: vi.fn(), error: null as Error | null,
+    oncomplete: null as null | (() => void), onabort: null as null | (() => void) };
+  const db = { transaction: vi.fn(() => tx) } as unknown as IDBDatabase;
+  return { tx, db };
+}
+
+it("aborts an unconfirmed write at the deadline and ignores late completion", async () => {
+  const { tx, db } = writeSetup();
+  const enqueue = vi.fn();
+  const result = commitSessionWrite(db, enqueue);
+  const rejection = expect(result).rejects.toThrow("did not confirm this save");
+  vi.advanceTimersByTime(14999);
+  expect(tx.abort).not.toHaveBeenCalled();
+  vi.advanceTimersByTime(1);
+  await rejection;
+  expect(enqueue).toHaveBeenCalledWith(tx);
+  expect(tx.abort).toHaveBeenCalledOnce();
+  tx.oncomplete!(); tx.onabort!();
+  await expect(result).rejects.toThrow("did not confirm this save");
+  expect(vi.getTimerCount()).toBe(0);
+});
+
+it("acknowledges completion and removes the write deadline", async () => {
+  const { tx, db } = writeSetup();
+  const result = commitSessionWrite(db, () => {});
+  tx.oncomplete!();
+  await expect(result).resolves.toBeUndefined();
+  vi.advanceTimersByTime(30000);
+  expect(tx.abort).not.toHaveBeenCalled();
+  expect(vi.getTimerCount()).toBe(0);
+});
+
+it("reports a transaction abort promptly and permits a fresh write", async () => {
+  const { tx, db } = writeSetup();
+  const result = commitSessionWrite(db, () => {});
+  const rejection = expect(result).rejects.toThrow("quota");
+  tx.error = new Error("quota"); tx.onabort!();
+  await rejection;
+  expect(vi.getTimerCount()).toBe(0);
+  const retry = commitSessionWrite(db, () => {});
+  tx.oncomplete!();
+  await expect(retry).resolves.toBeUndefined();
+});
+
+it("aborts a partial enqueue when scheduling throws", async () => {
+  const { tx, db } = writeSetup();
+  await expect(commitSessionWrite(db, () => { throw new Error("clone failed"); })).rejects.toThrow("clone failed");
+  expect(tx.abort).toHaveBeenCalledOnce();
+  tx.oncomplete!();
+  expect(vi.getTimerCount()).toBe(0);
+});
+
+it("still rejects if an already-finished transaction cannot be aborted", async () => {
+  const { tx, db } = writeSetup();
+  tx.abort.mockImplementation(() => { throw new Error("already committed"); });
+  const result = commitSessionWrite(db, () => {});
+  const rejection = expect(result).rejects.toThrow("check history");
+  vi.advanceTimersByTime(15000);
+  await rejection;
+  tx.oncomplete!();
+  expect(vi.getTimerCount()).toBe(0);
+});
+
+it("rejects transaction creation errors without leaving a timer", async () => {
+  const { db } = writeSetup();
+  vi.mocked(db.transaction).mockImplementation(() => { throw new Error("connection closed"); });
+  await expect(commitSessionWrite(db, () => {})).rejects.toThrow("connection closed");
   expect(vi.getTimerCount()).toBe(0);
 });

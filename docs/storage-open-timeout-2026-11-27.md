@@ -50,6 +50,10 @@ deadline; the overall job remains bounded at 15 minutes.
 
 ## Limits
 
+December 24 follow-up: [write transaction deadlines](storage-write-timeout-2026-12-24.md)
+now cover unconfirmed writes after connection setup. The limitation below
+describes the original November change; read-only transactions remain separate.
+
 This bounds **connection setup**, not transactions that stall after a successful
 open. The browser timer can be delayed by a suspended page or OS. The controlled
 callback fixture is not proof of recovery from real disk faults, browser crashes

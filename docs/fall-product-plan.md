@@ -5,6 +5,12 @@ operational gates; this page tracks the next engineering decisions and schedule.
 
 ## What works today
 
+December 24 reliability follow-up: [browser write deadlines](storage-write-timeout-2026-12-24.md)
+bound unconfirmed session/recording transactions after database setup. A queued
+review can recover without losing its draft; the error distinguishes missing
+confirmation from proven rollback. Held-lock and background-save checks pass.
+This does not change detector accuracy or deploy the pending PR.
+
 December 23 evidence follow-up: [invalid recording timing](invalid-evidence-timing-2026-12-23.md)
 can no longer supply incident playback or account-coverage claims. Reports omit
 invalid intervals with an explanation instead of substituting zero timestamps.
