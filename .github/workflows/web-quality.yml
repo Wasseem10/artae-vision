@@ -11,7 +11,7 @@ jobs:
   web:
     # Keep browser checks on the validated OS release; upgrade it explicitly.
     runs-on: ubuntu-24.04
-    timeout-minutes: 17
+    timeout-minutes: 20
     defaults:
       run:
         working-directory: apps/web
@@ -32,7 +32,9 @@ jobs:
       - run: pnpm test
       - run: pnpm build
       - name: Install browser dependencies
-        timeout-minutes: 3
+        # OS-package downloads can still be progressing after three minutes.
+        # Keep a separate finite setup budget so tests and diagnostics get time.
+        timeout-minutes: 6
         shell: bash
         run: |
           pnpm exec playwright install --with-deps chromium 2>&1 | tee /tmp/artae-browser-install.log

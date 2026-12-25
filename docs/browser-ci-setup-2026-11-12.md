@@ -17,6 +17,10 @@ same application code, as recorded in PR #17.
 
 ## Change
 
+December 25 follow-up: [slow package downloads](browser-ci-download-budget-2026-12-25.md)
+required increasing the setup deadline to six minutes. The budgets below record
+the original November change; logging and failure behavior remain unchanged.
+
 - Keep the existing dependency-install command, including system dependencies.
 - Give installation its own three-minute step deadline, leaving room within
   the unchanged 15-minute job budget for failure diagnostics. Successful setup

@@ -5,6 +5,11 @@ operational gates; this page tracks the next engineering decisions and schedule.
 
 ## What works today
 
+December 25 verification follow-up: [browser setup download budget](browser-ci-download-budget-2026-12-25.md)
+addresses a hosted dependency-install timeout that prevented browser checks from
+running. Setup remains bounded, required tests remain mandatory, and the failed
+run is not treated as application or accuracy validation.
+
 December 24 reliability follow-up: [browser write deadlines](storage-write-timeout-2026-12-24.md)
 bound unconfirmed session/recording transactions after database setup. A queued
 review can recover without losing its draft; the error distinguishes missing
