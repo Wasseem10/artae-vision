@@ -5,6 +5,94 @@ operational gates; this page tracks the next engineering decisions and schedule.
 
 ## What works today
 
+December 26 reliability follow-up: [browser history read deadlines](storage-read-timeout-2026-12-26.md)
+prevent a queued device-history request from keeping the workspace loading
+indefinitely. A cross-tab lock check verifies recovery, ignored late results and
+history restoration on reload. Detector accuracy and deployment are unchanged.
+
+December 25 verification follow-up: [browser setup download budget](browser-ci-download-budget-2026-12-25.md)
+addresses a hosted dependency-install timeout that prevented browser checks from
+running. Setup remains bounded, required tests remain mandatory, and the failed
+run is not treated as application or accuracy validation.
+
+December 24 reliability follow-up: [browser write deadlines](storage-write-timeout-2026-12-24.md)
+bound unconfirmed session/recording transactions after database setup. A queued
+review can recover without losing its draft; the error distinguishes missing
+confirmation from proven rollback. Held-lock and background-save checks pass.
+This does not change detector accuracy or deploy the pending PR.
+
+December 23 evidence follow-up: [invalid recording timing](invalid-evidence-timing-2026-12-23.md)
+can no longer supply incident playback or account-coverage claims. Reports omit
+invalid intervals with an explanation instead of substituting zero timestamps.
+Stored footage remains intact; synthetic regression results do not establish
+recording-clock or detector accuracy.
+
+December 20 evidence follow-up: [post-load playback recovery](playback-rebuffering-2026-12-20.md)
+adds bounded buffering and seeking waits after evidence has opened. Ordinary
+pauses do not time out; retry retains review notes and the incident offset.
+The controlled media-state checks do not establish network or detector accuracy.
+
+December 16 evidence follow-up: [timestamp display](evidence-time-display-2026-12-16.md)
+retains fractional seconds in footage labels and incident times, so a short
+recording no longer appears to have zero duration merely because its endpoints
+fall within one second. These are approximate session offsets, not verified
+frame timestamps. Detection and recorded evidence are unchanged.
+
+December 10 reliability follow-up: [camera signal loss](camera-signal-loss-2026-12-10.md)
+now stops a session when an input video track is muted or disabled, even if its
+video clock advances. Cleanup retains available results and requires an explicit
+fresh start; an unmute cannot resume old fall history. This is demo reliability,
+not improved detector accuracy or validation of hardware interruptions.
+
+December 7 reliability follow-up: [camera startup](camera-startup-2026-12-07.md)
+now times out unanswered permission requests after 30 seconds, cancels the wait
+on Stop and releases streams delivered after cancellation or timeout. A late
+grant cannot replace a newer session's camera. This is a demo recovery change;
+independent labels and longer multi-person/negative footage still gate accuracy.
+
+November 27 reliability follow-up: [browser-storage connection setup](storage-open-timeout-2026-11-27.md)
+now fails after 15 seconds instead of leaving a review stuck saving indefinitely.
+Late connections are closed, drafts remain available for retry, and the browser
+regression verifies that a late callback cannot commit the failed review.
+This does not bound transactions after setup or change detector accuracy.
+
+November 25 accessibility follow-up: [pose guidance announcements](pose-guidance-announcements-2026-11-25.md)
+now separate changing percentages from live camera guidance. A controlled
+browser check verifies stable guidance text during metric updates while keeping
+incident announcements enabled. Actual screen-reader speech remains untested.
+
+November 23 workflow follow-up: [review without footage](review-without-footage-2026-11-23.md)
+lets reviewers acknowledge an incident and save observations when video is
+missing or pending. The same dialog explicitly discloses the limitation and
+offers footage if it arrives later, retaining the draft. Accuracy is unchanged.
+
+November 22 recording follow-up: [unexpected recorder stops](unexpected-recorder-stop-2026-11-22.md)
+now fail visibly without an automatic restart, retain usable final footage and
+leave detection running. Unit and controlled native-browser checks cover the
+failure and explicit fresh-session recovery; detector accuracy is unchanged.
+
+November 1 review follow-up: the [save-completion fix](review-save-completion-2026-11-01.md)
+keeps an incident visibly pending until its review save finishes. A controlled
+delay reproduces the premature closed status exposed by the playback CI test.
+This improves review-state clarity without changing detector accuracy.
+
+October 29 reliability follow-up: the [evidence playback readiness guard](playback-frame-readiness-2026-10-29.md)
+keeps loading bounded until a frame is available and the initial incident seek
+has finished. Metadata alone no longer dismisses loading. Controlled failure
+and retry checks preserve review notes; detector accuracy remains unchanged.
+
+October 28 reliability follow-up: the [hidden-tab guard](hidden-tab-recovery-2026-10-28.md)
+ends startup or monitoring when the document becomes hidden, retains available
+evidence, and requires an explicit fresh start. Three controlled browser cases
+cover loading, a staged sample, and a synthetic camera. This is a lifecycle fix,
+not improved detector accuracy or a guarantee of background monitoring.
+
+October 23 reliability follow-up: the [video-source guard](video-source-reliability-2026-10-23.md)
+stops a frozen input after 15 seconds without media-clock progress and handles
+ended camera tracks explicitly. Local browser checks preserve existing evidence
+and recover through a fresh session. This does not improve detector accuracy;
+reviewed person labels and independent multi-person validation remain required.
+
 `/live` runs pose inference in the browser, creates a possible-fall incident on
 the staged sample, records playable evidence, and supports local human review.
 The fall/sitting smoke test passes with the API unavailable. The current rule
