@@ -1,5 +1,9 @@
 # Bound unconfirmed browser writes
 
+Follow-up: [December 26 read deadlines](storage-read-timeout-2026-12-26.md) close
+the read-only transaction gap described below. The original write results and
+limitations remain unchanged.
+
 The database-open deadline did not cover transactions after connection setup.
 A review write queued behind another connection's transaction could stay on
 "Saving review" indefinitely, disabling the retry action. On the previous

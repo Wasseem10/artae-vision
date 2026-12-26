@@ -64,3 +64,38 @@ export function commitSessionWrite(db: IDBDatabase, enqueue: (tx: IDBTransaction
     try { enqueue(tx); } catch (error) { fail(error); abort(); }
   });
 }
+
+/** Bound one read request, including time queued behind another connection. */
+export function readSessionRequest<T>(request: IDBRequest<T>): Promise<T> {
+  return new Promise((resolve, reject) => {
+    const tx = request.transaction;
+    if (!tx || tx.mode !== "readonly") {
+      reject(new Error("History reads require a read-only transaction."));
+      return;
+    }
+    let settled = false;
+    const cleanup = () => { clearTimeout(timer); tx.removeEventListener("abort", onAbort); };
+    const fail = (error: unknown) => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      reject(error);
+    };
+    const onAbort = () => fail(tx.error ?? new Error("Browser history read was cancelled. Please retry."));
+    const timer = setTimeout(() => {
+      fail(new Error("Browser history did not respond. Close other Artae tabs and retry."));
+      try { tx.abort(); } catch { /* A finished transaction may have a delayed request callback. */ }
+    }, 15000);
+    tx.addEventListener("abort", onAbort);
+    request.onerror = () => fail(request.error ?? new Error("Browser history could not be read."));
+    request.onsuccess = () => {
+      if (settled) return;
+      try {
+        const result = request.result;
+        settled = true;
+        cleanup();
+        resolve(result);
+      } catch (error) { fail(error); }
+    };
+  });
+}

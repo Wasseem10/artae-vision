@@ -5,6 +5,11 @@ operational gates; this page tracks the next engineering decisions and schedule.
 
 ## What works today
 
+December 26 reliability follow-up: [browser history read deadlines](storage-read-timeout-2026-12-26.md)
+prevent a queued device-history request from keeping the workspace loading
+indefinitely. A cross-tab lock check verifies recovery, ignored late results and
+history restoration on reload. Detector accuracy and deployment are unchanged.
+
 December 25 verification follow-up: [browser setup download budget](browser-ci-download-budget-2026-12-25.md)
 addresses a hosted dependency-install timeout that prevented browser checks from
 running. Setup remains bounded, required tests remain mandatory, and the failed

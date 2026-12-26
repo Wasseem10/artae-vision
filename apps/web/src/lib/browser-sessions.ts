@@ -1,5 +1,5 @@
 import { API_URL, request as apiRequest } from "./api";
-import { openSessionDatabase as database, commitSessionWrite } from "./local-database";
+import { openSessionDatabase as database, commitSessionWrite, readSessionRequest } from "./local-database";
 import type { BrowserJob } from "./browser-pose";
 export type MonitoringJob = BrowserJob | "custom";
 function request<T>(path: string, init?: RequestInit): Promise<T> {
@@ -174,33 +174,24 @@ export async function saveLocal(value: BrowserSession) {
 }
 export async function readLocal(scope: string): Promise<BrowserSession[]> {
   const db = await database();
-  return new Promise<BrowserSession[]>((resolve, reject) => {
-    const read = db.transaction("sessions").objectStore("sessions").index("scope").getAll(scope);
-    read.onsuccess = () =>
-      resolve(
-        (read.result as BrowserSession[])
-          .filter((s) => s.scope === scope)
-          .map(sessionMetadata)
-          .sort((a, b) => b.createdAt.localeCompare(a.createdAt)),
-      );
-    read.onerror = () => reject(read.error);
-  }).finally(() => db.close());
+  try {
+    const rows: BrowserSession[] = await readSessionRequest(db.transaction("sessions").objectStore("sessions").index("scope").getAll(scope));
+    return rows.filter((s) => s.scope === scope).map(sessionMetadata)
+      .sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+  } finally { db.close(); }
 }
 export async function loadLocalSession(s: BrowserSession): Promise<BrowserSession> {
   const db = await database();
   try {
-    const value = await new Promise<BrowserSession | undefined>((resolve, reject) => {
-      const get = db.transaction("sessions").objectStore("sessions").get(`${s.scope}/${s.id}`);
-      get.onsuccess = () => resolve(get.result);
-      get.onerror = () => reject(get.error);
-    });
+    const value: BrowserSession | undefined = await readSessionRequest(
+      db.transaction("sessions").objectStore("sessions").get(`${s.scope}/${s.id}`),
+    );
     if (!value) return s;
     const tx = db.transaction("clips");
-    const clips = await Promise.all(value.clips.map((clip) => new Promise<BrowserClip>((resolve, reject) => {
-      const get = tx.objectStore("clips").get(`${s.scope}/${s.id}/${clip.id}`);
-      get.onsuccess = () => resolve({ ...clip, blob: get.result?.blob ?? clip.blob });
-      get.onerror = () => reject(get.error);
-    })));
+    const clips = await Promise.all(value.clips.map(async (clip) => {
+      const stored: { blob?: Blob } | undefined = await readSessionRequest(tx.objectStore("clips").get(`${s.scope}/${s.id}/${clip.id}`));
+      return { ...clip, blob: stored?.blob ?? clip.blob };
+    }));
     return { ...value, clips };
   } finally { db.close(); }
 }
