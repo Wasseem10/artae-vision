@@ -97,6 +97,8 @@ describe("merging account and local history", () => {
     expect(loaded.history[0]).toMatchObject({ id: "saved", cloud: true, scope: "account" });
     expect(loaded.jobs[0].name).toBe("Hallway");
     expect(loaded.warning).toContain("Device history is unavailable");
+    expect(loaded.historyComplete).toBe(false);
+    expect(loaded.jobsComplete).toBe(true);
   });
   it("reports failed cloud history without hiding independently loaded jobs", async () => {
     vi.stubGlobal("indexedDB", { open: () => { throw new Error("Storage blocked"); } });
@@ -106,6 +108,8 @@ describe("merging account and local history", () => {
     expect(loaded.history).toEqual([]);
     expect(loaded.jobs).toHaveLength(1);
     expect(loaded.warning).toContain("Account footage history could not load");
+    expect(loaded.historyComplete).toBe(false);
+    expect(loaded.jobsComplete).toBe(true);
   });
   it("loads unverified custom incidents through the session history endpoint", async () => {
     vi.mocked(request).mockResolvedValueOnce([{ source_event_id: "event", occurred_at_seconds: 3,

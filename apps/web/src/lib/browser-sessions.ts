@@ -410,6 +410,8 @@ export async function loadBrowserWorkspace(scope: string) {
   if (remoteResult.status === "rejected") warnings.push("Account footage history could not load.");
   if (jobsResult.status === "rejected") warnings.push("Saved agents could not load.");
   return {
+    historyComplete: localResult.status === "fulfilled" && remoteResult.status === "fulfilled",
+    jobsComplete: jobsResult.status === "fulfilled",
     history: [
       ...remote.map(r => ({ ...(local.find(l => l.id === r.id) ?? r), cloud: true })),
       ...local.filter(l => !remote.some(r => r.id === l.id)),

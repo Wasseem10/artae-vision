@@ -67,6 +67,14 @@ async function main() {
         // A second click must not turn the retained full session into metadata.
         await history.click(); await playable();
         if (mode === 'blocked-writes') await warning.waitFor();
+        // Refreshing the list must not erase the selected in-memory recording or
+        // clear its distinct save warning, even when the list read succeeds.
+        await page.locator('#history').getByRole('button', { name: 'Refresh history', exact: true }).click();
+        await page.locator('#history').getByRole('button', { name: 'Refresh history', exact: true }).waitFor();
+        await playable();
+        assert.equal(await history.count(), 1);
+        assert.equal(await page.getByRole('button', { name: /^Review (footage|incident)$/ }).count(), events);
+        if (mode === 'blocked-writes') await warning.waitFor();
         await page.screenshot({ path: path.join(output, `${mode}.png`), fullPage: true });
         if (mode === 'blocked-writes') {
           await page.setViewportSize({ width: 390, height: 844 });
@@ -90,7 +98,7 @@ async function main() {
           assert.equal(await history.count(), 0);
         }
         assert.deepEqual(errors, []);
-        results.push({ mode, replayedTwice: true, retainedEvents: events, downloadBytes: (await fs.stat(saved)).size,
+        results.push({ mode, replayedTwice: true, refreshRetainedRecording: true, retainedEvents: events, downloadBytes: (await fs.stat(saved)).size,
           survivesReload: mode === 'healthy', pageErrors: errors.length });
         console.log(`${mode}: passed`);
       } finally { await context.close(); }

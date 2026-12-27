@@ -23,6 +23,8 @@ async function main() {
     for (const tab of [page, blocker]) tab.on('pageerror', error => errors.push(error.message));
     await page.goto(url);
     await page.getByRole('button', { name: 'Start agent', exact: true }).waitFor();
+    const empty = page.getByText('No saved sessions yet. Your completed runs will appear here.', { exact: true });
+    await empty.waitFor();
     await blocker.goto(`${origin}/privacy`);
     await blocker.evaluate(async () => {
       const db = await new Promise((resolve, reject) => {
@@ -57,8 +59,11 @@ async function main() {
       console.log('BASELINE: workspace still waiting after 16.5 seconds under a cross-tab write lock');
       return;
     }
+    assert.equal(await empty.count(), 0, 'Loading is not proof of empty history');
+    assert.equal(await page.locator('#history').getByRole('button', { name: 'Loading history…', exact: true }).isEnabled(), false);
     const warning = page.getByText(/Device history is unavailable/);
     await warning.waitFor({ timeout: 20000 });
+    assert.equal(await empty.count(), 0, 'Unavailable history must not be described as empty');
     const start = page.getByRole('button', { name: 'Start agent', exact: true });
     assert.equal(await start.isEnabled(), true, 'Unavailable history must not indefinitely block monitoring');
     const fixture = page.locator('#history').getByRole('button').filter({ hasText: 'Read timeout fixture' });
@@ -72,15 +77,45 @@ async function main() {
     await warning.scrollIntoViewIfNeeded();
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
     await page.screenshot({ path: path.join(output, 'mobile.png'), fullPage: true });
-    await page.reload();
+    await page.locator('#history').getByRole('button', { name: 'Retry history', exact: true }).click();
     await fixture.waitFor();
     assert.equal(await warning.count(), 0);
     assert.equal(await start.isEnabled(), true);
     await fixture.click();
     await page.getByText('Synthetic saved incident', { exact: true }).waitFor();
+    const dialog = page.getByRole('dialog');
+    await page.getByRole('button', { name: 'Review incident', exact: true }).click();
+    await dialog.getByText('Reviewer note and response steps', { exact: true }).click();
+    await dialog.getByLabel('Reviewer note (optional)').fill('Keep this unsaved observation across history retries.');
+    await dialog.getByRole('button', { name: 'Close incident review', exact: true }).click();
+    // Fail the next list read without changing the existing session or database.
+    await page.evaluate(() => {
+      const getAll = IDBIndex.prototype.getAll;
+      window.__failHistoryRead = true;
+      IDBIndex.prototype.getAll = function(...args) {
+        if (window.__failHistoryRead && this.name === 'scope') throw new DOMException('Injected list-read failure', 'UnknownError');
+        return getAll.apply(this, args);
+      };
+    });
+    await page.locator('#history').getByRole('button', { name: 'Refresh history', exact: true }).click();
+    await warning.waitFor();
+    assert.equal(await fixture.count(), 1, 'A failed refresh keeps available rows without duplication');
+    assert.equal(await empty.count(), 0);
+    assert.equal(await page.getByText('Synthetic saved incident', { exact: true }).count(), 1);
+    await page.evaluate(() => { window.__failHistoryRead = false; });
+    await page.locator('#history').getByRole('button', { name: 'Retry history', exact: true }).click();
+    await page.locator('#history').getByRole('button', { name: 'Refresh history', exact: true }).waitFor();
+    assert.equal(await warning.count(), 0);
+    assert.equal(await fixture.count(), 1);
+    await page.getByRole('button', { name: 'Review incident', exact: true }).click();
+    assert.equal(await dialog.getByLabel('Reviewer note (optional)').inputValue(), 'Keep this unsaved observation across history retries.');
+    await dialog.getByRole('button', { name: 'Close incident review', exact: true }).click();
+    await page.reload();
+    await fixture.waitFor();
     assert.deepEqual(errors, []);
     const result = { browser: browser.version(), crossTabReadTimedOut: true, monitorEnabled: true,
-      lateHistoryIgnored: true, reloadRestoredHistory: true, pageErrors: errors };
+      lateHistoryIgnored: true, retryWithoutReload: true, failureNotReportedAsEmpty: true,
+      repeatedRetryKeptSessionAndDraft: true, reloadRestoredHistory: true, pageErrors: errors };
     await fs.writeFile(path.join(output, 'results.json'), JSON.stringify(result, null, 2) + '\n');
     console.log(JSON.stringify(result));
   } finally { await browser.close(); }

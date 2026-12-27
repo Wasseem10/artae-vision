@@ -5,6 +5,11 @@ operational gates; this page tracks the next engineering decisions and schedule.
 
 ## What works today
 
+December 27 workflow follow-up: [history retry](history-retry-2026-12-27.md)
+gives guests and signed-in users an explicit retry without resetting the current
+recording or review draft. Loading/unavailable history no longer claims there
+are no saved sessions, and read recovery does not clear separate save warnings.
+
 December 26 reliability follow-up: [browser history read deadlines](storage-read-timeout-2026-12-26.md)
 prevent a queued device-history request from keeping the workspace loading
 indefinitely. A cross-tab lock check verifies recovery, ignored late results and

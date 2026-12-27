@@ -15,7 +15,9 @@ async function main() {
     args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
   const results = [];
   try {
-    for (const mode of ['newer-history', 'stale-error', 'new-live-session', 'current-error']) {
+    for (const mode of ['newer-history', 'stale-error', 'new-live-session', 'current-error', 'refresh-new-live-session']) {
+      const live = mode.endsWith('new-live-session');
+      const refresh = mode === 'refresh-new-live-session';
       const context = await browser.newContext({ viewport: { width: 1280, height: 950 } });
       let page;
       let releaseModel;
@@ -25,27 +27,34 @@ async function main() {
           const target = new URL(route.request().url());
           if (target.origin !== origin || target.pathname.startsWith('/api/'))
             return route.fulfill({ status: 503, contentType: 'application/json', body: '{}' });
-          if (mode === 'new-live-session' && target.pathname.endsWith('.task')) await modelGate;
+          if (live && target.pathname.endsWith('.task')) await modelGate;
           return route.continue();
         });
         await context.addInitScript(() => {
           window.__historyQA = { held: false, release: null };
+          const hold = request => {
+            Object.defineProperty(request, 'onsuccess', { configurable: true, set(callback) {
+              request.addEventListener('success', event => {
+                window.__historyQA.held = true;
+                window.__historyQA.release = fail => {
+                  if (fail) {
+                    Object.defineProperty(request, 'error', { value: new DOMException('Injected history read failure', 'UnknownError') });
+                    request.onerror(new Event('error'));
+                  } else callback.call(request, event);
+                };
+              }, { once: true });
+            } });
+          };
           const get = IDBObjectStore.prototype.get;
           IDBObjectStore.prototype.get = function(key) {
             const request = get.call(this, key);
-            if (this.name === 'sessions' && key === 'guest/slow-a') {
-              Object.defineProperty(request, 'onsuccess', { configurable: true, set(callback) {
-                request.addEventListener('success', event => {
-                  window.__historyQA.held = true;
-                  window.__historyQA.release = fail => {
-                    if (fail) {
-                      Object.defineProperty(request, 'error', { value: new DOMException('Injected history read failure', 'UnknownError') });
-                      request.onerror(new Event('error'));
-                    } else callback.call(request, event);
-                  };
-                }, { once: true });
-              } });
-            }
+            if (this.name === 'sessions' && key === 'guest/slow-a') hold(request);
+            return request;
+          };
+          const getAll = IDBIndex.prototype.getAll;
+          IDBIndex.prototype.getAll = function(...args) {
+            const request = getAll.apply(this, args);
+            if (this.name === 'scope' && window.__holdWorkspaceRead) hold(request);
             return request;
           };
         });
@@ -75,9 +84,13 @@ async function main() {
         });
         await page.reload();
         const history = page.locator('#history');
-        await history.getByRole('button').filter({ hasText: 'Fixture A' }).click();
+        if (refresh) {
+          await history.getByRole('button', { name: 'Refresh history', exact: true }).waitFor();
+          await page.evaluate(() => { window.__holdWorkspaceRead = true; });
+          await history.getByRole('button', { name: 'Refresh history', exact: true }).click();
+        } else await history.getByRole('button').filter({ hasText: 'Fixture A' }).click();
         await page.waitForFunction(() => window.__historyQA.held);
-        if (mode === 'new-live-session') {
+        if (live) {
           await page.getByRole('button', { name: 'Start agent', exact: true }).click();
           await page.getByText('Loading pose model…', { exact: true }).waitFor();
         } else if (mode !== 'current-error') {
@@ -91,8 +104,13 @@ async function main() {
           'A superseded load must not replace the current incident feed');
         assert.equal(await page.getByText('Local footage could not load. Trying the account copy if available.', { exact: true }).count(), currentError ? 1 : 0,
           'Only a current load error may change the current save status');
-        if (mode === 'new-live-session') {
+        if (live) {
           assert.equal(await page.getByText('Loading pose model…', { exact: true }).count(), 1);
+          if (refresh) {
+            assert.equal(await history.getByRole('button').filter({ hasText: 'Sample: fall-lateral' }).count(), 1,
+              'A list result captured before Start must retain the new in-memory session');
+            assert.equal(await history.getByRole('button').filter({ hasText: 'Fixture B' }).count(), 1);
+          }
           releaseModel();
           await page.getByText('Analyzing real video', { exact: true }).waitFor({ timeout: 60000 });
           await page.getByRole('button', { name: 'Stop agent', exact: true }).click();
@@ -104,7 +122,8 @@ async function main() {
         assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
         await page.screenshot({ path: path.join(output, `${mode}.png`), fullPage: true });
         assert.deepEqual(errors, []);
-        results.push({ mode, supersededLoadIgnored: !currentError, currentErrorShown: currentError, pageErrors: errors.length });
+        results.push({ mode, supersededLoadIgnored: !currentError && !refresh, refreshKeptNewSession: refresh,
+          currentErrorShown: currentError, pageErrors: errors.length });
         console.log(JSON.stringify(results.at(-1)));
       } catch (error) {
         if (page) await page.screenshot({ path: path.join(output, `${mode}-failure.png`), fullPage: true });

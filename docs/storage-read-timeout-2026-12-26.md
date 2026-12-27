@@ -1,5 +1,10 @@
 # Recover from blocked browser history reads
 
+Follow-up: [December 27 history retry](history-retry-2026-12-27.md) adds in-page
+recovery for guests and accounts, preserves the current session and separates
+unavailable history from a confirmed empty history. The reload-only guidance
+below describes the original deadline change.
+
 The database-open and write deadlines did not cover history reads. A read queued
 behind another tab's write transaction could leave the workspace loading and
 disable Start indefinitely. Saved-session metadata and recording reads had the

@@ -152,6 +152,10 @@ export function BrowserMonitor({ workspace = false, experience = "general" }: { 
   const [poseCoverage, setPoseCoverage] = useState<number | null>(null);
   const [authReady, setAuthReady] = useState(!isSupabaseConfigured());
   const [loadedScope, setLoadedScope] = useState<string | null>(null);
+  const [historyRefresh, setHistoryRefresh] = useState(0);
+  const [historyLoading, setHistoryLoading] = useState(true);
+  const [historyComplete, setHistoryComplete] = useState(false);
+  const [historyProblem, setHistoryProblem] = useState<string | null>(null);
   const [reviewing, setReviewing] = useState<string | null>(null);
   const [jobs, setJobs] = useState<SavedBrowserJob[]>([]);
   const [agentName, setAgentName] = useState("");
@@ -291,6 +295,9 @@ export function BrowserMonitor({ workspace = false, experience = "general" }: { 
           setJobs([]);
           // Clear the previous owner's data before asynchronous account loading.
           setHistory([]);
+          setHistoryLoading(true);
+          setHistoryComplete(false);
+          setHistoryProblem(null);
           setSession(null);
           setReviewDrafts({});
           setReplay(null);
@@ -330,28 +337,37 @@ export function BrowserMonitor({ workspace = false, experience = "general" }: { 
   useEffect(() => {
     let cancelled = false;
     if (!authReady) return;
+    const isCurrent = () => !cancelled && mounted.current && accountScope.current === scope;
     void loadBrowserWorkspace(scope)
       .then((loaded) => {
-        if (!cancelled) {
-          setHistory(loaded.history);
-          setJobs(loaded.jobs);
-          setSaveProblem(loaded.warning);
-          setSession(null);
-          setReviewDrafts({});
-          setReplay(null);
-          current.current = null;
+        if (isCurrent()) {
+          setHistory((previous) => {
+            // Refresh can overlap local persistence. Keep available rows and the
+            // current memory copy, which may contain footage that failed to save.
+            const rows = new Map(previous.filter(s => s.scope === scope).map(s => [s.id, s]));
+            for (const row of loaded.history) rows.set(row.id, row);
+            if (current.current?.scope === scope) rows.set(current.current.id, sessionMetadata(current.current));
+            return [...rows.values()].sort((a, b) => b.createdAt.localeCompare(a.createdAt));
+          });
+          if (loaded.jobsComplete) setJobs(loaded.jobs);
+          setHistoryComplete(loaded.historyComplete);
+          setHistoryProblem(loaded.warning);
         }
       })
       .catch(() => {
-        if (!cancelled)
-          setSaveProblem(
-            "History could not fully load. Any available local history is kept; retry Load account history.",
+        if (isCurrent()) {
+          setHistoryComplete(false);
+          setHistoryProblem(
+            "History could not fully load. Any available history is kept; retry loading your history.",
           );
-      }).finally(() => { if (!cancelled) setLoadedScope(scope); });
+        }
+      }).finally(() => {
+        if (isCurrent()) { setLoadedScope(scope); setHistoryLoading(false); }
+      });
     return () => {
       cancelled = true;
     };
-  }, [scope, authReady]);
+  }, [scope, authReady, historyRefresh]);
   useEffect(
     () => () => {
       if (replay?.owned) URL.revokeObjectURL(replay.url);
@@ -1054,20 +1070,6 @@ export function BrowserMonitor({ workspace = false, experience = "general" }: { 
       persist(s);
     });
   }
-  async function accountHistory() {
-    try {
-      const owner = scope;
-      const loaded = await loadBrowserWorkspace(owner);
-      if (accountScope.current !== owner) return;
-      setHistory(loaded.history);
-      setJobs(loaded.jobs);
-      setSaveProblem(loaded.warning);
-    } catch (e) {
-      setSaveProblem(
-        e instanceof Error ? e.message : "Could not load account history.",
-      );
-    }
-  }
   async function openSession(s: BrowserSession, cloudOnly = false) {
     if (running || saving || reviewing || s.scope !== accountScope.current) return;
     const request = ++historyRequest.current;
@@ -1470,23 +1472,23 @@ export function BrowserMonitor({ workspace = false, experience = "general" }: { 
         }}><strong>{saved.name}</strong><span>{saved.job === "custom" ? saved.prompt : saved.job === "fall" ? "Possible fall · experimental" : "Person in view"} · In-app alert</span></button>)}</div>
         {scope !== "guest" && !jobs.length && <p>Name your first agent above to save it for next time.</p>}
       </section>}
-      <section id="history" className={styles.history}>
+      <section id="history" className={styles.history} aria-busy={historyLoading}>
         <header>
           <h2>Past sessions</h2>
-          {scope !== "guest" && (
-            <button
-              disabled={running || saving > 0}
-              onClick={() => void accountHistory()}
-            >
-              Load account history
-            </button>
-          )}
+          <button
+            disabled={historyLoading || !authReady || running || saving > 0 || !!reviewing}
+            onClick={() => { setHistoryLoading(true); setHistoryRefresh(value => value + 1); }}
+          >
+            {historyLoading ? "Loading history…" : historyProblem ? "Retry history" : "Refresh history"}
+          </button>
         </header>
         <p>
           Your logs remain after stopping. Guest history is private to this
           browser; sign in for account history.
         </p>
-        {!history.length && <p>No saved sessions yet. Your completed runs will appear here.</p>}
+        {historyLoading && <p role="status">Loading saved sessions…</p>}
+        {historyProblem && !historyLoading && <p className={styles.problem} role="alert">{historyProblem}</p>}
+        {!history.length && !historyLoading && historyComplete && <p>No saved sessions yet. Your completed runs will appear here.</p>}
         <div>
           {history.map((s) => (
             <button
