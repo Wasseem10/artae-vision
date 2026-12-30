@@ -1,0 +1,1485 @@
+{
+  "schemaVersion": 1,
+  "purpose": "Development video payload and decoder-clock audit, not fall detection evaluation",
+  "sampleJsonSha256": "8412dde40a5ad9329cc14855b3ec48bdd9ed89259c9957ff7c6606ad3911f3b5",
+  "centralDirectorySha256": "aac9efabcbc596a86de7a6fe8be99ea9a4e9b0cff43145529fcebab5b4947346",
+  "archiveUrl": "https://ndownloader.figshare.com/files/52990358",
+  "sourceSha256": {
+    "audit-ursul-video.py": "0061573e9d979fcbef42c741c8d814bc88702cdba5f5cde6548a86c5abad35e1",
+    "audit-ursul-metadata.py": "2cb60b3c77e3c777236d68459098515dc588f0635b41c12507dbf8af903afa55",
+    "inventory-ursul-source.py": "92cef827460c8031b5ccf7b7d86d4ec8dd95c2747d15d18851350b655603d59c"
+  },
+  "decoder": {
+    "pyav": "19.0.1",
+    "libraries": {
+      "libavutil": [
+        61,
+        1,
+        102
+      ],
+      "libavcodec": [
+        63,
+        1,
+        102
+      ],
+      "libavformat": [
+        63,
+        1,
+        102
+      ],
+      "libavdevice": [
+        63,
+        1,
+        102
+      ],
+      "libavfilter": [
+        12,
+        1,
+        102
+      ],
+      "libswscale": [
+        10,
+        1,
+        102
+      ],
+      "libswresample": [
+        7,
+        1,
+        102
+      ]
+    }
+  },
+  "videoPayloadsFetched": 43,
+  "archiveBytesFetched": 34289481,
+  "decodedToEnd": 43,
+  "timingChecksPassed": 43,
+  "newInference": false,
+  "promoted": false,
+  "fullArchiveHashVerified": false,
+  "limitations": [
+    "Source path categories are not independently verified action labels or event intervals.",
+    "Decoder PTS checks do not verify browser playback, sensor alignment, person count or negative exposure.",
+    "This selected development sample is not a frozen independent evaluation; no detector ran."
+  ],
+  "rows": [
+    {
+      "archivePath": "VideoDataset/ADL/SBJ_01_LOC3/ACT13_B_1/20240923124711.mp4",
+      "localFile": "clip-00.mp4",
+      "sha256": "c20945a9290ad2e1de5f0e844bb0d5e2f131a2d162050e41118419cbd04abb26",
+      "bytes": 678375,
+      "archiveBytesFetched": 677902,
+      "crc32": "629ff4bb",
+      "categoryFromPath": "ADL",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 57,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.9,
+        "frames": 57,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0,
+        "lastPtsSeconds": 1.8666666666666667,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/ADL/SBJ_02_LOC5/ACT13_B_1/20240923151021.mp4",
+      "localFile": "clip-01.mp4",
+      "sha256": "fd3ad660656df5a65766b4dd6b18eff5fe150c44f7c20e8869db46c0909eb50e",
+      "bytes": 1043913,
+      "archiveBytesFetched": 1043506,
+      "crc32": "e550056f",
+      "categoryFromPath": "ADL",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 57,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.9,
+        "frames": 57,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0,
+        "lastPtsSeconds": 1.8666666666666667,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/ADL/SBJ_03_LOC4/ACT13_B_1/20240920111843.mp4",
+      "localFile": "clip-02.mp4",
+      "sha256": "f38de5c3db73d449368f89c19217d900607964a4ca187230ca93a11c4c24859a",
+      "bytes": 2737945,
+      "archiveBytesFetched": 2738413,
+      "crc32": "23bbf5a5",
+      "categoryFromPath": "ADL",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 57,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.9,
+        "frames": 57,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0,
+        "lastPtsSeconds": 1.8666666666666667,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/ADL/SBJ_04_LOC2/ACT13_B_1/20240913134817.mp4",
+      "localFile": "clip-03.mp4",
+      "sha256": "28bf00ec5c3b07db5f1e314ada9b88514e0a465fb570cb44a63a856c323db440",
+      "bytes": 693794,
+      "archiveBytesFetched": 693252,
+      "crc32": "43f50e91",
+      "categoryFromPath": "ADL",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 57,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.9,
+        "frames": 57,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0,
+        "lastPtsSeconds": 1.8666666666666667,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/ADL/SBJ_05_LOC2/ACT13_B_1/20240913135559.mp4",
+      "localFile": "clip-04.mp4",
+      "sha256": "13b2f1970d05a806e52c30762a5c7df7a91a6dec71cb8e7b39e4f0b0b648c2d8",
+      "bytes": 556999,
+      "archiveBytesFetched": 556435,
+      "crc32": "7122eaa0",
+      "categoryFromPath": "ADL",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 57,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.9,
+        "frames": 57,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0,
+        "lastPtsSeconds": 1.8666666666666667,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/ADL/SBJ_06_LOC1/ACT13_B_1/20240920135610.mp4",
+      "localFile": "clip-05.mp4",
+      "sha256": "17ec0adc3dafc7485212aa25430789587d88bfb9943498ef8da00936ad2c58ef",
+      "bytes": 680326,
+      "archiveBytesFetched": 679821,
+      "crc32": "f75a2940",
+      "categoryFromPath": "ADL",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 57,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.9,
+        "frames": 57,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0,
+        "lastPtsSeconds": 1.8666666666666667,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/ADL/SBJ_07_LOC3/ACT13_B_1/20240922112434.mp4",
+      "localFile": "clip-06.mp4",
+      "sha256": "a35efdb599405c0be6de0cb3c39dfb10fbf9cb1f859603679deb80e1727b4885",
+      "bytes": 646785,
+      "archiveBytesFetched": 646320,
+      "crc32": "c7a0c0fb",
+      "categoryFromPath": "ADL",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 57,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.9,
+        "frames": 57,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0,
+        "lastPtsSeconds": 1.8666666666666667,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/ADL/SBJ_08_LOC3/ACT13_B_1/20240922114143.mp4",
+      "localFile": "clip-07.mp4",
+      "sha256": "1387fd2fdf97e0cff4774ffc5ebbcacf59715bb95f989c28f5878d01dae935dd",
+      "bytes": 636152,
+      "archiveBytesFetched": 635665,
+      "crc32": "a521b481",
+      "categoryFromPath": "ADL",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 56,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.8666666666666667,
+        "frames": 56,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0330078125,
+        "lastPtsSeconds": 1.8663411458333334,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/ADL/SBJ_09_LOC3/ACT13_B_1/20240922164555.mp4",
+      "localFile": "clip-08.mp4",
+      "sha256": "2b8567ad6262a999f155b2ccd213d9a9fe1e60048edccbc680d519aeb7e4c86e",
+      "bytes": 599991,
+      "archiveBytesFetched": 599468,
+      "crc32": "33f011ef",
+      "categoryFromPath": "ADL",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 56,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.8666666666666667,
+        "frames": 56,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0330078125,
+        "lastPtsSeconds": 1.8663411458333334,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/ADL/SBJ_10_LOC3/ACT13_B_1/20240922170308.mp4",
+      "localFile": "clip-09.mp4",
+      "sha256": "429d8fbe5f1a91d1b9552c3a0a3383f77a3291ed0926783e936b032cdbcfef29",
+      "bytes": 590647,
+      "archiveBytesFetched": 590120,
+      "crc32": "7580e226",
+      "categoryFromPath": "ADL",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 57,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.9,
+        "frames": 57,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0,
+        "lastPtsSeconds": 1.8666666666666667,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/ADL/SBJ_13_LOC2/ACT13_B_1/20240924133855.mp4",
+      "localFile": "clip-10.mp4",
+      "sha256": "d978eb2a107e7c027a9d554a75cfe5af401f4c7f83bfaeb719d005d96d8566d8",
+      "bytes": 723486,
+      "archiveBytesFetched": 722930,
+      "crc32": "5c667176",
+      "categoryFromPath": "ADL",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 56,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.8666666666666667,
+        "frames": 56,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0330078125,
+        "lastPtsSeconds": 1.8663411458333334,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/ADL/SBJ_14_LOC2/ACT13_B_1/20240924132150.mp4",
+      "localFile": "clip-11.mp4",
+      "sha256": "f364d9f99ef7ca0aa7d6b5c9abd48fc6a3d3ca2ac136214f92a92eecbdb4accd",
+      "bytes": 653586,
+      "archiveBytesFetched": 653066,
+      "crc32": "6659d152",
+      "categoryFromPath": "ADL",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 56,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.8666666666666667,
+        "frames": 56,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0330078125,
+        "lastPtsSeconds": 1.8663411458333334,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/ADL/SBJ_19_LOC1/ACT13_B_1/20240919123239.mp4",
+      "localFile": "clip-12.mp4",
+      "sha256": "c566c067276c26d2a6d46c8400194bff35cf8ef0aeb5afa2fee727c1854733dc",
+      "bytes": 745219,
+      "archiveBytesFetched": 744814,
+      "crc32": "9dc2653c",
+      "categoryFromPath": "ADL",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 56,
+        "streamTimeBase": "1/30000",
+        "declaredDurationSeconds": 1.8685333333333334,
+        "frames": 56,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.033,
+        "lastPtsSeconds": 1.8681666666666668,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033366666666666545,
+        "maximumConsecutiveDeltaSeconds": 0.03336666666666677,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/ADL/SBJ_20_LOC1/ACT13_B_1/20240919163159.mp4",
+      "localFile": "clip-13.mp4",
+      "sha256": "3df2fd1294e7dc229ad37e2907c9a04b8c0dfb9dadc1cc42643b375bc50ddaba",
+      "bytes": 852148,
+      "archiveBytesFetched": 851746,
+      "crc32": "627c6c70",
+      "categoryFromPath": "ADL",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 57,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.9,
+        "frames": 57,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0,
+        "lastPtsSeconds": 1.8666666666666667,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/ADL/SBJ_23_LOC1/ACT13_B_1/20240920162306.mp4",
+      "localFile": "clip-14.mp4",
+      "sha256": "93343e1274be7d6b2b576c9190615883b5d8428b7dd355c4c169b4c902491d84",
+      "bytes": 657755,
+      "archiveBytesFetched": 657179,
+      "crc32": "134eae24",
+      "categoryFromPath": "ADL",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 56,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.8666666666666667,
+        "frames": 56,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0330078125,
+        "lastPtsSeconds": 1.8663411458333334,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/ADL/SBJ_24_LOC1/ACT13_B_1/20240920164437.mp4",
+      "localFile": "clip-15.mp4",
+      "sha256": "364c6a8ffc48f7c7d13f0e9f1e1f9be0478f7deceee9afab9dd9d279fa1fcf5a",
+      "bytes": 698959,
+      "archiveBytesFetched": 698437,
+      "crc32": "a4bfeb66",
+      "categoryFromPath": "ADL",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 57,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.9,
+        "frames": 57,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0,
+        "lastPtsSeconds": 1.8666666666666667,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/ADL/SBJ_25_LOC1/ACT13_B_1/20240920183035.mp4",
+      "localFile": "clip-16.mp4",
+      "sha256": "f3e356cca198ff544acbec860969e60d29b3c9ef2b33475f6aa5fd7ce2f7b5e9",
+      "bytes": 666339,
+      "archiveBytesFetched": 665819,
+      "crc32": "d75f5afb",
+      "categoryFromPath": "ADL",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 57,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.9,
+        "frames": 57,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0,
+        "lastPtsSeconds": 1.8666666666666667,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/ADL/SBJ_26_LOC1/ACT13_B_1/20240921134123.mp4",
+      "localFile": "clip-17.mp4",
+      "sha256": "6766d76209afc13424669453f974bb537c224e577737258994bd75602e5808a7",
+      "bytes": 544031,
+      "archiveBytesFetched": 543436,
+      "crc32": "0dda4ddd",
+      "categoryFromPath": "ADL",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 56,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.8666666666666667,
+        "frames": 56,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0330078125,
+        "lastPtsSeconds": 1.8663411458333334,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/ADL/SBJ_27_LOC1/ACT13_B_1/20240921140000.mp4",
+      "localFile": "clip-18.mp4",
+      "sha256": "87611282969939acd1623092a79582a87de39bce4e69d3b348017a0ac57c5b89",
+      "bytes": 687286,
+      "archiveBytesFetched": 686802,
+      "crc32": "3d145bf2",
+      "categoryFromPath": "ADL",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 56,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.8666666666666667,
+        "frames": 56,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0330078125,
+        "lastPtsSeconds": 1.8663411458333334,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/ADL/SBJ_28_LOC1/ACT13_B_1/20240921142905.mp4",
+      "localFile": "clip-19.mp4",
+      "sha256": "814efdae6056e24a909f23cb75301e18bf8f1e12b9bde3f93b2402d78ec4bc76",
+      "bytes": 785825,
+      "archiveBytesFetched": 785406,
+      "crc32": "52164296",
+      "categoryFromPath": "ADL",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 56,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.8666666666666667,
+        "frames": 56,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0330078125,
+        "lastPtsSeconds": 1.8663411458333334,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/ADL/SBJ_29_LOC1/ACT13_B_1/20240921144641.mp4",
+      "localFile": "clip-20.mp4",
+      "sha256": "81f6813d8cf49b2c4bc2a99dc2f504ac3d2612d71b94ebd36389d3b555ac7c60",
+      "bytes": 590428,
+      "archiveBytesFetched": 589878,
+      "crc32": "79696a3a",
+      "categoryFromPath": "ADL",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 57,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.9,
+        "frames": 57,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0,
+        "lastPtsSeconds": 1.8666666666666667,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/Fall/SBJ_01_LOC1/ACT10_R_1/20240911_172558.mp4",
+      "localFile": "clip-21.mp4",
+      "sha256": "f98a1fd8cb6e5ce4245f5f0215d2e09383d5cd38a1d2792519ead0a0df421ec9",
+      "bytes": 758657,
+      "archiveBytesFetched": 758151,
+      "crc32": "ad5fdee5",
+      "categoryFromPath": "Fall",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 57,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.9,
+        "frames": 57,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0,
+        "lastPtsSeconds": 1.8666666666666667,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/Fall/SBJ_02_LOC2/ACT10_L_1/20240912_102527.mp4",
+      "localFile": "clip-22.mp4",
+      "sha256": "5bd28fca1ab78e2b4a66c45b321b685140b315953e52d1f4527afb719cebba45",
+      "bytes": 698815,
+      "archiveBytesFetched": 698311,
+      "crc32": "44526065",
+      "categoryFromPath": "Fall",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 56,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.8666666666666667,
+        "frames": 56,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0330078125,
+        "lastPtsSeconds": 1.8663411458333334,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/Fall/SBJ_03_LOC2/ACT10_B_1/20240912_113259.mp4",
+      "localFile": "clip-23.mp4",
+      "sha256": "a2b96691ccdca163c776648f131509cdc7ac582ef9effbd21954d9a6951317f3",
+      "bytes": 535427,
+      "archiveBytesFetched": 534882,
+      "crc32": "bd5942c5",
+      "categoryFromPath": "Fall",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 57,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.9,
+        "frames": 57,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0,
+        "lastPtsSeconds": 1.8666666666666667,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/Fall/SBJ_04_LOC2/ACT10_B_1/20240913123603.mp4",
+      "localFile": "clip-24.mp4",
+      "sha256": "4b6a8e81c70c20b079ccf4efac5e13827fee2897c31cd2cb4b5833a96127bd28",
+      "bytes": 939983,
+      "archiveBytesFetched": 939546,
+      "crc32": "33756760",
+      "categoryFromPath": "Fall",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 56,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.8666666666666667,
+        "frames": 56,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0330078125,
+        "lastPtsSeconds": 1.8663411458333334,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/Fall/SBJ_05_LOC2/ACT10_B_1/20240913130007.mp4",
+      "localFile": "clip-25.mp4",
+      "sha256": "22cf316425d5325586f1119860aa35450b9a2b5543fa4fb184ed0415846e3781",
+      "bytes": 934145,
+      "archiveBytesFetched": 933786,
+      "crc32": "96f1d45f",
+      "categoryFromPath": "Fall",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 56,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.8666666666666667,
+        "frames": 56,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0330078125,
+        "lastPtsSeconds": 1.8663411458333334,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/Fall/SBJ_06_LOC2/ACT10_B_1/20240913132908.mp4",
+      "localFile": "clip-26.mp4",
+      "sha256": "7026d6189905daadbd6ea6b6f6bac121505e9f505f1ca4f2f1c4ac147d7a5a20",
+      "bytes": 1093249,
+      "archiveBytesFetched": 1092857,
+      "crc32": "f77730c5",
+      "categoryFromPath": "Fall",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 57,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.9,
+        "frames": 57,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0,
+        "lastPtsSeconds": 1.8666666666666667,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/Fall/SBJ_07_LOC3/ACT10_B_1/20240914125151.mp4",
+      "localFile": "clip-27.mp4",
+      "sha256": "6deab647255ee25eccc47e49a2a58517ff60140abce4a86af232ef3d237a0c48",
+      "bytes": 553847,
+      "archiveBytesFetched": 553322,
+      "crc32": "35b3ac84",
+      "categoryFromPath": "Fall",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 56,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.8666666666666667,
+        "frames": 56,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0330078125,
+        "lastPtsSeconds": 1.8663411458333334,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/Fall/SBJ_08_LOC3/ACT10_B_1/20240914132241.mp4",
+      "localFile": "clip-28.mp4",
+      "sha256": "d707da894cc3bf0b49329d0e4077f62fc78e1dd6c6ea2c8dc07ab44ddd766b44",
+      "bytes": 652111,
+      "archiveBytesFetched": 651657,
+      "crc32": "9a1a3ab7",
+      "categoryFromPath": "Fall",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 56,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.8666666666666667,
+        "frames": 56,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0330078125,
+        "lastPtsSeconds": 1.8663411458333334,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/Fall/SBJ_09_LOC3/ACT10_B_1/20240915182550.mp4",
+      "localFile": "clip-29.mp4",
+      "sha256": "3302cbd63a1fdca0b0bb2136935fbdb809b2dc0f0b0510ca7686202100947830",
+      "bytes": 532814,
+      "archiveBytesFetched": 532258,
+      "crc32": "6c39e3a7",
+      "categoryFromPath": "Fall",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 56,
+        "streamTimeBase": "1/11488",
+        "declaredDurationSeconds": 1.871866295264624,
+        "frames": 56,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.03203342618384401,
+        "lastPtsSeconds": 1.8704735376044568,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.03342618384401108,
+        "maximumConsecutiveDeltaSeconds": 0.033426183844011303,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/Fall/SBJ_10_LOC3/ACT10_B_1/20240915185618.mp4",
+      "localFile": "clip-30.mp4",
+      "sha256": "fbc81481fd674f4d0442222bbaf2bf71d607c0adc9a46f754dbc122e349cf6ac",
+      "bytes": 512910,
+      "archiveBytesFetched": 512324,
+      "crc32": "a986effb",
+      "categoryFromPath": "Fall",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 56,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.8666666666666667,
+        "frames": 56,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0330078125,
+        "lastPtsSeconds": 1.8663411458333334,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/Fall/SBJ_11_LOC3/ACT10_B_1/20240916200449.mp4",
+      "localFile": "clip-31.mp4",
+      "sha256": "f7569bd896dd22e0468b325abc04674273ef1850d9d599c5505b1beb773438dd",
+      "bytes": 634061,
+      "archiveBytesFetched": 633522,
+      "crc32": "629c1486",
+      "categoryFromPath": "Fall",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 57,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.9,
+        "frames": 57,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0,
+        "lastPtsSeconds": 1.8666666666666667,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/Fall/SBJ_12_LOC2/ACT10_B_1/20240917122909.mp4",
+      "localFile": "clip-32.mp4",
+      "sha256": "32c87e1722f55d2dc47ea852ccd8a324e0f06aad3e91d3cfe951c95dc81d6060",
+      "bytes": 885262,
+      "archiveBytesFetched": 884853,
+      "crc32": "84b36b2e",
+      "categoryFromPath": "Fall",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 56,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.8666666666666667,
+        "frames": 56,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0330078125,
+        "lastPtsSeconds": 1.8663411458333334,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/Fall/SBJ_13_LOC2/ACT10_B_1/20240917132847.mp4",
+      "localFile": "clip-33.mp4",
+      "sha256": "29c12129ad41f96459fc898c6ee215f1a7ab7c65ba81faa064402b35d5e03569",
+      "bytes": 884644,
+      "archiveBytesFetched": 884255,
+      "crc32": "28fcf58a",
+      "categoryFromPath": "Fall",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 56,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.8666666666666667,
+        "frames": 56,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0330078125,
+        "lastPtsSeconds": 1.8663411458333334,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/Fall/SBJ_14_LOC2/ACT10_B_1/20240917125832.mp4",
+      "localFile": "clip-34.mp4",
+      "sha256": "a3ff8b1ff96bebf5e4e2a432cbb3f95e9b57f04312dec6fb0779207a08eebde5",
+      "bytes": 1032064,
+      "archiveBytesFetched": 1031715,
+      "crc32": "49fc2da0",
+      "categoryFromPath": "Fall",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 57,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.9,
+        "frames": 57,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0,
+        "lastPtsSeconds": 1.8666666666666667,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/Fall/SBJ_14_LOC2/ACT10_F_2/20240917125928.broken.mp4",
+      "localFile": "clip-35.mp4",
+      "sha256": "09a42ec98ff4ef722252377799b546dd17f5a50232eb033ee19fae8fb0ed23a8",
+      "bytes": 905047,
+      "archiveBytesFetched": 904622,
+      "crc32": "583d1db6",
+      "categoryFromPath": "Fall",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 56,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.8666666666666667,
+        "frames": 56,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0330078125,
+        "lastPtsSeconds": 1.8663411458333334,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/Fall/SBJ_15_LOC5/ACT10_B_1/20240917153835.mp4",
+      "localFile": "clip-36.mp4",
+      "sha256": "1dd794a70d23246d3e272ebf40af52811c2ac6b31c92a618b90dd7811e13adb0",
+      "bytes": 1114303,
+      "archiveBytesFetched": 1113928,
+      "crc32": "84af91e8",
+      "categoryFromPath": "Fall",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 56,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.8666666666666667,
+        "frames": 56,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0330078125,
+        "lastPtsSeconds": 1.8663411458333334,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/Fall/SBJ_16_LOC1/ACT10_B_1/20240918191852.mp4",
+      "localFile": "clip-37.mp4",
+      "sha256": "5ca8c035d1a6c0d40ef550f33d8cb2e6a09cd46ac23391998d1702c16868ac30",
+      "bytes": 968714,
+      "archiveBytesFetched": 968232,
+      "crc32": "dba75c71",
+      "categoryFromPath": "Fall",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 57,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.9,
+        "frames": 57,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0,
+        "lastPtsSeconds": 1.8666666666666667,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/Fall/SBJ_17_LOC1/ACT10_B_1/20240918194736.mp4",
+      "localFile": "clip-38.mp4",
+      "sha256": "12c184c941b4eb2e9e4bcbc88592ebfb5c898e30262ac5844a3d3f3d70e33f5d",
+      "bytes": 910918,
+      "archiveBytesFetched": 910527,
+      "crc32": "ee88e925",
+      "categoryFromPath": "Fall",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 56,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.8666666666666667,
+        "frames": 56,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0330078125,
+        "lastPtsSeconds": 1.8663411458333334,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/Fall/SBJ_18_LOC1/ACT10_B_1/20240918201454.mp4",
+      "localFile": "clip-39.mp4",
+      "sha256": "feeca555c1d6d4e85bf672852c81b1d45edb27d20c6f9eecc13d78b4698a4e38",
+      "bytes": 978941,
+      "archiveBytesFetched": 978560,
+      "crc32": "f241cbbe",
+      "categoryFromPath": "Fall",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 57,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.9,
+        "frames": 57,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0,
+        "lastPtsSeconds": 1.8666666666666667,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/Fall/SBJ_20_LOC1/ACT10_B_1/20240919162819.mp4",
+      "localFile": "clip-40.mp4",
+      "sha256": "19bd5a270c69572fe4a0c475c90552435515416d93101b0ba14635fa54d36bc2",
+      "bytes": 884656,
+      "archiveBytesFetched": 884291,
+      "crc32": "24ea2936",
+      "categoryFromPath": "Fall",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 56,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.8666666666666667,
+        "frames": 56,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0330078125,
+        "lastPtsSeconds": 1.8663411458333334,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/Fall/SBJ_21_LOC1/ACT10_B_1/20240919202747.mp4",
+      "localFile": "clip-41.mp4",
+      "sha256": "c8a5f1213a4d277979ff7fa17ba7288a75fd0f5fbe5fe96eae36ee7c2ce7ac00",
+      "bytes": 706480,
+      "archiveBytesFetched": 705957,
+      "crc32": "e5396dd6",
+      "categoryFromPath": "Fall",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 57,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.9,
+        "frames": 57,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0,
+        "lastPtsSeconds": 1.8666666666666667,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    },
+    {
+      "archivePath": "VideoDataset/Fall/SBJ_22_LOC1/ACT10_B_1/20240919205632.mp4",
+      "localFile": "clip-42.mp4",
+      "sha256": "0cca477ef7813c4667921c83fdfcd7d27941c4fc66790760d2ab8ead3c3ef095",
+      "bytes": 721921,
+      "archiveBytesFetched": 721510,
+      "crc32": "5351a863",
+      "categoryFromPath": "Fall",
+      "decode": {
+        "status": "decoded_to_end",
+        "error": null,
+        "codec": "h264",
+        "declaredFrames": 57,
+        "streamTimeBase": "1/15360",
+        "declaredDurationSeconds": 1.9,
+        "frames": 57,
+        "missingPts": 0,
+        "firstPtsSeconds": 0.0,
+        "lastPtsSeconds": 1.8666666666666667,
+        "nonIncreasingPts": 0,
+        "minimumConsecutiveDeltaSeconds": 0.033333333333333215,
+        "maximumConsecutiveDeltaSeconds": 0.03333333333333344,
+        "corruptFrames": 0,
+        "dimensions": [
+          [
+            1920,
+            1080
+          ]
+        ],
+        "declaredFrameCountMatches": true,
+        "timingCheckPassed": true
+      }
+    }
+  ]
+}

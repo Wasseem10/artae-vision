@@ -1,0 +1,188 @@
+{
+  "schemaVersion": 1,
+  "packetId": "99f4fede2a9f92b43a02815a24b745d3e69d3e85b3ca1ea4dcf95deaf8d04087",
+  "packetFileSha256": "9f677e46922ebe197a92cbac2b85a66a28d23699809933fd45d5583d48bbb129",
+  "viewerFileSha256": "9e898ac1f7817b6f478b4b19a563d29b24f577e1cd66fa96a3355169d3e03b5f",
+  "clipsChecked": 43,
+  "framesChecked": 2429,
+  "byteIntegrityVerified": true,
+  "labelsVerified": false,
+  "newInference": false,
+  "promoted": false,
+  "clips": [
+    {
+      "clipId": "clip-00",
+      "framesChecked": 57
+    },
+    {
+      "clipId": "clip-01",
+      "framesChecked": 57
+    },
+    {
+      "clipId": "clip-02",
+      "framesChecked": 57
+    },
+    {
+      "clipId": "clip-03",
+      "framesChecked": 57
+    },
+    {
+      "clipId": "clip-04",
+      "framesChecked": 57
+    },
+    {
+      "clipId": "clip-05",
+      "framesChecked": 57
+    },
+    {
+      "clipId": "clip-06",
+      "framesChecked": 57
+    },
+    {
+      "clipId": "clip-07",
+      "framesChecked": 56
+    },
+    {
+      "clipId": "clip-08",
+      "framesChecked": 56
+    },
+    {
+      "clipId": "clip-09",
+      "framesChecked": 57
+    },
+    {
+      "clipId": "clip-10",
+      "framesChecked": 56
+    },
+    {
+      "clipId": "clip-11",
+      "framesChecked": 56
+    },
+    {
+      "clipId": "clip-12",
+      "framesChecked": 56
+    },
+    {
+      "clipId": "clip-13",
+      "framesChecked": 57
+    },
+    {
+      "clipId": "clip-14",
+      "framesChecked": 56
+    },
+    {
+      "clipId": "clip-15",
+      "framesChecked": 57
+    },
+    {
+      "clipId": "clip-16",
+      "framesChecked": 57
+    },
+    {
+      "clipId": "clip-17",
+      "framesChecked": 56
+    },
+    {
+      "clipId": "clip-18",
+      "framesChecked": 56
+    },
+    {
+      "clipId": "clip-19",
+      "framesChecked": 56
+    },
+    {
+      "clipId": "clip-20",
+      "framesChecked": 57
+    },
+    {
+      "clipId": "clip-21",
+      "framesChecked": 57
+    },
+    {
+      "clipId": "clip-22",
+      "framesChecked": 56
+    },
+    {
+      "clipId": "clip-23",
+      "framesChecked": 57
+    },
+    {
+      "clipId": "clip-24",
+      "framesChecked": 56
+    },
+    {
+      "clipId": "clip-25",
+      "framesChecked": 56
+    },
+    {
+      "clipId": "clip-26",
+      "framesChecked": 57
+    },
+    {
+      "clipId": "clip-27",
+      "framesChecked": 56
+    },
+    {
+      "clipId": "clip-28",
+      "framesChecked": 56
+    },
+    {
+      "clipId": "clip-29",
+      "framesChecked": 56
+    },
+    {
+      "clipId": "clip-30",
+      "framesChecked": 56
+    },
+    {
+      "clipId": "clip-31",
+      "framesChecked": 57
+    },
+    {
+      "clipId": "clip-32",
+      "framesChecked": 56
+    },
+    {
+      "clipId": "clip-33",
+      "framesChecked": 56
+    },
+    {
+      "clipId": "clip-34",
+      "framesChecked": 57
+    },
+    {
+      "clipId": "clip-35",
+      "framesChecked": 56
+    },
+    {
+      "clipId": "clip-36",
+      "framesChecked": 56
+    },
+    {
+      "clipId": "clip-37",
+      "framesChecked": 57
+    },
+    {
+      "clipId": "clip-38",
+      "framesChecked": 56
+    },
+    {
+      "clipId": "clip-39",
+      "framesChecked": 57
+    },
+    {
+      "clipId": "clip-40",
+      "framesChecked": 56
+    },
+    {
+      "clipId": "clip-41",
+      "framesChecked": 57
+    },
+    {
+      "clipId": "clip-42",
+      "framesChecked": 57
+    }
+  ],
+  "buildRecordJsonSha256": "413c6233c104e4fe507bc5de1837044105dd25939a023d30a6bd4591562e1d93",
+  "verifierSha256": "f959bb240a58b6417e7c36d856368f7d715b7e71d9e9980fd28949ef822b100f"
+}

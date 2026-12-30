@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Artae · frame review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#182333;font:16px/1.5 system-ui,sans-serif}main{max-width:1280px;margin:auto;padding:32px}h1{font-size:28px;margin:0}p{color:#526073;margin:8px 0 20px}.layout{display:grid;grid-template-columns:minmax(0,2fr) minmax(270px,1fr);gap:24px}.panel{background:white;border:1px solid #d3d9e2;border-radius:12px;padding:20px}label{display:block;font-weight:600;margin:14px 0 6px}input,select,textarea,button{font:inherit;border:1px solid #9ca8b8;border-radius:6px;padding:9px;background:white;color:inherit;max-width:100%}select,textarea,input[type=range]{width:100%}textarea{min-height:100px}button{cursor:pointer}button:disabled{opacity:.45;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #3565d7;outline-offset:3px}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}img{width:100%;aspect-ratio:16/9;object-fit:contain;background:#182333;border-radius:4px}#clock{font-variant-numeric:tabular-nums}small{color:#526073}#status{min-height:24px;color:#1f4e8c}#loadStatus{min-height:24px}header{margin-bottom:24px}footer{margin-top:20px}#export{background:#234c91;color:white;border-color:#234c91}@media(max-width:760px){main{padding:16px}.layout{grid-template-columns:1fr}}
+</style>
+<main>
+<header><h1>Frame review</h1><p>Inspect the full clip before labeling it. These short development clips may omit the start or end of an action. Saved answers are drafts, not verified ground truth.</p>
+<div class="row"><button id="export">Export review draft</button><label for="importFile">Restore draft</label><input id="importFile" type="file" accept="application/json,.json"></div>
+<div id="status" role="status" aria-live="polite">Drafts stay in this page until exported. Export before closing.</div></header>
+<div class="layout"><section class="panel" aria-label="Frame inspection">
+<label for="clip">Clip</label><select id="clip"></select>
+<p><small>Source categories and model predictions are hidden to reduce label anchoring. Exact provenance remains in the packet.</small></p>
+<img id="frame" alt="Selected video frame">
+<div id="loadStatus" role="status" aria-live="polite"></div>
+<label for="scrub">Frame index (zero-based)</label><input id="scrub" type="range" min="0" value="0" step="1">
+<div class="row"><button id="previous">Previous frame</button><button id="next">Next frame</button></div>
+<p id="clock"></p><small>PTS is the decoded video's clock, not a sensor timestamp or a verified real-world capture clock. Frame stepping does not preserve action speed.</small>
+</section><section class="panel" aria-label="Review draft">
+<label for="label">Observed action</label><select id="label"><option value="unreviewed">Not reviewed</option><option value="fall">Fall visible</option><option value="nonfall">No fall visible in this clip</option><option value="uncertain">Uncertain</option></select>
+<label for="coverage">Action coverage</label><select id="coverage"><option value="unknown">Unknown</option><option value="complete">Start and end visible</option><option value="truncated">Start or end missing</option><option value="uncertain">Uncertain</option></select>
+<label for="people">Maximum simultaneously visible people</label><input id="people" type="number" min="0" step="1" placeholder="Unknown">
+<p><small>Count visible people, including partial people. Leave blank if uncertain; this does not assign person identities.</small></p>
+<label>Optional fall interval</label><p><small>Inclusive frame indices: first visible loss of balance to first ground/body-support contact. Leave unset if either boundary is unclear. These marks are proposed annotations, not confirmed events.</small></p>
+<div class="row"><button id="start" disabled>Mark start here</button><button id="end" disabled>Mark end here</button><button id="clear">Clear interval</button></div><p id="interval">No interval marked</p>
+<label for="notes">Review notes</label><textarea id="notes" maxlength="4000" placeholder="Occlusion, missing context, ambiguous action…"></textarea>
+</section></div>
+<footer><small>No model runs, uploads, automatic approval or benchmark scores. Exported drafts require independent review and adjudication before evaluation.<br>Frames from Ivan Ursul's <a href="https://doi.org/10.6084/m9.figshare.28596332.v2">Video-Based Fall Detection Dataset</a>, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Extracted and resized to JPEG for review; original source paths remain in the packet.</small></footer>
+</main>
+<script id="packet" type="application/json">__PACKET_JSON__</script>
+<script>
+'use strict';
+const packet=JSON.parse(document.getElementById('packet').textContent), $=id=>document.getElementById(id);
+const blank=id=>({clipId:id,label:'unreviewed',coverage:'unknown',maximumPeople:null,startFrame:null,endFrame:null,notes:''});
+let reviews=packet.clips.map(c=>blank(c.id)), current=0, frameIndex=0, loaded=false, request=0;
+const fields=['label','coverage','people','notes'];
+packet.clips.forEach((c,i)=>{$('clip').add(new Option(`Clip ${i+1} of ${packet.clips.length}`,String(i)));});
+function save(){const r=reviews[current];r.label=$('label').value;r.coverage=$('coverage').value;r.maximumPeople=$('people').value===''?null:Number($('people').value);r.notes=$('notes').value;if(r.label!=='fall'){r.startFrame=null;r.endFrame=null;}showInterval();}
+function showInterval(){const r=reviews[current];$('interval').textContent=`Start: ${r.startFrame??'unset'} · End: ${r.endFrame??'unset'} (inclusive frame indices)`;$('start').disabled=$('end').disabled=!loaded||r.label!=='fall';}
+function display(){const c=packet.clips[current],f=c.frames[frameIndex],token=++request;loaded=false;showInterval();$('frame').style.visibility='hidden';$('loadStatus').textContent='Loading selected frame…';$('clock').textContent='';$('scrub').max=c.frames.length-1;$('scrub').value=frameIndex;$('previous').disabled=frameIndex===0;$('next').disabled=frameIndex===c.frames.length-1;
+const image=new Image();image.onload=()=>{if(token!==request)return;$('frame').src=image.src;$('frame').alt=`Clip ${current+1}, frame ${frameIndex}`;$('frame').style.visibility='visible';loaded=true;$('loadStatus').textContent='Frame loaded';$('clock').textContent=`Frame ${frameIndex} / ${c.frames.length-1} · PTS ${f.ptsSeconds.toFixed(6)} s · ${f.pts} × ${f.timeBase}`;showInterval();};image.onerror=()=>{if(token!==request)return;$('loadStatus').textContent='Frame unavailable. Do not annotate this frame; check the packet files.';};image.src=f.file;}
+function select(){const r=reviews[current];$('label').value=r.label;$('coverage').value=r.coverage;$('people').value=r.maximumPeople??'';$('notes').value=r.notes;frameIndex=0;display();}
+fields.forEach(id=>$(id).addEventListener('input',save));$('clip').onchange=()=>{save();current=Number($('clip').value);select();};$('scrub').oninput=()=>{frameIndex=Number($('scrub').value);display();};$('previous').onclick=()=>{frameIndex--;display();};$('next').onclick=()=>{frameIndex++;display();};
+$('start').onclick=()=>{if(loaded){reviews[current].startFrame=frameIndex;showInterval();}};$('end').onclick=()=>{if(loaded){reviews[current].endFrame=frameIndex;showInterval();}};$('clear').onclick=()=>{reviews[current].startFrame=reviews[current].endFrame=null;showInterval();};
+function validate(data){if(data.schemaVersion!==1||data.packetId!==packet.packetId||data.labelsVerified!==false||!Array.isArray(data.reviews)||data.reviews.length!==packet.clips.length)throw Error('Draft does not match this packet.');const seen=new Set();for(const r of data.reviews){const c=packet.clips.find(c=>c.id===r.clipId);if(!c||seen.has(r.clipId))throw Error('Missing or duplicate clip.');seen.add(r.clipId);if(!['unreviewed','fall','nonfall','uncertain'].includes(r.label)||!['unknown','complete','truncated','uncertain'].includes(r.coverage)||typeof r.notes!=='string'||r.notes.length>4000)throw Error('Invalid review fields.');if(r.maximumPeople!==null&&(!Number.isInteger(r.maximumPeople)||r.maximumPeople<0))throw Error('People count must be a nonnegative integer or unknown.');for(const key of ['startFrame','endFrame'])if(r[key]!==null&&(!Number.isInteger(r[key])||r[key]<0||r[key]>=c.frames.length))throw Error('Interval frame is outside the clip.');if((r.startFrame===null)!==(r.endFrame===null))throw Error('Mark both interval boundaries or clear both.');if(r.startFrame!==null&&(r.label!=='fall'||r.startFrame>r.endFrame))throw Error('Invalid fall interval.');}return packet.clips.map(c=>{const r=data.reviews.find(r=>r.clipId===c.id);return {clipId:r.clipId,label:r.label,coverage:r.coverage,maximumPeople:r.maximumPeople,startFrame:r.startFrame,endFrame:r.endFrame,notes:r.notes};});}
+$('export').onclick=()=>{save();try{const draft={schemaVersion:1,packetId:packet.packetId,labelsVerified:false,reviews};validate(draft);const url=URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='ursul-review-draft.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);$('status').textContent='Draft exported. It still needs independent review.';}catch(e){$('status').textContent=`Cannot export: ${e.message}`;}};
+$('importFile').onchange=async event=>{const file=event.target.files[0];if(!file)return;try{if(file.size>1000000)throw Error('Draft exceeds 1 MB.');const restored=validate(JSON.parse(await file.text()));reviews=restored;select();$('status').textContent='Draft restored. Labels remain unverified.';}catch(e){$('status').textContent=`Cannot restore: ${e.message} Existing draft kept.`;}finally{event.target.value='';}};
+select();
+</script>
+</html>
