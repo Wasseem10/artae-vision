@@ -77,6 +77,31 @@ class ReviewComparisonTests(unittest.TestCase):
         self.assertEqual(deltas["startFrame"], {"rightMinusLeftFrames": 1, "rightMinusLeftSeconds": .03})
         self.assertEqual(deltas["endFrame"], {"rightMinusLeftFrames": -1, "rightMinusLeftSeconds": -.08})
 
+    def test_inclusive_frame_overlap_is_symmetric_and_excludes_gaps(self):
+        for left, right, shared, union in [
+            ((1, 1), (1, 1), 1, 1),
+            ((0, 1), (1, 3), 1, 4),
+            ((0, 0), (3, 3), 0, 2),
+            ((0, 3), (1, 2), 2, 4),
+        ]:
+            with self.subTest(left=left, right=right):
+                packet, a, b = fixture()
+                for draft, (start, end) in ((a, left), (b, right)):
+                    draft["reviews"][0].update(label="fall", coverage="complete", maximumPeople=1,
+                                               startFrame=start, endFrame=end)
+                for first, second in ((a, b), (b, a)):
+                    row = M["compare"](packet, first, second)["clips"][0]
+                    self.assertEqual(row["intervalOverlap"], {
+                        "sharedFrames": shared, "unionFrames": union, "frameIoU": shared / union})
+                    self.assertEqual(row["needsAdjudication"], left != right)
+
+    def test_no_overlap_score_without_two_marked_falls(self):
+        packet, a, b = fixture()
+        a["reviews"][0].update(label="fall", startFrame=0, endFrame=1)
+        for label in ("fall", "nonfall", "uncertain", "unreviewed"):
+            b["reviews"][0]["label"] = label
+            self.assertIsNone(M["compare"](packet, a, b)["clips"][0]["intervalOverlap"])
+
     def test_matching_contradictions_never_count_as_action_agreement(self):
         packet, a, b = fixture()
         for draft in (a, b):

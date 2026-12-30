@@ -5,6 +5,10 @@ operational gates; this page tracks the next engineering decisions and schedule.
 
 ## What works today
 
+December 30 annotation follow-up: [frame overlap](ursul-review-comparison.md)
+shows whether two marked falls share frames. Independent reviews and person
+identification still gate evaluation.
+
 December 21 annotation follow-up: [draft consistency checks](ursul-review-comparison.md)
 exclude a fall-visible answer paired with zero visible people from comparable
 action counts, even when both reviewers submit the same contradiction. Reports

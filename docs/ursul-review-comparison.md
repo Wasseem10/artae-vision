@@ -47,6 +47,12 @@ The JSON report includes:
 - Signed **right minus left** interval differences in frame indices and seconds.
   Seconds use each frame's integer PTS and rational time base, not assumed FPS
   or zero-based video clocks. No tolerance silently resolves a disagreement.
+- For two marked falls, `intervalOverlap` gives shared frames, union frames and
+  `frameIoU` (shared divided by union). Both endpoints count. For example, frames
+  0 through 1 and 1 through 3 share one of four frames (0.25). Disjoint marks
+  score zero. Missing marks or other action pairs yield null. Older version 2
+  reports omit this field. Frame counts weight each frame equally even when
+  presentation durations vary. Use the signed timestamp deltas for timing.
 - Draft digests, identical-byte disclosure, packet integrity results, build-record
   digest and comparator digest for traceability.
 
@@ -104,6 +110,16 @@ python -m unittest discover -s tests/benchmarks -p 'test_ursul*.py' -v
 This is a CLI-only addition. The frozen viewer, landing page and `/live` UI have
 no layout changes requiring new visual checks. The existing browser regression
 continues in CI.
+
+## December 30 interval checks
+
+Synthetic cases covered identical single frames, touching endpoints, separated
+intervals, containment, swapped reviewers and missing marks. The local suite
+passed 51 tests with one Windows symlink skip. Running the CLI against the
+verified packet with two synthetic blank exports left all 43 clips unresolved
+and all overlaps null. Reviewers can now spot disjoint intervals despite matching
+action answers. Overlap does not establish that they marked the same person.
+Existing adjudication rules still apply to every endpoint difference.
 
 ## Remaining gate
 

@@ -88,11 +88,16 @@ def compare(packet, left, right):
             unresolved.append("coverage")
         if a["maximumPeople"] is None or b["maximumPeople"] is None:
             unresolved.append("maximumPeople")
+        overlap = None
         deltas = None
         if a["label"] == b["label"] == "fall":
             if a["startFrame"] is None or b["startFrame"] is None:
                 unresolved.append("fallInterval")
             else:
+                # Both endpoints are included. A shared endpoint is one observed frame.
+                shared = max(0, min(a["endFrame"], b["endFrame"]) - max(a["startFrame"], b["startFrame"]) + 1)
+                union = sum(row["endFrame"] - row["startFrame"] + 1 for row in (a, b)) - shared
+                overlap = {"sharedFrames": shared, "unionFrames": union, "frameIoU": shared / union}
                 deltas = {}
                 for key in ("startFrame", "endFrame"):
                     fa, fb = clip["frames"][a[key]], clip["frames"][b[key]]
@@ -100,7 +105,7 @@ def compare(packet, left, right):
                     deltas[key] = {"rightMinusLeftFrames": b[key] - a[key], "rightMinusLeftSeconds": float(delta)}
         rows.append({"clipId": clip["id"], "left": a, "right": b, "actionComparison": action,
                      "differentFields": different, "unresolvedFields": unresolved,
-                     "consistencyIssues": issues, "boundaryDeltas": deltas,
+                     "consistencyIssues": issues, "boundaryDeltas": deltas, "intervalOverlap": overlap,
                      "needsAdjudication": bool(inconsistent or different or unresolved)})
     return {"schemaVersion": 2, "packetId": packet["packetId"], "labelsVerified": False,
             "reviewerIndependenceVerified": False, "newInference": False, "promoted": False,
