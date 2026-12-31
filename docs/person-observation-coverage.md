@@ -77,6 +77,38 @@ deduplication. Torso-center assignments still cannot prove duplicate skeletons
 or furniture false positives. These selected, correlated development frames
 cannot establish population performance.
 
+## December 31 frame comparison
+
+Run the command above with a fresh output path. Each frame now includes
+`assignedOverlap`, which counts distinct person labels in primary only, both
+streams, or multi only. `additionalPeopleFromMulti` bounds how many extra people
+multi could contribute beyond primary. The minimum allows each unresolved
+primary slot to account for one multi-only person. The maximum allows each
+unresolved multi slot to add one distinct person up to the available visible
+count. With an unknown count only slot capacity limits the maximum. These
+bounds assume the supplied explicit assignments and counts are correct.
+
+The existing provisional draft yielded the following results over 52 observations
+on 21 selected frames. Times are packet keys in seconds.
+
+| Clip | Sample times | Additional people per frame |
+| --- | --- | --- |
+| MPFDD S1 P2 F1 fall 1 | 4.9, 5.0, 5.1 | 0 |
+| MPFDD S3 P4 F1 fall 4 | 3.3, 3.4, 3.5, 3.8, 3.9 | 1 |
+| Same clip | 4.0 | 1 to 2 |
+| Same clip | 4.5, 4.6, 4.7 | 0 to 1 |
+| Three staged demos | All nine sampled frames | 0 |
+
+All six frames with a positive lower bound come from one clip. Inspect 3.8 and
+3.9 first. The assigned overlap changes from one shared actor to zero while
+multi still contributes one additional actor. The unresolved primary assignments
+at 4.5 through 4.7 prevent a firm conclusion about additional people there.
+These counts cannot determine which individual fell or whether a track switched.
+
+Of 67 JavaScript benchmark tests, 66 passed locally and one was skipped. New cases cover
+repeated actors, shared assignments, unresolved slots and visible-count limits.
+The change affects offline JSON only. Independent person labels remain pending.
+
 ## Verification and next step
 
 Seven new regressions exercise repeated-person assignments, stream separation,

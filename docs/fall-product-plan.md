@@ -5,6 +5,11 @@ operational gates; this page tracks the next engineering decisions and schedule.
 
 ## What works today
 
+December 31 tracking follow-up: [additional person coverage](person-observation-coverage.md)
+isolates six selected frames where the provisional draft assigns an additional
+person to multi-pose. All six belong to one development clip. Review the
+3.8 to 3.9 second transition independently before changing tracking.
+
 November 28 annotation follow-up: a [local review bundle verifier](review-bundle-integrity.md)
 checks every image and the embedded review page against the frozen packet before
 person labeling. The existing 21-frame bundle passes; swapped images and changed

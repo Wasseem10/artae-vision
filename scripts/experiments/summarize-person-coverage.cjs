@@ -14,11 +14,13 @@ function summarizeCoverage(packet, review) {
       'Unknown observation stream; refusing to omit a slot');
     const row = review.frames[index];
     const streams = {};
+    const actors = {};
     for (const stream of ['primary', 'multi', 'combined']) {
       const assignments = row.assignments.filter(a => stream === 'combined' ||
         (stream === 'primary' ? a.slot === 'primary' : a.slot.startsWith('multi-')));
       const personAssignments = assignments.filter(a => a.actor.startsWith('person-'));
-      const assignedPeople = new Set(personAssignments.map(a => a.actor)).size;
+      actors[stream] = new Set(personAssignments.map(a => a.actor));
+      const assignedPeople = actors[stream].size;
       const unresolvedObservations = assignments.filter(a => ['uncertain', 'unreviewed'].includes(a.actor)).length;
       streams[stream] = {
         observations: assignments.length,
@@ -35,7 +37,18 @@ function summarizeCoverage(packet, review) {
         },
       };
     }
-    return { key: frame.key, clipId: frame.clipId, visiblePeople: row.visiblePeople, streams };
+    // A person assigned only by multi may also occupy an unresolved primary slot.
+    // Conversely, unresolved multi slots may each add one new visible person.
+    const shared = [...actors.primary].filter(actor => actors.multi.has(actor)).length;
+    const multiOnly = actors.multi.size - shared;
+    const additionalPeopleFromMulti = {
+      minimum: Math.max(0, multiOnly - streams.primary.unresolvedObservations),
+      maximum: multiOnly + (row.visiblePeople === null ? streams.multi.unresolvedObservations :
+        Math.min(streams.multi.unresolvedObservations, row.visiblePeople - actors.combined.size)),
+    };
+    return { key: frame.key, clipId: frame.clipId, visiblePeople: row.visiblePeople, streams,
+      assignedOverlap: { primaryOnly: actors.primary.size - shared, shared, multiOnly },
+      additionalPeopleFromMulti };
   });
   return {
     schemaVersion: 1, packetId: packet.packetId,

@@ -117,3 +117,21 @@ test('CLI records code provenance, refuses overwrites and leaves no report for i
     fs.rmSync(folder, { recursive: true, force: true });
   }
 });
+
+test('multi adds distinct people once and separates shared assignments from repeats', () => {
+  const row = frame(fixture(['person-1', 'person-1', 'person-2', 'person-2'], 2));
+  assert.deepEqual(row.assignedOverlap, { primaryOnly: 0, shared: 1, multiOnly: 1 });
+  assert.deepEqual(row.additionalPeopleFromMulti, { minimum: 1, maximum: 1 });
+  assert.deepEqual(frame(fixture(['person-1', 'non-person'], 1)).assignedOverlap,
+    { primaryOnly: 1, shared: 0, multiOnly: 0 });
+});
+
+test('unresolved primary can absorb one multi actor and visible count caps new actors', () => {
+  const labels = ['uncertain', 'person-1', 'person-2', 'uncertain', 'unreviewed'];
+  for (const [count, maximum] of [[2, 2], [3, 3], [null, 4]]) {
+    assert.deepEqual(frame(fixture(labels, count)).additionalPeopleFromMulti, { minimum: 1, maximum });
+  }
+  assert.deepEqual(frame(fixture([], null)).additionalPeopleFromMulti, { minimum: 0, maximum: 0 });
+  assert.deepEqual(frame(fixture(['person-1', 'uncertain'], 1)).additionalPeopleFromMulti,
+    { minimum: 0, maximum: 0 });
+});
