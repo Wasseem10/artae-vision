@@ -135,3 +135,36 @@ test('unresolved primary can absorb one multi actor and visible count caps new a
   assert.deepEqual(frame(fixture(['person-1', 'uncertain'], 1)).additionalPeopleFromMulti,
     { minimum: 0, maximum: 0 });
 });
+
+function sequence(samples) {
+  const content = { schemaVersion: 1, frames: samples.map(([clipId, decodedSeconds, actors]) => ({
+    clipId, decodedSeconds, key: clipId + '@' + decodedSeconds,
+    observations: fixture(actors).packet.frames[0].observations,
+  })) };
+  const packet = { ...content, packetId: sha(content) };
+  const review = blankReview(packet);
+  review.frames.forEach((row, i) => {
+    row.assignments.forEach((a, j) => { a.actor = samples[i][2][j]; });
+  });
+  return summarizeCoverage(packet, review).streamChanges;
+}
+
+test('compare actors in decoded order within each clip and ignore multi slot permutations', () => {
+  const changes = sequence([
+    ['a', 3.9, ['person-2', 'person-4']],
+    ['b', 3.85, ['person-2', 'person-2']],
+    ['a', 3.8, ['person-2', 'person-4', 'person-2']],
+    ['a', 3.5, ['person-2', 'person-2', 'person-4']],
+  ]);
+  assert.deepEqual(changes, [{ clipId: 'a', actor: 'person-2', from: 'a@3.8', to: 'a@3.9',
+    before: { primary: true, multi: 1 }, after: { primary: true, multi: 0 } }]);
+});
+
+test('unknown samples interrupt continuity and duplicate assignments remain visible', () => {
+  assert.deepEqual(sequence([['a', 0, ['person-1']], ['a', 1, ['unreviewed']],
+    ['a', 2, ['uncertain', 'person-1']]]), []);
+  const changes = sequence([['a', 0, ['person-1', 'person-1']], ['a', 1, ['person-1', 'person-1', 'person-1']]]);
+  assert.equal(changes.length, 1);
+  assert.equal(changes[0].after.multi, 2);
+  assert.throws(() => sequence([['a', -1, []], ['a', 1, []]]), /Invalid decoded/);
+});

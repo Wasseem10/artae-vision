@@ -109,6 +109,38 @@ Of 67 JavaScript benchmark tests, 66 passed locally and one was skipped. New cas
 repeated actors, shared assignments, unresolved slots and visible-count limits.
 The change affects offline JSON only. Independent person labels remain pending.
 
+## Which stream changed at 3.9 seconds?
+
+The same reproduction command now emits `streamChanges`. It sorts sampled frames
+by decoded time within each clip and compares only named actors assigned in
+both adjacent samples. Each record gives the two frame keys, primary presence
+and the number of multi assignments before and after. Reordering multi slots
+alone produces no change. Missing or uncertain identities cannot bridge a gap.
+Multi-frame clips require distinct, finite, nonnegative decoded times.
+
+The provisional draft produces three changes, all in MPFDD S3 P4 F1 fall 4.
+
+| Sample times (s) | Draft actor | Primary present | Multi assignments |
+| --- | --- | --- | --- |
+| 3.4 to 3.5 | person-4 | No in both | 2 to 1 |
+| 3.8 to 3.9 | person-2 | Yes in both | 1 to 0 |
+| 4.0 to 4.5 | person-4 | No in both | 1 to 2 |
+
+I checked the 21 bundle images against the pinned manifest and inspected
+frame-06.jpg and frame-07.jpg. The foreground person moves right toward the
+stool. The primary center moves from normalized (0.389, 0.692) to (0.409, 0.711).
+The nearby multi center at (0.387, 0.682) has no corresponding multi observation
+in the next sample. The other multi center stays near (0.840, 0.770) by the
+seated person on the right. This explains the decrease in overlap under the
+draft assignments. It cannot establish track identity or continuous coverage
+between samples. The 4.0 to 4.5 comparison spans half a second.
+
+Local JavaScript benchmark results were 68 passed, one skipped and zero failed.
+New cases exercise interleaved clips, reordered samples and slots, repeated
+assignments, unresolved gaps and invalid clocks. The next review should
+independently check the foreground assignment and seated-person duplicates.
+No detector ran during this analysis.
+
 ## Verification and next step
 
 Seven new regressions exercise repeated-person assignments, stream separation,

@@ -6,6 +6,40 @@ const { validatePacket } = require('./compare-motion-reviews.cjs');
 const { validateReview } = require('./motion-review-labels.cjs');
 const digest = value => crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
+// Compare only named actors seen in both samples. Slot numbers can reorder.
+function streamChanges(packet, review) {
+  const clips = new Map();
+  const changes = [];
+  packet.frames.forEach((frame, index) => {
+    const people = new Map();
+    for (const { actor, slot } of review.frames[index].assignments) {
+      if (!actor.startsWith('person-')) continue;
+      if (!people.has(actor)) people.set(actor, { primary: false, multi: 0 });
+      const sources = people.get(actor);
+      if (slot === 'primary') sources.primary = true;
+      else sources.multi++;
+    }
+    if (!clips.has(frame.clipId)) clips.set(frame.clipId, []);
+    clips.get(frame.clipId).push({ key: frame.key, time: frame.decodedSeconds, people });
+  });
+  for (const [clipId, samples] of clips) {
+    if (samples.length < 2) continue;
+    assert.ok(samples.every(s => Number.isFinite(s.time) && s.time >= 0), 'Invalid decoded sample time');
+    samples.sort((a, b) => a.time - b.time);
+    for (let i = 1; i < samples.length; i++) {
+      const previous = samples[i - 1], current = samples[i];
+      assert.ok(current.time > previous.time, 'Duplicate decoded sample time');
+      for (const [actor, after] of current.people) {
+        const before = previous.people.get(actor);
+        if (before && (before.primary !== after.primary || before.multi !== after.multi)) {
+          changes.push({ clipId, actor, from: previous.key, to: current.key, before, after });
+        }
+      }
+    }
+  }
+  return changes;
+}
+
 function summarizeCoverage(packet, review) {
   validatePacket(packet);
   validateReview(review, packet);
@@ -61,6 +95,7 @@ function summarizeCoverage(packet, review) {
     totals: { clips: new Set(frames.map(f => f.clipId)).size, frames: frames.length,
       observations: frames.reduce((sum, f) => sum + f.streams.combined.observations, 0),
       unreviewedCountFrames: frames.filter(f => f.visiblePeople === null).length },
+    streamChanges: streamChanges(packet, review),
     frames,
   };
 }
