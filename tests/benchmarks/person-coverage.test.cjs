@@ -136,7 +136,7 @@ test('unresolved primary can absorb one multi actor and visible count caps new a
     { minimum: 0, maximum: 0 });
 });
 
-function sequence(samples) {
+function sequence(samples, field = "streamChanges") {
   const content = { schemaVersion: 1, frames: samples.map(([clipId, decodedSeconds, actors]) => ({
     clipId, decodedSeconds, key: clipId + '@' + decodedSeconds,
     observations: fixture(actors).packet.frames[0].observations,
@@ -146,7 +146,7 @@ function sequence(samples) {
   review.frames.forEach((row, i) => {
     row.assignments.forEach((a, j) => { a.actor = samples[i][2][j]; });
   });
-  return summarizeCoverage(packet, review).streamChanges;
+  return summarizeCoverage(packet, review)[field];
 }
 
 test('compare actors in decoded order within each clip and ignore multi slot permutations', () => {
@@ -167,4 +167,24 @@ test('unknown samples interrupt continuity and duplicate assignments remain visi
   assert.equal(changes.length, 1);
   assert.equal(changes[0].after.multi, 2);
   assert.throws(() => sequence([['a', -1, []], ['a', 1, []]]), /Invalid decoded/);
+});
+
+test('an absent assignment retains unresolved slots on the missing side of each transition', () => {
+  const gaps = sequence([
+    ['a', 3, ['person-1']],
+    ['b', 2, ['person-2']],
+    ['a', 1, ['person-1', 'person-1']],
+    ['a', 2, ['uncertain', 'unreviewed', 'non-person']],
+  ], 'assignmentGaps');
+  assert.deepEqual(gaps, [
+    { clipId: 'a', actor: 'person-1', from: 'a@1', to: 'a@2', absentAt: 'a@2', unresolvedSlots: ['primary', 'multi-0'] },
+    { clipId: 'a', actor: 'person-1', from: 'a@2', to: 'a@3', absentAt: 'a@2', unresolvedSlots: ['primary', 'multi-0'] },
+  ]);
+});
+
+test('equal person counts can hide a change in assigned actors even without unknown slots', () => {
+  const gaps = sequence([['a', 0, ['person-1']], ['a', 1, ['person-2']]], 'assignmentGaps');
+  assert.deepEqual(gaps.map(g => [g.actor, g.absentAt, g.unresolvedSlots]),
+    [['person-1', 'a@1', []], ['person-2', 'a@0', []]]);
+  assert.deepEqual(sequence([['a', 0, []], ['a', 1, []]], 'assignmentGaps'), []);
 });

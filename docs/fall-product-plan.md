@@ -5,6 +5,10 @@ operational gates; this page tracks the next engineering decisions and schedule.
 
 ## What works today
 
+January 2 tracking follow-up: [missing actor assignments](person-observation-coverage.md#january-2-review-of-missing-actor-assignments)
+flag the provisional foreground label at 4.0 to 4.5 seconds for independent
+review. The later primary observation is uncertain. Track continuity is unresolved.
+
 December 31 tracking follow-up: [additional person coverage](person-observation-coverage.md)
 isolates six selected frames where the provisional draft assigns an additional
 person to multi-pose. All six belong to one development clip. The [stream comparison](person-observation-coverage.md#which-stream-changed-at-39-seconds)

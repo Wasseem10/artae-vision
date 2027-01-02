@@ -141,6 +141,32 @@ assignments, unresolved gaps and invalid clocks. The next review should
 independently check the foreground assignment and seated-person duplicates.
 No detector ran during this analysis.
 
+## January 2 review of missing actor assignments
+
+The same command now emits `assignmentGaps` beside `streamChanges`. The earlier
+comparison required an explicit actor on both sides, so a person losing all
+named assignments silently dropped out of the comparison. Each new record gives
+the two neighboring sample keys, the actor assigned on just one side, the key
+without that assignment and any uncertain or unreviewed slots at that sample.
+Empty unresolved slots still allow a scene exit, occlusion or annotation error.
+A gap counts a transition between samples. A missing middle sample can generate
+two transitions. Equal counts can conceal a change in the people represented.
+
+The provisional draft produced one such transition across 21 frames in five
+clips. In MPFDD S3 P4 F1 fall 4, person-2 has the primary assignment at 4.0 s.
+At 4.5 s the primary is uncertain and both multi observations are assigned to
+person-4. I verified all 21 image hashes and inspected frame-08.jpg and
+frame-09.jpg. The foreground person remains visible with the stool overlapping
+their body. The 0.5 s gap between samples leaves intervening movements unknown.
+The report cannot distinguish a lost track from ambiguous annotation or resolve
+the full pose from its center. It provides no new detector score.
+
+The local JavaScript benchmark suite passed 70 tests with one skip and zero
+failures. New fixtures cover interleaved clips, unresolved slots on either
+side, repeated assignments, equal counts with changed actors and empty frames.
+Next, have separate reviewers label the packet blind to these draft conclusions
+and compare their assignments before evaluating any tracking change.
+
 ## Verification and next step
 
 Seven new regressions exercise repeated-person assignments, stream separation,

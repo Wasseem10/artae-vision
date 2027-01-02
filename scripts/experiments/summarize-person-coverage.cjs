@@ -6,13 +6,16 @@ const { validatePacket } = require('./compare-motion-reviews.cjs');
 const { validateReview } = require('./motion-review-labels.cjs');
 const digest = value => crypto.createHash('sha256').update(JSON.stringify(value)).digest('hex');
 
-// Compare only named actors seen in both samples. Slot numbers can reorder.
-function streamChanges(packet, review) {
+// Slot numbers can reorder. Compare actor labels only within a clip.
+function compareSamples(packet, review) {
   const clips = new Map();
   const changes = [];
+  const gaps = [];
   packet.frames.forEach((frame, index) => {
     const people = new Map();
+    const unresolvedSlots = [];
     for (const { actor, slot } of review.frames[index].assignments) {
+      if (actor === 'uncertain' || actor === 'unreviewed') unresolvedSlots.push(slot);
       if (!actor.startsWith('person-')) continue;
       if (!people.has(actor)) people.set(actor, { primary: false, multi: 0 });
       const sources = people.get(actor);
@@ -20,7 +23,7 @@ function streamChanges(packet, review) {
       else sources.multi++;
     }
     if (!clips.has(frame.clipId)) clips.set(frame.clipId, []);
-    clips.get(frame.clipId).push({ key: frame.key, time: frame.decodedSeconds, people });
+    clips.get(frame.clipId).push({ key: frame.key, time: frame.decodedSeconds, people, unresolvedSlots });
   });
   for (const [clipId, samples] of clips) {
     if (samples.length < 2) continue;
@@ -29,6 +32,14 @@ function streamChanges(packet, review) {
     for (let i = 1; i < samples.length; i++) {
       const previous = samples[i - 1], current = samples[i];
       assert.ok(current.time > previous.time, 'Duplicate decoded sample time');
+      // An absent label may mean occlusion, an exit or unresolved annotation.
+      // Keep it separate from changes between two explicit assignments.
+      for (const actor of new Set([...previous.people.keys(), ...current.people.keys()])) {
+        if (previous.people.has(actor) === current.people.has(actor)) continue;
+        const missing = previous.people.has(actor) ? current : previous;
+        gaps.push({ clipId, actor, from: previous.key, to: current.key,
+          absentAt: missing.key, unresolvedSlots: missing.unresolvedSlots });
+      }
       for (const [actor, after] of current.people) {
         const before = previous.people.get(actor);
         if (before && (before.primary !== after.primary || before.multi !== after.multi)) {
@@ -37,7 +48,7 @@ function streamChanges(packet, review) {
       }
     }
   }
-  return changes;
+  return { streamChanges: changes, assignmentGaps: gaps };
 }
 
 function summarizeCoverage(packet, review) {
@@ -95,7 +106,7 @@ function summarizeCoverage(packet, review) {
     totals: { clips: new Set(frames.map(f => f.clipId)).size, frames: frames.length,
       observations: frames.reduce((sum, f) => sum + f.streams.combined.observations, 0),
       unreviewedCountFrames: frames.filter(f => f.visiblePeople === null).length },
-    streamChanges: streamChanges(packet, review),
+    ...compareSamples(packet, review),
     frames,
   };
 }
